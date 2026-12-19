@@ -1,52 +1,55 @@
-# Stampede Dash
+# Stampede Dash · Astra Edition
 
-A 3D browser runner for workplace giving campaigns. Ride a pony through a western fair midway, then down 6 Ave SW in downtown Calgary and across the Peace Bridge. Dodge traffic, collect coins, and watch your team climb a leaderboard.
+**Created by Emmanuel Amaechi**  
+Built with GPT-6.3 Astra (Medium)
 
-Pledges in the game are pretend points, not real money. The Donate buttons open https://calgaryunitedway.org/donate/.
+[**Play Stampede Dash**](https://emma-amechi.github.io/stampede-dash/)
 
-## Files
+![Stampede Dash in Calgary](thumb.jpg)
 
-| File | What it is |
-| --- | --- |
-| `index.html` | The **public build**. No sign-in. Counts visits and clicks as anonymous totals with GoatCounter. This is the file to host. |
-| `claude-artifact-version.html` | The version running on Claude (shared leaderboard, leads inbox and stats for signed-in people). Not for public hosting. |
-| `make-public.py` | Rebuilds the public `index.html` from the Claude version: `python3 make-public.py claude-artifact-version.html index.html` |
-| `thumb.jpg` | Preview image. |
+Ride through Calgary’s midway, dodge traffic on 6 Ave SW and cross the Peace Bridge. Choose a workplace team, collect coins and stars, or select **Watch the ride** for a five-scene preview.
 
-## Turn on anonymous counting (about 5 minutes)
+**[Give to United Way of Calgary and Area](https://calgaryunitedway.org/donate/)**
 
-1. Create a free site at https://www.goatcounter.com. It uses no cookies and stores no personal data. Check that its free plan fits your use (it is for non-commercial use), or swap in the analytics tool United Way already uses.
-2. The site code `stampede-dash` is already set in `index.html` (`window.SD_GC_CODE`). Change it if you use another GoatCounter site.
-3. Host the folder. GitHub Pages works: Settings > Pages > Deploy from branch > `main` / root. Pages on a **private** repo needs a paid GitHub plan, otherwise make the repo public first (see the checklist below).
+Playing is free. Your score is a pretend pledge. The game awards $0.25 per coin, $5 per star and $1 per full 100 metres. No ride triggers a payment. Donations are optional and completed on United Way’s site, where you choose the final amount. The game cannot confirm completed gifts.
 
-## What you'll see in GoatCounter
+## Astra Edition 2.4
 
-Visits and unique visitors for the page, plus these events (under Paths, starting `sd/`):
+Watch the pony reach forward before landing and kick up snow as its hooves touch down. A gold line under the score traces each kilometre. When only one adjacent lane is open past a vehicle or barrel stack, the game points you toward it.
 
-| Event | Meaning |
-| --- | --- |
-| `sd/q1` | Saw the intro |
-| `sd/about`, `sd/q2` | Answered "Not really" / reached the leader question |
-| `sd/campaign` | Said they lead at work |
-| `sd/calc` | Used the calculator |
-| `sd/contact` | Opened the contact form |
-| `sd/lead` | Submitted the contact form (their email app opens with the message) |
-| `sd/play` | Started a ride |
-| `sd/donate-25`, `-50`, `-100`, `-365`, `-other` | Clicked a Donate amount |
+Each ride has three attempts. After the first two crashes, continue at the same distance with your coins, stars and pretend pledges. Each restart includes a countdown and three seconds of protection. After the third crash, your score is recorded once. Start a new ride at zero while keeping your team total and personal best.
 
-These are anonymous totals. They can't tell you **who** clicked, and finished gifts happen on United Way's donate page, so match them against United Way's own donation reports (a UTM tracking link on the donate page helps).
-
-## Before going public
-
-- [ ] Privacy or communications team has read the "Your privacy" note in the game and the United Way wording.
-- [ ] `LEAD_TO` in `index.html` is the address you want the public to see.
-- [ ] Facts about United Way of Calgary and Area (270,000+ people, 500+ campaigns, $50M goal, 14-16% fundraising costs) are re-checked against calgaryunitedway.org.
-- [ ] Decide whether you have permission to use United Way's logo and colours. None are used today.
+- Brake lights, headlights and wet pavement have softer reflections. Snow leaves approaching vehicles and lane markings easier to see.
+- Jump cues, immediate swipe recognition, a wider clearance window and buffered jumps help riders clear low obstacles. Vehicles and barrel stacks still require a lane change.
+- The opening screen links directly to United Way. The results screen breaks down your score and offers five donation shortcuts.
+- The game pauses when you switch apps. Auto adjusts to device performance. High and Ultra keep the rider at full detail. Ultra increases the shadow map to 2048 × 2048 and allows up to 4K rendering. Low favours speed. The browser remembers your selection.
 
 ## Controls
 
-Arrow keys or WASD to switch lanes, jump and duck. Space jumps. M mutes. On a phone, swipe.
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Change lane | Left and right arrows or A and D | Swipe left or right |
+| Jump a bale, cones or barricade | Up arrow, W or Space | Tap or swipe up |
+| Duck a banner or overhead sign | Down arrow or S | Swipe down |
+| Pause and resume | P | Pause button |
+| Toggle sound | M | Speaker button |
 
-## Tech
+## Run and publish
 
-One HTML file. three.js r128 from cdnjs, fonts from Google Fonts. No build step. Building names are plain-text signs. No company logos or car brands are used.
+Open [index.html](index.html) in a browser with WebGL support. Three.js r128 and the fonts are embedded. No package installation or build step is required to play. For GitHub Pages, serve the repository root from the main branch. Keep the existing preview image and .nojekyll file.
+
+The source for this release is [astra-edition.html](astra-edition.html). Run the following command after editing the source to regenerate the public entry point.
+
+```sh
+python3 make-public.py astra-edition.html index.html
+```
+
+The public page explicitly selects public mode. Only use the signed-in variant with a compatible host providing the user and database APIs. The signed-in version supports a shared leaderboard, owner statistics and a legacy inbox. New contact messages use the visitor’s own email application in both versions.
+
+## Campaign setup
+
+The public team standings use demo starting amounts and scores saved in the current browser. They do not represent live donations. The calculator models 26 pay periods and an optional dollar-for-dollar employer match. The contact form requires consent and prepares an email to Emmanuel. The player chooses whether to send it.
+
+Hosted public pages use the existing GoatCounter site code in SD_GC_CODE. Opening a local file skips the analytics script. Set the code to an empty string to disable hosted counting. The existing sd/ events cover intro choices, calculator use, contact preparation, play and Donate clicks. A contact event records preparation of an email, not delivery. Donate clicks are not receipts. Use United Way’s own reporting for confirmed donations.
+
+Before promoting a campaign, verify the current campaign figures, consent and privacy wording, contact address and destination links with the campaign team. Check the hosted game signed out on target devices.
