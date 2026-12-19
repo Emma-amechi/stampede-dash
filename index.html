@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stampede Dash · Astra Edition 3.0 · Calgary</title>
+<title>Stampede Dash · Astra Edition 4.0 · Calgary</title>
 <meta name="theme-color" content="#171731">
 <meta name="description" content="Gallop through Calgary, dodge traffic and ride for your team. Play for pretend points and support United Way of Calgary and Area with an optional real gift.">
 <meta name="author" content="Emmanuel Amaechi">
@@ -407,6 +407,91 @@ body:has(#intro[data-mode=q1]:not([hidden])) #giveDirect,body:has(#start:not([hi
 </style>
 </head>
 <body>
+<style>
+.cityLink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 14px;background:#08615a;color:#edfff9;border:1px solid #74ebcf;border-radius:10px;font-weight:800;text-decoration:none}
+#intro:not([data-mode=q1]) .cityLink{display:none}
+#intro[data-mode=q1] .skip{gap:8px;margin-bottom:5px}
+#intro[data-mode=q1] .skip .cityLink{font-size:14px;padding:5px 9px}
+#intro .trailer:after{display:none}
+@media(max-width:480px),(max-height:500px){
+ #intro[data-mode=q1] .skip{gap:4px}
+ #intro[data-mode=q1] .skip .link,#intro[data-mode=q1] .skip .cityLink,#intro[data-mode=q1] .skip .trailer{font-size:12px;padding:2px 5px}
+ #intro .trailer svg{display:none}
+}
+body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:none!important}
+#city{position:fixed;inset:0;z-index:60;color:#faf9ef;font:15px/1.35 system-ui,sans-serif;pointer-events:none}
+#city :is(button,a,canvas,input,textarea,section){pointer-events:auto}
+#city :is(button,a){font:700 14px/1.2 system-ui,sans-serif;min-height:44px;border:1px solid #829ca84a;padding:10px 13px;border-radius:12px;color:#eef9ff;background:#142838f5;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;touch-action:manipulation}
+#city .gold{background:#ffd272;color:#2e1d10;border-color:#ffe6aa}
+#city .mint{background:#7bf0d3;color:#002d2c}
+#city button:active{transform:scale(.96)}
+#city button:disabled{opacity:.43}
+#city .glass{background:#081922ef;border:1px solid #94dcc652;box-shadow:0 7px 25px #0005;border-radius:18px;padding:14px}
+#cityHeader{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:start;gap:9px}
+#city .eyebrow{font:bold 11px/1.3 system-ui;letter-spacing:1.5px;color:#8dead7;text-transform:uppercase}
+#cityLoc{font-size:clamp(15px,2vw,22px);letter-spacing:-.45px;display:block}
+#city .sub{color:#c3d3db;font-size:13px;line-height:1.4}
+#corner{display:grid;gap:6px;justify-items:end}
+#city #radar{padding:4px;background:#071922f5;border:1px solid #8fdacd67;overflow:hidden;border-radius:14px;display:block}
+#mini{display:block;width:180px;height:119px}
+#cityFoot{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;align-items:end}
+#city #dpad{display:grid;grid-template-columns:repeat(3,48px);gap:4px;flex:none}
+#city #dpad button{font-size:23px;height:48px;padding:0}
+#city #dpad [data-do=go]{grid-column:2}
+#city #dpad [data-do=left]{grid-column:1}
+#city #context{display:grid;text-align:right;gap:6px;max-width:min(370px,56vw)}
+#city #context .sub{background:#091722e0;padding:6px 9px;border-radius:9px}
+#city #context .rowx{justify-content:flex-end}
+#city .rowx{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#citySheet{position:absolute;right:14px;bottom:max(12px,env(safe-area-inset-bottom));width:min(405px,calc(100% - 28px));max-height:65dvh;overflow:auto;touch-action:pan-y}
+#city h2{font:700 24px/1.15 system-ui,sans-serif;margin:6px 0;color:#fff7dd;letter-spacing:-.6px}
+#city p{margin:8px 0 12px}
+#city #atlas{position:absolute;inset:0;overflow:auto;touch-action:pan-y;background:#031019dd;padding:max(12px,env(safe-area-inset-top)) 10px max(18px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+#atlas>div{width:min(1040px,100%);margin:auto}
+#city .mapGrid{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:10px;align-items:start}
+#city #bigMap{width:100%;display:block;margin:8px auto;touch-action:pan-y}
+#city #list{max-height:66dvh;overflow:auto;display:grid;gap:6px;padding:3px}
+#city #list button{justify-content:start;text-align:left;gap:10px;font-size:15px}
+#city #list b{width:29px;color:#ffcd78}
+#city #list small{display:block;font-weight:400;color:#b8cbd8;margin-top:4px}
+#city #list .picked{border-color:#7bf0d3}
+#city input,#city textarea{background:#05151e;color:white;width:100%;border-radius:10px;font:16px system-ui;padding:10px;border:1px solid #608391;margin:4px 0}
+#city textarea{height:100px;resize:vertical}
+#city .meter{height:16px;background:linear-gradient(90deg,#bb593a,#f1b426 40%,#76ebc3 40%,#76ebc3 60%,#f1b426 60%,#bb593a);border-radius:9px;margin:12px 3px}
+#needle{display:block;background:white;width:5px;height:22px;position:relative;top:-3px;box-shadow:0 0 5px #111}
+#city #flat{object-fit:contain;position:absolute;width:100%;height:100%;background:#091923}
+#city [hidden]{display:none!important}
+@media(max-width:760px){
+ #city .mapGrid{display:block}#city #list{max-height:none;margin-top:8px}
+ #mini{width:116px;height:80px}
+ #city .glass{padding:10px}
+ #city #context .rowx{gap:4px}
+ #city :is(button,a){font-size:13px;padding:8px}
+ #city #dpad{grid-template-columns:repeat(3,42px);gap:2px}#city #dpad button{height:44px}
+ #city #context{max-width:calc(100vw - 163px)}
+ #citySheet{max-height:50dvh}
+ #city #context .sub{font-size:12px}
+}
+@media(max-height:500px){#citySheet{width:min(350px,53vw);max-height:87dvh}#mini{height:64px;width:99px}#city #corner{display:flex;align-items:start}#city .glass{padding:9px}}
+</style>
+<div id="city" hidden>
+<canvas id="flat" hidden></canvas>
+<div id="cityHeader"><div class="glass"><div class="eyebrow" id="cityLabel"></div><strong id="cityLoc"></strong><span class="sub" id="cityHint"></span></div>
+<div id="corner"><button id="radar" data-do="map" aria-label="Open street map"><canvas id="mini" width="360" height="238"></canvas></button><button data-do="map">Map &amp; places</button></div></div>
+<div id="cityFoot"><div id="dpad"><button class="gold" data-do="go" aria-label="Forward">↑</button><button data-do="left" aria-label="Turn left">↶</button><button data-do="back" aria-label="Turn around">↓</button><button data-do="right" aria-label="Turn right">↷</button></div><div id="context"></div></div>
+<section id="citySheet" class="glass" hidden></section>
+<section id="atlas" hidden aria-label="Downtown map">
+<div class="glass">
+<div class="rowx" style="justify-content:space-between"><div><div class="eyebrow">Stampede Dash / Discover Calgary</div><h2>Downtown core</h2></div><button data-do="closeMap">Close map ✕</button></div>
+<div class="mapGrid">
+<div><canvas width="1040" height="650" id="bigMap"></canvas>
+<p class="sub">North is up. Tap a crossing to travel there, or choose a place below. The yellow dot is you. The red line is the 7 Avenue transit corridor. Dashed paths are game connections.</p>
+<div class="rowx"><button data-do="help">How to play</button><button data-do="exit">Back to race menu</button><a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">Give to United Way ↗</a></div>
+<p class="sub">Simplified street grid for play. Block lengths, entrances, interiors and activities are artistic interpretations. Travel works both ways in the game. Check real routes, access and opening times before visiting.</p></div>
+<div><input id="findPlace" placeholder="Find coffee, offices, gyms…" aria-label="Find a place"><div id="list"></div></div>
+</div></div></section>
+</div>
+
 <div id="loading">Saddling up…</div>
 <canvas id="c" tabindex="-1" aria-label="Game view"></canvas>
 
@@ -533,7 +618,7 @@ body:has(#intro[data-mode=q1]:not([hidden])) #giveDirect,body:has(#start:not([hi
       <p class="note">Emmanuel's email: <b>emmanuel.amaechi@calgaryunitedway.org</b></p>
       <div class="row"><button class="go" type="button" data-go="ride">Now let's ride!</button></div>
     </section>
-    <p class="skip"><button class="trailer" type="button"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1.8Q3 .6 4.2 1.2L14 7Q15.6 8 14 9L4.2 14.8Q3 15.4 3 14.2Z"/></svg>Watch the ride</button><button class="link" type="button" data-go="ride">Play now</button></p>
+    <p class="skip"><button class="trailer" type="button"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1.8Q3 .6 4.2 1.2L14 7Q15.6 8 14 9L4.2 14.8Q3 15.4 3 14.2Z"/></svg>Watch the ride</button><button class="link" type="button" data-go="ride">Race</button><a class="cityLink" href="#downtown">Explore downtown</a></p>
   </div>
 </div>
 
@@ -570,7 +655,7 @@ body:has(#intro[data-mode=q1]:not([hidden])) #giveDirect,body:has(#start:not([hi
     </div>
     <div class="small">Three attempts per ride. Swipe to steer, jump or duck. Tap to jump.</div>
     <div class="row"><button class="go" id="play">Ride!</button><button class="trailer" type="button"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1.8Q3 .6 4.2 1.2L14 7Q15.6 8 14 9L4.2 14.8Q3 15.4 3 14.2Z"/></svg>Watch the ride</button></div>
-    <details class="standings"><summary>Team standings</summary><table id="board2"></table><p class="note" id="boardNote2"></p></details>
+    <div style="text-align:center;margin:9px auto"><a class="cityLink" href="#downtown">Explore downtown</a></div><details class="standings"><summary>Team standings</summary><table id="board2"></table><p class="note" id="boardNote2"></p></details>
     <div class="row"><button class="ghost" type="button" id="learn">Workplace leader? Learn about campaigns</button><button class="ghost" type="button" id="inboxBtn" hidden>Leads inbox</button><button class="ghost" type="button" id="statsBtn" hidden>Campaign stats</button></div>
     <details class="privacy"><summary>Your privacy: what this game saves</summary><div id="privBody">
       <p><b>Saved:</b> your rider name and team (shown on the leaderboard), your scores and number of plays, and which buttons you click in the game, including the Donate buttons and the amount you pick. If you use the "Talk to Emmanuel" form, the message opens in your own email app. The game does not save the form details.</p>
@@ -949,6 +1034,248 @@ const actorLODs=[],spareGeometry=new Set();
 const smallRound=new T.SphereGeometry(1,10,7),mediumRound=new T.SphereGeometry(1,12,8);
 const rng=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)'), canvas=$('c');
+// Public addresses are attached to a game block, not a precise entrance.
+// X goes east from 7 Street SW to 1 Street SE. Z goes south from 4 to 9 Avenue.
+const district=(()=>{
+const $=id=>document.getElementById(id),ui=$('city'),sheet=$('citySheet'),atlas=$('atlas');
+const stations=['7 St SW','6 St SW','5 St SW','4 St SW','3 St SW','2 St SW','1 St SW','Centre St','1 St SE'];
+const dirs=['North','East','South','West'],dx=[0,1,0,-1],dz=[-1,0,1,0];
+const av=(z,x)=>(z+4)+' Ave '+(x>7?'SE':'SW');
+const xx=[0,52,104,156,188,240,292,344,396],X=x=>xx[Math.floor(x)]+(x%1)*(xx[Math.ceil(x)]-xx[Math.floor(x)]),Z=z=>z*38;
+const places=[
+ ['Brookfield Place','225 6 Ave SW','Office',5.66,2,2,'https://secure.ca/facility/calgary','SECURE','https://join.secure.ca/jobs'],
+ ['Deville Coffee','Level 1 · 225 6 Ave SW','Coffee',5.35,2,2,'https://www.devillecoffee.ca/calgary-cafes'],
+ ['Suncor Energy Centre','150 6 Ave SW','Office',6.5,2,0,'https://www.suncor.com/en-ca/who-we-are/locations/head-office','Suncor','https://www.suncor.com/en-CA/careers'],
+ ['The Bow','500 Centre St SE','Landmark',7,1.59,1,'https://hrreit.ca/bowweb/bowindex.html'],
+ ['Bow Valley Square','205 5 Ave SW','Office',5.57,1,2,'https://bowvalleysquare.com/contact/'],
+ ['Monogram Coffee','420 2 St SW','Coffee',5,.62,1,'https://www.visitcalgary.com/eat-and-drink/cafes-and-bakeries/monogram-fifth-avenue-place'],
+ ['GYMVMT Downtown','Unit 252 · 414 3 St SW','Gym',4,.42,1,'https://gymvmt.com/clubs/downtown-calgary/'],
+ ['Caffe Levant','550 6 Ave SW','Coffee',2.46,2,0,'https://caffelevantyyc.ca/visit'],
+ ['Deville Coffee · Sixth Avenue','600 6 Ave SW','Coffee',1.6,2,0,'https://www.devillecoffee.ca/calgary-cafes'],
+ ['Kings Fitness Downtown','717 6 Ave SW','Gym',.55,2,2,'https://kingsfitness.ca/downtown/'],
+ ['Phil & Sebastian','+15 level · 225 7 Ave SW','Coffee',5.54,3,2,'https://philsebastian.com/pages/locations'],
+ ['CORE Shopping Centre','324 8 Ave SW','Shopping',4.53,4,0,'https://coreshopping.ca/pages/core-getting-here/'],
+ ['Devonian Gardens','Inside the CORE · 8 Ave SW','Garden',4.73,4,0,'https://www.calgary.ca/parks/devonian-gardens.html'],
+ ['Fairmont Palliser','133 9 Ave SW','Hotel',6.36,5,2,'https://www.fairmont.com/en/hotels/calgary/fairmont-palliser.html'],
+ ['Calgary Tower','101 9 Ave SW','Landmark',6.8,5,2,'https://www.calgarytower.com/contact-faq'],
+ ['Deville Coffee · SKY Café','Unit 100 · 685 Centre St SW','Coffee',7,2.67,3,'https://www.devillecoffee.ca/calgary-cafes'],
+ ['Deville Coffee · Fifth Avenue','333 5 Ave SW','Coffee',4.39,1,2,'https://www.devillecoffee.ca/calgary-cafes']
+].map(([name,address,kind,x,z,side,url,employer,careers],i)=>({name,address,kind,x,z,side,url,employer,careers,i}));
+const nodes=[],grid=[],edges=[];
+const make=(x,z,place)=>{let o={x,z,X:X(x),Z:Z(z),place,links:[]};nodes.push(o);return o};
+for(let z=0;z<6;z++)for(let x=0;x<9;x++)grid[z*9+x]=make(x,z);
+for(let p of places)p.node=make(p.x,p.z,p);
+for(let v of grid)for(let dir of [1,2]){
+ let x=v.x+dx[dir],z=v.z+dz[dir];if(x>8||z>5)continue;
+ let end=grid[z*9+x],last=v;
+ const via=nodes.filter(n=>n.place&&n.x>=v.x&&n.x<=x&&n.z>=v.z&&n.z<=z).sort((a,b)=>a.x+a.z-b.x-b.z);
+ for(let u of [...via,end]){last.links[dir]=u;u.links[(dir+2)%4]=last;edges.push([last,u]);last=u}
+}
+function path(a,b){
+ const q=[a],prev=new Map([[a,null]]);
+ for(let u of q){if(u===b)break;for(let v of u.links)if(v&&!prev.has(v)){prev.set(v,u);q.push(v)}}
+ const out=[];for(let p=b;p&&p!==a;p=prev.get(p))out.unshift(p);return out
+}
+const D={active:false,engine:null,places,grid,stations,xx,X,Z,av,here:grid[24],dir:3,yaw:3,x:X(6),z:Z(2),walk:false,room:'',time:0,coffee:'',goals:new Set(),moving:false};
+let journey=[],next=null,dest=null,auto=false,hold=false,flight=0,score=0,shots=0,pace=0,travelling=0,notice='',boost=0;
+const put=(id,t)=>{$(id).textContent=t};
+const btn=(id,label,cl='')=>'<button data-do="'+id+'" class="'+cl+'">'+label+'</button>';
+const link=(url,txt)=>'<a href="'+url+'" target="_blank" rel="noopener">'+txt+' ↗</a>';
+const maps=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.address+' Calgary Alberta');
+function locate(o){return o.place?o.place.name:av(o.z,o.x)+' × '+stations[o.x]}
+function heading(){return D.here.links[D.dir]}
+function info(){
+ const p=D.here.place;
+ put('cityLabel',(D.engine?'Calgary':'2D map')+'  /  '+(D.room?'Game interior':dirs[D.dir]+' · '+(D.walk?'On foot':'Riding')));
+ put('cityLoc',D.room?p?.name||'Downtown':locate(D.here));
+ put('cityHint',D.room?'Fictional activity · No purchases':next?'Toward '+locate(next):notice||p?.address||(D.here.z===3?'7 Avenue transit corridor':D.here.z===4?'8 Avenue · Stephen Avenue':'Turn with ← → and go with ↑'));
+ if(D.room)return;
+ let n=heading(),content='';
+ if(next)content='<div class="sub">'+(dest?'Route to '+locate(dest):'Moving '+dirs[D.dir].toLowerCase())+'</div>'+btn('stop','Stop at next point');
+ else{
+  if(p)content+=btn('enter',(D.walk?'Enter ':'Dismount & enter ')+p.name,'gold');
+  else content+='<div class="sub">'+(n?'↑ '+locate(n):'Turn to follow the street')+'</div>';
+  content+='<div class="rowx">'+btn('mount',D.walk?'Ride horse':'Dismount')+btn('map','Places','mint')+'</div>';
+ }
+ $('context').innerHTML=content;
+ ui.querySelector('[data-do=go]').disabled=!next&&!n;
+}
+function move(){
+ if(next||D.room)return;
+ next=journey.shift()||heading();if(!next){notice='Turn to face a connected street';info();return}
+ notice='';D.dir=D.here.links.indexOf(next);D.moving=true;info()
+}
+function travel(o,instant=false){
+ if(D.room)leave();hold=false;auto=false;dest=null;journey=[];notice='';atlas.hidden=true;
+ if(instant){D.here=o;D.x=o.X;D.z=o.Z;next=null;D.moving=false;D.dir=o.place?(o.place.side+1)%4:3;D.yaw=D.dir;info();return}
+ dest=o;journey=path(next||D.here,o);
+ if(!next&&journey.length)move();else if(!next){dest=null;info()}else info()
+}
+function placeList(){
+ let q=$('findPlace').value.toLowerCase().trim();
+ $('list').innerHTML=places.filter(p=>(p.name+' '+p.address+' '+p.kind+' '+(p.employer||'')+(p.kind==='Gym'?' basketball':p.kind==='Office'?' jobs elevator':'')).toLowerCase().includes(q)).map(p=>btn('pick'+p.i,'<b>'+String(p.i+1).padStart(2,'0')+'</b><span>'+p.name+'<small>'+p.kind+' · '+p.address+'</small></span>',D.here===p.node?'picked':'')).join('')||'<p>No matching stops in this district.</p>';
+}
+$('findPlace').oninput=placeList;
+const pinOffset=p=>p.i===11?-9:p.i===12?9:0;
+function drawMap(c,mini=false){
+ const w=c.width,h=c.height,g=c.getContext('2d'),a=mini?13:64,b=mini?18:70;
+ const xy=(x,z)=>[a+(w-2*a)*x/396,b+(h-2*b)*z/190];
+ g.fillStyle='#091a23';g.fillRect(0,0,w,h);g.lineCap='round';
+ function line(u,v,color,n){g.beginPath();g.strokeStyle=color;g.lineWidth=n;g.moveTo(...xy(u.X,u.Z));g.lineTo(...xy(v.X,v.Z));g.stroke()}
+ for(let [u,v] of edges){
+   let rail=u.z===3&&v.z===3,foot=u.x===3&&v.x===3&&u.z===3||u.z===4&&v.z===4&&u.x>=4;
+   if(foot)g.setLineDash([7,7]);line(u,v,rail?'#af4a4f':foot?'#8e9a8b':'#476372',mini?4:14);g.setLineDash([])
+ }
+ for(let [i,n] of [D.here,...(next?[next]:[]),...journey].entries())if(i)line(i===1?D.here:i===2?next:journey[i-3],n,'#ffcd67',mini?4:9);
+ g.textAlign='center';g.textBaseline='middle';
+ if(!mini){
+  g.fillStyle='#fdf5df';g.font='bold 21px system-ui';
+  stations.forEach((s,i)=>g.fillText(s,...[xy(xx[i],0)[0],30],84));
+  for(let z=0;z<6;z++){g.fillText(z+4+' Av',26,xy(0,Z(z))[1],47);g.fillText(z+4+' Av',w-27,xy(0,Z(z))[1],47)}
+  g.fillStyle='#a4cac7';g.fillText('SW',w*.36,h-24);g.fillText('SE',w*.88,h-24);g.fillText('N ↑',w-36,h-24)
+ }
+ function dot(x,z,r,color){g.beginPath();g.arc(x,z,r,0,Math.PI*2);g.fillStyle=color;g.fill()}
+ for(let p of places){let [x,y]=xy(p.node.X,p.node.Z);if(!mini){y+=dz[p.side]*21;x+=dx[p.side]*21+pinOffset(p)}
+ dot(x,y,mini?4:17,'#6eead2');if(!mini){g.font='bold 18px system-ui';g.fillStyle='#082330';g.fillText(p.i+1,x,y)}}
+ const [x,y]=xy(D.x,D.z);g.save();g.translate(x,y);g.rotate(D.yaw*Math.PI/2);g.scale(mini?.6:1,mini?.6:1);
+ dot(0,0,18,'#051317');dot(0,0,13,'#ffcc56');g.fillStyle='#ffcc56';g.beginPath();g.moveTo(-9,-14);g.lineTo(0,-32);g.lineTo(9,-14);g.fill();g.restore()
+}
+function map(){hold=false;atlas.hidden=false;$('findPlace').value='';placeList();drawMap($('bigMap'));atlas.scrollTop=0}
+function choose(p){
+ atlas.hidden=true;
+ show('directory',p.name,'<p>'+p.address+'</p><div class="rowx">'+btn('route'+p.i,'Follow streets','gold')+btn('fast'+p.i,'Fast travel')+btn('map','Map')+'</div><p class="sub">'+p.kind+' · Approximate location. All interiors and activities are fictional.</p><div class="rowx">'+link(maps(p),'Google Maps')+link(p.url,'Source')+'</div>')
+}
+$('bigMap').onclick=e=>{
+ let c=e.currentTarget,r=c.getBoundingClientRect(),x=(e.clientX-r.left)*1040/r.width,z=(e.clientY-r.top)*650/r.height;
+ let p=places.find(p=>Math.hypot(64+p.node.X*912/396+dx[p.side]*21+pinOffset(p)-x,70+p.node.Z*510/190+dz[p.side]*21-z)<25);
+ if(p)return choose(p);
+ let near=grid.find(o=>Math.hypot(64+o.X*912/396-x,70+o.Z*510/190-z)<39);
+ if(near)travel(near)
+};
+function show(room,title,html){
+ D.room=room;hold=false;$('cityFoot').hidden=true;$('corner').hidden=true;sheet.hidden=false;
+ sheet.innerHTML='<div class="eyebrow">Downtown  /  '+(room==='directory'?'Place guide':'Simulation')+'</div><h2>'+title+'</h2>'+html+'<div class="rowx" style="margin-top:9px">'+btn('leave',room==='directory'?'Close':'Back outside')+'</div>';sheet.scrollTop=0;info()
+}
+function leave(){sheet.hidden=true;D.room='';flight=0;travelling=0;D.ball=null;sheet.innerHTML='';$('cityFoot').hidden=false;$('corner').hidden=false;info()}
+function enter(){
+ let p=D.here.place;if(!p||next)return;
+ D.walk=true;notice='';D.goals.add(p.i);
+ if(p.kind==='Coffee')show('cafe','At the coffee counter','<p>Choose a virtual drink for a 45-second walking boost.</p><div class="rowx">'+['Espresso','Latte','Decaf'].map((t,i)=>btn('drink'+i,t,i===1?'gold':'')).join('')+'</div>');
+ else if(p.kind==='Gym')show('gym','Training floor','<p>Take a virtual workout or play on our fictional practice court. A real court at this club is not implied.</p><div class="rowx">'+btn('court','Shoot hoops','gold')+btn('workout','Do a set')+'</div>');
+ else if(p.kind==='Office'||p.kind==='Hotel'||p.name==='Calgary Tower')show('lobby','Street lobby','<p>Choose a stop on the game elevator.</p><div class="rowx">'+btn('lift1','Office · 12','gold')+btn('lift2','Sky lounge · 20')+'</div>');
+ else show('park',p.kind==='Garden'?'Indoor gardens':p.kind==='Shopping'?'Shopping arcade':'City lookout','<p>'+p.address+'</p><p>Places explored · '+D.goals.size+' of '+places.length+'</p><div class="rowx">'+link(p.url,'Visitor information')+btn('map','Next stop','mint')+'</div>')
+}
+function office(){
+ let p=D.here.place;
+ show('office','Office · 12','<p>Plan your next application at the career desk.</p><div class="rowx">'+btn('jobs','Find real jobs','mint')+btn('puzzle','Street quiz')+btn('enter','Lobby')+'</div>')
+}
+function jobs(){
+ let p=D.here.place;
+ const cos=p.careers?[p]:[places[0],places[2]];
+ show('office','Career desk','<p class="sub">Check the job and location on the employer’s site. Review and submit there. No application is sent by this game.</p><div class="rowx">'+cos.map(p=>link(p.careers,p.employer+' jobs')).join('')+'</div><label>Role<input id="roleDraft" maxlength="100" placeholder="Position from the posting"></label><label>Relevant experience<textarea id="expDraft" maxlength="1100" placeholder="One specific example from your work"></textarea></label><div class="sub">Local draft only. Leave out contact and sensitive information. Cleared when you close this desk.</div><div class="rowx">'+btn('build','Prepare cover note','gold')+btn('office','Back')+'</div><div id="draftBox"></div>')
+}
+function court(){
+ score=shots=flight=0;D.ball=[0,1.45,4];show('court','Free throws','<p id="results">Shoot five times. Aim for the green zone.</p><div class="meter"><i id="needle"></i></div><div class="rowx">'+btn('shoot','Shoot · Space','gold')+btn('enter','Gym')+'</div>')
+}
+function action(k){
+ if(k.startsWith('pick'))return choose(places[+k.slice(4)]);
+ if(k.startsWith('route')||k.startsWith('fast'))return travel(places[+k.replace(/\D/g,'')].node,k.startsWith('fast'));
+ if(k.startsWith('drink')){
+  boost=45;D.coffee=['Espresso','Latte','Decaf'][+k.slice(-1)];show('cafe',D.coffee+' ready','<p>Walk faster for the next 45 seconds outside.</p>'+btn('map','Choose a stop','mint'));return
+ }
+ if(k.startsWith('lift')){
+  travelling=1.9;D.floor=k==='lift1'?12:20;show('lift','Going up','<p id="floor">Lobby</p>');return
+ }
+ switch(k){
+ case 'help':atlas.hidden=true;show('directory','Explore Calgary','<p>Turn left or right, then go forward to the next stop. Hold forward for continuous travel. Down turns you around. Use WASD or arrow keys, E to enter, H to dismount and M for the map.</p><p>Select any destination for a guided ride or fast travel. Your horse waits outside.</p>'+btn('map','Open map','gold'));break;
+ case 'map':map();break;
+ case 'closeMap':atlas.hidden=true;break;
+ case 'exit':location.replace(location.pathname+location.search+'#menu');location.reload();break;
+ case 'go':move();break;
+ case 'left':case 'right':case 'back':{
+   if(next){notice='Stop first';return}
+   D.dir=(D.dir+(k==='left'?3:k==='right'?1:2))%4;notice='';info();break}
+ case 'stop':journey=[];hold=false;dest=null;info();break;
+ case 'mount':if(!next){D.walk=!D.walk;notice=D.walk?'Walking · H to remount':'Back in the saddle';info()}break;
+ case 'enter':enter();break;
+ case 'leave':leave();break;
+ case 'office':office();break;
+ case 'jobs':jobs();break;
+ case 'build':{
+ const role=$('roleDraft').value.trim(),exp=$('expDraft').value.trim(),el=$('draftBox');
+ if(!role||!exp){el.textContent='Add the role and an example first.';break}
+ el.innerHTML='<textarea aria-label="Cover note" id="draft"></textarea>'+btn('copy','Copy note');
+ $('draft').value='Dear hiring team,\n\nI am applying for the '+role+' position. '+exp+'\n\nI would welcome the opportunity to discuss how this experience could help your team. Thank you for considering my application.';sheet.scrollTop=sheet.scrollHeight;break}
+ case 'copy':{const d=$('draft');d.select();navigator.clipboard?.writeText(d.value).then(()=>{const b=sheet.querySelector('[data-do=copy]');if(b)b.textContent='Copied'}).catch(()=>d.select());break}
+ case 'workout':D.reps=0;show('gym','Squat challenge','<p id="reps">Complete five reps.</p>'+btn('rep','Squat','gold')+btn('enter','Gym'));break;
+ case 'rep':if(!D.squat&&D.reps<5){D.squat=.74;D.reps++;put('reps',D.reps===5?'Set complete!':D.reps+' / 5')}break;
+ case 'court':court();break;
+ case 'shoot':if(!flight&&shots<5){flight=.001;D.throw=(pace-.5)*4;shots++}break;
+ case 'puzzle':show('office','Street quiz','<p>Going west from Centre St on 6 Ave SW, which street comes first?</p>'+btn('yes','1 St SW')+btn('no','2 St SW')+'<p id="reply"></p>'+btn('office','Desk'));break;
+ case 'yes':case 'no':put('reply',k==='yes'?'Correct! 1 St SW comes before 2 St SW.':'Try again. Street numbers increase as you go west.');break
+ }
+}
+ui.addEventListener('click',e=>{let b=e.target.closest('[data-do]');if(b)action(b.dataset.do)});
+ui.querySelector('[data-do=go]').onpointerdown=e=>{hold=true;move()};
+for(let name of ['pointerup','pointercancel','blur'])addEventListener(name,()=>hold=false);
+addEventListener('keyup',e=>{if(['w','arrowup'].includes(e.key.toLowerCase()))hold=false});
+addEventListener('keydown',e=>{
+ if(!D.active)return;
+ e.stopImmediatePropagation();let key=e.key.toLowerCase();
+ if(key==='escape'){e.preventDefault();action(!atlas.hidden?'closeMap':D.room?'leave':'map');return}
+ if(e.target.matches('input,textarea')||e.repeat||!atlas.hidden)return;
+ if(D.room){if(D.room==='court'&&key===' '){e.preventDefault();action('shoot')}return}
+ let cmd=({arrowup:'go',w:'go',arrowright:'right',d:'right',arrowleft:'left',a:'left',arrowdown:'back',s:'back',m:'map',h:'mount',e:'enter'})[key];
+ if(cmd){e.preventDefault();if(cmd==='go')hold=true;action(cmd)}
+},true);
+function update(dt){
+ if(!atlas.hidden||D.room==='directory')return;
+ D.time+=dt;
+ if(D.room==='lift'&&(travelling-=dt)<=0){if(D.floor===12)office();else show('sky','Sky lounge · 20','<p>Look out over the Calgary skyline.</p>'+btn('lift1','Office · 12')+btn('enter','Lobby'))}
+ else if(D.room==='lift')put('floor','Floor '+Math.ceil((1-travelling/1.9)*D.floor));
+ if(D.squat)D.squat=Math.max(0,D.squat-dt);
+ if(D.room==='court'){
+  if(flight){
+   flight+=dt;let t=Math.min(1.24,flight/1.18);
+   D.ball=[D.throw*t,1.45+1.6*t+8*t*(1-t),4-7*t];
+   if(t>=1.24){
+    const hit=Math.abs(D.throw)<=.4;score+=Number(hit);flight=0;D.ball=[0,1.45,4];
+    put('results',(hit?'Swish! ':'Miss. ')+score+' / '+shots+(shots===5?' · Round complete':''));
+    if(shots===5){let b=sheet.querySelector('[data-do=shoot]');b.dataset.do='court';b.textContent='New round'}
+   }
+  }else if(shots<5){pace=.5+.5*Math.sin(D.time*3.4);$('needle').style.left=(pace*99)+'%'}
+ }
+ if(D.room)return;
+ if(boost>0)boost-=dt;
+ const turn=((D.dir-D.yaw+6)%4+4)%4-2;
+ D.yaw+=Math.sign(turn)*Math.min(Math.abs(turn),dt*3.8);
+ D.yaw=(D.yaw+4)%4;
+ if(next&&Math.abs(turn)<.1){
+   let x=next.X-D.x,z=next.Z-D.z,d=Math.hypot(x,z),travel=dt*(D.walk?(boost>0?10:6):16);
+   if(d<=travel){D.here=next;D.x=next.X;D.z=next.Z;D.moving=false;next=null;
+    if(journey.length)move();else{let arrived=!!dest;dest=null;if(hold&&!arrived&&heading())move();else info()}
+   }else{D.x+=travel*x/d;D.z+=travel*z/d}
+ }
+}
+function start(){
+ if(D.active)return;
+ D.active=true;document.body.classList.add('inCity');ui.hidden=false;
+ if(location.hash!=='#downtown')history.replaceState(null,'','#downtown');
+ D.engine?.start();info();
+ if(!D.engine){$('flat').hidden=false;map()}
+ let prev=performance.now(),stamp=0;
+ function frame(t){let dt=Math.min(.075,(t-prev)/1000);prev=t;
+   if(!D.engine)update(dt);
+   if(t-stamp>60){stamp=t;drawMap($('mini'),true);if(!D.engine){let c=$('flat');c.width=1040;c.height=650;drawMap(c)}}
+   requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
+}
+D.start=start;D.update=update;D.open=map;
+document.addEventListener('click',e=>{if(e.target.closest('.cityLink')){e.preventDefault();start()}});
+return D
+})();
+
 const renderer=(()=>{try{return new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(error){
   try{return new T.WebGLRenderer({canvas,antialias:false,alpha:false})}catch(unavailable){
     for(const el of [canvas,$('tools'),$('giveDirect')])el.hidden=true;
@@ -959,7 +1286,7 @@ const renderer=(()=>{try{return new T.WebGLRenderer({canvas,antialias:true,alpha
       <h1 style="font-size:clamp(30px,8vw,48px);margin:12px 0">Stampede Dash</h1>
       <p style="font:17px/1.45 system-ui;color:#fff7e4">This browser couldn’t start 3D graphics. Try opening the game directly in Safari or Chrome with WebGL and graphics acceleration enabled.</p>
       <a href="https://emma-amechi.github.io/stampede-dash/gallery.html" style="display:block;text-decoration:none;font:bold 16px system-ui;color:#ffda79;margin:15px auto"><img style="width:100%;display:block;border-radius:10px;margin-bottom:9px" src="https://emma-amechi.github.io/stampede-dash/Bridge-4K.jpg" alt="Stampede Dash on the Peace Bridge">View the 4K gallery →</a>
-      <button class="go" type="button">Try again</button>
+      <a class="cityLink" href="#downtown">Explore the 2D map</a> <button class="go" type="button">Try again</button>
       <p style="font:16px/1.4 system-ui;color:#fff7e4">You can still support Calgary without playing.</p>
       <a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener" style="font:bold 17px system-ui;color:#ffda79;display:inline-block;padding:12px">Give to United Way ↗</a>
     </section>`;
@@ -1232,7 +1559,7 @@ const hoofShade=shadow(scene,0,0,2.21,3.58,.83),longShade=shadow(scene,0,0,1.64,
 const spring=(a,target,dt,k=100)=>{a.v=(a.v||0)+(target-(a.val||0))*k*dt;a.v*=Math.exp(-11*dt);return a.val=(a.val||0)+a.v*dt};
 let gait=0,tuck=0,sideLean=0;
 function pose(dt,speed,show=false){
- const airborne=!show&&S.y>.035,dead=!show&&S.dead,ducking=!show&&S.duck>0,idle=!show&&!S.run&&!dead,low=reduce.matches;
+ const airborne=!show&&S.y>.035,dead=!show&&S.dead,ducking=!show&&S.duck>0,idle=!show&&!S.run&&!dead&&!(district.active&&district.moving),low=reduce.matches;
  const beat=idle?.62:show?(low?.32:1.16):Math.max(.36,speed/8.15),prev=gait;gait+=dt*beat;
  let a=tau*gait,t=S.t,leap=airborne?clamp(S.y*2.9):0,stumble=dead?clamp(S.crashT/.92):0;
  tuck=mix(tuck,ducking?1:0,1-Math.exp(-dt*24));sideLean=mix(sideLean,show?0:clamp((S.x-LANES[S.lane])*.62,-1,1),1-Math.exp(-dt*12));
@@ -1474,7 +1801,7 @@ function avenue(b){
    box(g,0xe6a437,x-3.28*s,5.28,1.39,.53,1.36,.36);
    for(let j=0;j<3;j++)ball(g,j===2?'!#36ffb6':ink,x-3.28*s,5.71-j*.42,1.605,.148,.148,.066,true);
    glow(g,x-3.28*s,4.87,1.66,1.65,1.65,0x22ff99);
-   sign(g,s===1?STREETS[b]:'6 AVE SW',x-1.67*s,5.304,1.65,2.31,.635,'#076b5b','#ffffff');
+   sign(g,s===1?STREETS[b]:b===0?'6 AVE SE':'6 AVE SW',x-1.67*s,5.304,1.65,2.31,.635,'#076b5b','#ffffff');
    for(let q=0;q<25;q++){
     box(g,0x202124,s*6,.127,-5-2*q,3.78,.015,.022);
     if(q%4===0)pool(g,s*6.42,-5-2*q,2.9,5.7,0xff9149,.41)
@@ -1521,9 +1848,9 @@ function avenue(b){
    // Landmark dimensions use the game's original compressed city scale.
    let name='',base=s*8.52;
    if(b===0&&s===1){bow(g,8.6,-30).rotation.y=-pi/2;name='THE BOW'}
-   else if(b===2&&s===-1){for(let j=0;j<2;j++){const tw=group(g,-16,0,-18.4-23*j);tw.rotation.y=pi/2;block(tw,0,0,16+j*2,39+j*25,15,1,0,8+j*4)}name='SUNCOR ENERGY CENTRE'}
-   else if(b===3&&s===1){block(g,16.54,-31,16,74,22,2);block(g,21,-14,18,36,12,4);block(g,21,-46.5,16,12,9,0);name='BROOKFIELD PLACE'}
-   else if(b===3&&s===-1){for(let j=0;j<4;j++)block(g,-15-j%2*12,-18-Math.floor(j/2)*21,11,[42,33,29,35][j],14,3);name='BOW VALLEY SQUARE'}
+   else if(b===1&&s===1){for(let j=0;j<2;j++){const tw=group(g,-16,0,-18.4-23*j);tw.rotation.y=pi/2;block(tw,0,0,16+j*2,39+j*25,15,1,0,8+j*4)}name='SUNCOR ENERGY CENTRE'}
+   else if(b===2&&s===-1){block(g,16.54,-31,16,74,22,2);block(g,21,-14,18,36,12,4);block(g,21,-46.5,16,12,9,0);name='BROOKFIELD PLACE'}
+   else if(b===2&&s===1){for(let j=0;j<4;j++)block(g,-15-j%2*12,-18-Math.floor(j/2)*21,11,[42,33,29,35][j],14,3);name='BOW VALLEY SQUARE'}
    else for(let j=0;j<3;j++){const h=11+rng()*23;block(g,s*(15+rng()*1.9),-13.7-j*16,13,h,15,(j+b+(s+1))%5);block(g,s*19,-13.7-j*16,12,h+5,11,(b+j)%5)}
    // Podiums, glazing, canopies and name signs
    block(g,s*13.01,-30,10.4,5.84,47.6,(b+1)%4);
@@ -1534,15 +1861,9 @@ function avenue(b){
      const z=-10-shop*7.9;
      sticker(g,cafeMats[(shop+b)%3],s*7.58,1.89,z,7.7,3.04,-s*pi/2);
      for(let j of [-2,2])box(g,metal,s*7.52,1.89,z+j*1.9,.13,3.08,.092);
-     const places=['BOW COFFEE','THEATRE','6 AVENUE','ALBERTA','HOTEL','WESTERN'];
-     const neon=['#ff9a59','#ff4866','#9ae5fa','#fdd486','#72f5ec','#fce4ac'];
-     let i=(shop+b+(s+1)*2)%6;
-     sign(g,places[i],s*6.45,3.91,z,4.7,.86,'#10141f',neon[i],-s*pi/2);
-     if(shop===2&&b%2===0){
-       box(g,0x151629,s*6.33,4.75,z,1.27,2.79,.18);
-       for(let j=0;j<5;j++)sign(g,['H','O','T','E','L'][j],s*6.33,5.79-j*.515,z+.107,.97,.54,'#0c1823',neon[i]);
-       for(let k of [-1,1])box(g,'!'+neon[i],s*6.33+.552*k,4.75,z+.11,.041,2.69,.05)
-     }
+     const frontage=s===1?['THE BOW','SUNCOR','BOW VALLEY SQUARE','','CAFFE LEVANT','DEVILLE COFFEE','']:['','','BROOKFIELD PLACE','','','','KINGS FITNESS'];
+     let label=shop===3?frontage[b]:b===2&&s===-1&&shop===4?'DEVILLE COFFEE':'';
+     if(label)sign(g,label,s*6.45,3.91,z,5.74,.91,'#10141f','#ffeab9',-s*pi/2);
    }
    if(name){box(g,0x272844,s*7.89,1.38,-5.02,5.79,2.593,.457);sign(g,name,s*7.87,1.684,-4.781,5.569,1.122,'#21283d','#ffde99');box(g,white,s*7.88,2.731,-5.02,5.91,.097,.46);glow(g,s*7.892,2.785,-4.716,6,1,0xff9644,.48)}
  }
@@ -1687,12 +2008,22 @@ function passersBy(){
    shapePart.position.set(x,y,z);shapePart.scale.set(w,h,l);shapePart.rotation.set(angle,0,0);
    shapePart.updateMatrix();walkers.setMatrixAt(slot,shapePart.matrix);walkers.setColorAt(slot++,tonePart.set(c))
  }
- for(let i=0;i<28;i++){
-   const side=i%2?1:-1,dir=(i%7)<3?-1:1,t=S.t*(1.05+.061*(i%6)),offset=dir*t;
-   const z=((d+11*i+offset+1200)%99)-83;
-   const pos=(d-z+1000)%1000,city=pos>=500;
-   if(z>8||z<(lowMode?-34:-58)||pos>915||city&&Math.abs((pos-500)%60-30)>23)continue;
-   const u=(i*43)%11,x=side*(city?6.99-.024*u:side<0?4.75+.02*u:10.25-.045*u);
+ const D=district,free=D.active;
+ for(let i=0;i<(free?90:28)&&slot<546;i++){
+   const side=i%2?1:-1,t=S.t*(1.05+.061*(i%6)),u=(i*43)%11;
+   let dir=(i%7)<3?-1:1,x,z,city;
+   if(free){
+    x=D.xx[Math.floor(i/10)]+side*(6.12+.07*u);
+    const p=(t+i*13.51)%48;
+    z=Math.floor((i%10)/2)*38+7+Math.min(p,48-p);
+    dir=p<24?1:-1;city=true;
+    if(Math.hypot(D.x-x,D.z-z)>(lowMode?46:68))continue;
+   }else{
+    z=((d+11*i+dir*t+1200)%99)-83;
+    const pos=(d-z+1000)%1000;city=pos>=500;
+    if(z>8||z<(lowMode?-34:-58)||pos>915||city&&Math.abs((pos-500)%60-30)>23)continue;
+    x=side*(city?6.99-.024*u:side<0?4.75+.02*u:10.25-.045*u);
+   }
    const phase=t*4.9+i,H=.88+.019*u,floor=city?.124:-.11,y=floor+.78*H+.039*Math.abs(sin(phase));
    const coat=[0xae2336,0x255978,0xe89831,0x3a344d,0xddd6ad,0x127f80,0x602730][i%7];
    const tone=[0xe69a66,0x97492e,0x78361f,0xfbc49c][i%4];
@@ -1979,7 +2310,7 @@ const stage=titleScene.getObjectByName('promenade');
 reflectMaterial(stage.material,false);
 const bounceCam=new T.PerspectiveCamera(),flipY=new T.Matrix4().makeScale(1,-1,1);
 function drawScene(){
- if(world.visible)passersBy();
+ if(world.visible||district.active)passersBy();
  const menu=titleScene.visible,ultra=$('quality').value==='ultra';
  renderer.getDrawingBufferSize(waterLight.pixels.value);
  waterLight.rain.value=lowMode?0:1;
@@ -1994,7 +2325,7 @@ function drawScene(){
    bounceCam.projectionMatrix.copy(camera.projectionMatrix);
    bounceCam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
    bounceCam.matrixWorldNeedsUpdate=true;
-   const omit=[stage,track,soil,farSoil,hoofShade,longShade,lines,skyScreen];
+   const omit=[stage,track,soil,farSoil,hoofShade,longShade,lines,skyScreen];if(district.active)omit.push(district.ground);
    const old=omit.map(m=>m.visible);
    omit.forEach(m=>m.visible=false);
    const shadows=renderer.shadowMap.autoUpdate;
@@ -2022,7 +2353,7 @@ section(152,20,station);section(98,46,arena,24,0,-.15);section(332,46,arena,-28,
 section(932,66,peaceBridge,0,0,0,'Peace Bridge');
 // The section transform owns the lateral offset. Keep the line of sight clear in all three lanes.
 section(528,56,()=>tower(null,0,0,.76),-26);section(832,62,()=>tower(null,0,0,.72),25);
-for(let [d,name] of [[510,'The Bow'],[630,'Suncor Energy Centre'],[690,'Brookfield Place'],[695,'Bow Valley Square']])section(d,18,()=>group(),0,0,0,name);
+for(let [d,name] of [[510,'The Bow'],[582,'Suncor Energy Centre'],[640,'Brookfield Place'],[661,'Bow Valley Square']])section(d,18,()=>group(),0,0,0,name);
 function cloneArt(id,create){if(!cache.has(id))cache.set(id,create());return cache.get(id).clone()}
 const cabMat=new T.Matrix4();
 let train=null,trainAt=-200;
@@ -3012,6 +3343,7 @@ function follow(dt){
  if(!low)camera.rotateZ(-sideLean*.071+.006*sin(gait*tau));
 }
 function step(dt){
+ if(district.active){district.engine.step(dt);return}
  if(paused)return;
  isMenu=$('hud').hidden&&!reel;
  detailActor(isMenu||!lowMode&&(!!reel||$('quality').value==='ultra'||$('quality').value==='high'));
@@ -3128,6 +3460,236 @@ function frame(now){
 
 
 
+// Downtown shares the racing materials, renderer and articulated rider.
+district.engine=(()=>{
+ const D=district;
+ let town,blocks,rooms,road,walker,trainCar,ballMesh,activeRoom='';
+ const strides=[],tileSets=[],builtRooms=new Map();
+ const lamp='!#ffdf97',steel=0x203443,brass=0xc99a60;
+ function makeTile(i,j){
+  const seed=scatter(895+i*399+j*7021),g=group(),w=D.xx[i+1]-D.xx[i],a=w/2;
+  box(g,0x3a4552,0,.05,0,w-11,.12,27);
+  box(g,0x84929c,0,.04,0,w-10.6,.095,27.4);
+  const park=i===2&&j===2;
+  if(park){
+   box(g,0x214c42,0,.125,0,w-14,.075,23);
+   for(let k=0;k<8;k++)poplar(g,(k%4-1.5)*7,.12,k<4?-7:7,5+k%3,k,true);
+   for(let s of [-1,1])box(g,0x88817e,0,.18,s*2,w-12,.08,1.7);
+  }else{
+   const h=(j===3?10:18)+seed()*36;
+   if(i===7&&j===1)bow(g,0,9,67,17);
+   else if(i===5&&j===1)for(let s of [-1,1])for(let t of [-1,1])block(g,s*8,t*5.5,14,24+seed()*22,10,3,5);
+   else if(w>36){block(g,-8,0,17,i===5&&j===2?71:h,18,(i+j)%5,5,j===1?5:0);block(g,9,1,15,13+seed()*28,16,(i+2*j+1)%5,5)}
+   else block(g,0,0,w-19,h,17,(i+j)%5,5);
+   box(g,steel,0,2.47,0,w-17,4.94,21);
+   for(let k=0;k<4;k++){
+    let wall=group(g);wall.rotation.y=k*pi/2;
+    const half=k%2?10.5:a-8.5,d=k%2?a-8.5:10.5,n=Math.max(2,Math.round(half/4.5));
+    box(wall,steel,0,3.94,d,half*2+.6,.41,1.7);
+    box(wall,lamp,0,3.81,d+.87,half*2,.043,.058);
+    for(let m=0;m<n;m++){
+     let x=half*((m+.5)*2/n-1);
+     sticker(wall,seed()<.36?cafeMats[(m+i)%3]:facade((i+j+m)%4),x,1.95,d+.03,half*2/n-.09,3.57);
+     box(wall,0x131e26,x-half/n,1.94,d+.075,.19,3.84,.29);
+     box(wall,0x203647,x,1.94,d+.075,.076,3.75,.14);
+    }
+    for(let s of [-1,1]){
+     let x=s*(half-1.8);
+     cyl(wall,steel,x,2.51,d+2.64,.052,.104,5,7);
+     box(wall,steel,x,5,d+3.16,.24,.21,1.31);
+     box(wall,lamp,x,4.88,d+3.54,.197,.056,.49);
+     glow(wall,x,4.875,d+3.78,1.78,1.54,0xffbe69,.54);
+     box(wall,0x653733,x+.46*s,3.54,d+2.62,.82,1.72,.049);
+     starShape(wall,gold,x+.46*s,3.7,d+2.655,.27)
+    }
+   }
+   for(let s of [-1,1]){let x=(a-7)*s,z=6*s;box(g,steel,x,.41,z,1.34,.61,1.6);poplar(g,x,.72,z,3.74,i+j,true)}
+  }
+  bake(g);return g
+ }
+ function city(){
+  town=group(scene);town.add(walkers);blocks=group(town);rooms=group(scene);
+  // Do not repeat lane paint across cross streets.
+  const asphalt=canvasTex(256,256,(c,w,h)=>{let r=scatter(73);c.fillStyle='#38394c';c.fillRect(0,0,w,h);
+   for(let i=0;i<17000;i++){c.fillStyle=r()<.5?'#14152337':'#9091a630';c.fillRect(r()*w,r()*h,1+r()*2,1+r()*2)}
+  });
+  const ground=texMat(asphalt,false);asphalt.wrapS=asphalt.wrapT=T.RepeatWrapping;asphalt.repeat.set(42,24);
+  reflectMaterial(ground,false);road=sticker(town,ground,198,0,95,550,328);road.rotation.x=-pi/2;road.receiveShadow=true;D.ground=road;
+  const paint=group(blocks);
+  for(let i=0;i<9;i++)for(let j=0;j<6;j++){
+   const x=D.xx[i],z=D.Z(j);
+   if(i<8&&j<5)tileSets.push({i,j,x:(x+D.xx[i+1])/2,z:z+19});
+   for(let s of [-1,1]){
+    for(let k=-4;k<=4;k++){
+     box(paint,0xbbb7a0,x+5*s,.012,z+k*.83,1.32,.018,.39);
+     box(paint,0xbbb7a0,x+k*.83,.012,z+5*s,.39,.018,1.32)
+    }
+   }
+   if(j!==3&&j!==4&&i<8)for(let q=x+8;q<D.xx[i+1]-6;q+=5.4)box(paint,0xdab680,q,.014,z,2.66,.018,.099);
+   if(j<5)for(let q=8;q<32;q+=5.2)box(paint,0xebd292,x,.014,z+q,.09,.017,2.32);
+   const post=group(blocks,x-5.89,0,z-5.88);cyl(post,steel,0,1.95,0,.059,.091,4);
+   for(let d=0;d<4;d++){
+     let face=group(post);face.rotation.y=d*pi/2;
+     sign(face,d%2?D.av(j,i):D.stations[i],0,d%2?3.5:4.21,.09,3.02,.674,'#006852')
+   }
+   bake(post);post.userData.corner=true
+  }
+  for(let z of [-1.52,-.11,1.52,2.94])box(paint,0x9a9cac,198,.036,114+z,476,.05,.079);
+  for(let i=0;i<9;i++)if(i<8&&i!==3)for(let j of [1,2]){
+   if((i+j)%3!==0)continue;
+   const g=group(paint,D.xx[i],0,D.Z(j)+20);
+   box(g,steel,0,7.8,0,18,2.53,3.11);
+   for(let s of [-1,1]){
+    box(g,lamp,0,6.45,1.56*s,18,.076,.08);
+    for(let k=-6;k<=6;k++)box(g,k%4===0?'!#deaa76':0x356e90,k*1.31,7.76,s*1.58,1.24,1.97,.052)
+   }
+  }
+  bake(paint);
+  tower(blocks,D.X(6.8),D.Z(5)+13,.84);
+  for(let p of D.places){
+   const g=group(blocks,p.node.X,0,p.node.Z);
+   g.rotation.y=-p.side*pi/2;
+   const width=p.kind==='Garden'?6.6:Math.min(11.8,4+p.name.length*.37);
+   box(g,0x112936,0,4.92,-7.93,width+.2,1.59,.28);
+   sign(g,p.name.toUpperCase(),0,4.92,-7.77,width,1.47,'#102931','#ffe1a4');
+   box(g,'!#74f7da',0,.153,-5.64,3.4,.047,.24);
+   for(let s of [-1,1])box(g,lamp,s*1.61,1.88,-7.72,.062,3.52,.067);
+   sticker(g,cafeMats[p.i%3],0,1.9,-7.86,3.12,3.45);
+   sign(g,String(p.i+1).padStart(2,'0'),1.6,3.21,-6.91,1.11,.96,'#085f5c');
+   bake(g);g.userData.corner=true
+  }
+  trainCar=ctrain();blocks.add(trainCar);trainCar.rotation.y=pi/2;
+  // A light articulated street outfit with independent hips and shoulders.
+  walker=group(scene);let coat=group(walker,0,.98,0);
+  ball(coat,teal,0,.12,0,.294,.415,.216);ball(coat,scarlet,0,.425,0,.281,.098,.244);
+  ball(coat,0xa65a34,0,.669,0,.25,.281,.249);
+  ball(coat,hair,0,.745,.104,.261,.263,.195);
+  cyl(coat,vanilla,0,.878,0,.454,.45,.044,28);cyl(coat,vanilla,0,.978,0,.224,.313,.21,22);
+  cyl(coat,scarlet,0,.936,0,.294,.306,.055,22);
+  for(let s of [-1,1])ball(coat,ink,.097*s,.68,-.218,.033,.05,.027);
+  starShape(coat,gold,0,.097,.224,.151);bake(coat,true);
+  for(let s of [-1,1])for(let leg of [true,false]){
+    let m=group(walker,(leg?.14:.308)*s,leg?.88:1.28,0);
+    cyl(m,leg?denim:teal,0,leg?-.36:-.24,0,leg?.133:.101,leg?.09:.083,leg?.76:.5);
+    if(leg)ball(m,boot,0,-.776,-.048,.128,.104,.182);else ball(m,0xc57b46,0,-.511,0,.093,.104,.094);
+    bake(m,true);strides.push({m,sign:s*(leg?1:-1)})
+  }
+ }
+ function interior(type){
+  if(builtRooms.has(type))return builtRooms.get(type);
+  const g=group(rooms),wood=0x935733;
+  box(g,0x654731,0,-.125,0,20,.234,20);
+  for(let k=-15;k<16;k++)box(g,k%2?0xc18650:0xb47643,k*.6,.01,0,.589,.03,19);
+  for(let s of [-1,1]){
+   box(g,0x233443,s*8.44,3,0,.21,6,19);
+   box(g,lamp,s*8.29,.223,0,.08,.073,19);
+   for(let q=-4;q<6;q+=2){box(g,steel,s*8.24,2.91,q,.11,5.9,.23);box(g,lamp,s*8.16,3.7,q,.08,1.61,.12)}
+  }
+  if(type==='sky'||type==='office'){
+   for(let j=-4;j<=4;j++)box(g,steel,j*2,3,-5,.076,7,.082);
+   box(g,steel,0,1.02,-5,17,.06,.08)
+  }else{
+   box(g,0x243541,0,3,-5.3,17,7,.2);
+   for(let k=-14;k<=14;k++)box(g,wood,k*.58,3,-5.143,.123,6.42,.11)
+  }
+  if(type==='cafe'){
+   sticker(g,cafeMats[0],0,2.9,-4.93,16,6.22);
+   box(g,wood,0,.68,-1,9,1.35,1.74);box(g,0xefe1c7,0,1.425,-1,9.3,.15,1.97);
+   for(let j of [-1,0,1]){
+    const x=j*1.21;
+    cyl(g,j===1?teal:vanilla,x,1.72,-.52,.164,.121,.423,24);
+    cyl(g,0x381d12,x,1.938,-.52,.149,.148,.02,24);
+    cyl(g,brass,x*2.2,4.28,-1,.118,.386,.53);cyl(g,lamp,x*2.2,4.03,-1,.32,.32,.042);
+    rod(g,steel,[x*2.2,4.5,-1],[x*2.2,7,-1],.018)
+   }
+  }else if(type==='lobby'||type==='lift'){
+   for(let s of [-1,1]){
+    box(g,0x758699,s*.91,2,-4.91,1.795,4,.19);box(g,lamp,s*1.88,2,-4.76,.06,4,.15);
+    box(g,0x27313a,s*2.26,1.72,-4.81,.34,.71,.19);ball(g,gold,s*2.26,1.8,-4.66,.091)
+   }
+   sign(g,'↑   12    /    20',0,4.45,-4.61,3.21,.71,'#192326','#ffdb75')
+  }else if(type==='office'||type==='sky'){
+   for(let i=-1;i<=1;i++){
+    let x=i*4;
+    box(g,wood,x,1.08,-1,3.14,.16,1.65);
+    for(let s of [-1,1]){box(g,steel,x+s*1.36,.54,-1,.128,1.08,1.32);cyl(g,teal,x+s*1.05,1.36,-1,.125,.11,.36)}
+    if(type==='office'){box(g,steel,x,1.55,-1.38,.179,.82,.1);box(g,ink,x,2.03,-1.35,1.97,1.17,.089);
+     sign(g,'CAREER DESK',x,2.04,-1.29,1.83,.947,'#115774','#9bffdf');box(g,0x45495a,x,1.23,-.61,1.08,.048,.38)}
+   }
+  }else if(type==='court'){
+   box(g,0x921c28,0,.038,-2.25,4.88,.019,5.44);
+   for(let x of [-2.45,2.45])box(g,white,x,.055,-2.21,.056,.021,5.55);
+   for(let y of [-4.9,.51])box(g,white,0,.056,y,4.93,.022,.079);
+   let ring=mesh(g,new T.TorusGeometry(1.73,.038,6,64),white,0,.067,.49);ring.rotation.x=pi/2;
+   box(g,steel,0,2,-4.33,.19,4.07,.27);box(g,0xe7e7df,0,3.48,-3.54,2.47,1.46,.124);
+   for(let i of [-1,1]){box(g,red,i*.49,3.4,-3.45,.043,.68,.051);box(g,red,0,3.4+i*.32,-3.45,1,.042,.051)}
+   mesh(g,new T.TorusGeometry(.472,.039,10,48),0xff551f,0,3.05,-3).rotation.x=pi/2;
+   for(let i=0;i<12;i++){let a=i*pi/6;for(let s of [-1,1])rod(g,white,[.453*cos(a),3.02,-3+.453*sin(a)],[.29*cos(a+s*.45),2.42,-3+.29*sin(a+s*.45)],.011,.011,4)}
+  }else if(type==='gym'){
+   for(let j of [-1,1]){
+    for(let s of [-1,1]){box(g,steel,j*3+s*1.3,1.48,-2,.16,3,.14);
+     for(let k=0;k<3;k++)cyl(g,k===0?red:ink,j*3+s*(1.32+k*.17),1.64,-1.74,.542,.542,.15,24).rotation.z=pi/2}
+    box(g,ink,j*3,.61,-.78,1,.23,2.85);cyl(g,0xc2c8cb,j*3,1.64,-1.74,.044,.044,3.71,12).rotation.z=pi/2
+   }
+   sign(g,'TRAINING FLOOR',0,3.6,-4.97,5,1.12)
+  }else{
+   for(let j=-3;j<=3;j++){poplar(g,j*2,0,-3,3+(j%2),j+4,true);box(g,wood,j*2,.28,-3,1.42,.63,1.32)}
+  }
+  bake(g);
+  if(type==='court'){
+    ballMesh=group(g);ball(ballMesh,0xfb6b24,0,0,0,.215);
+    for(let i=0;i<3;i++)mesh(ballMesh,new T.TorusGeometry(.213,.007,5,32),ink).rotation.y=i*pi/3;
+    mesh(ballMesh,new T.TorusGeometry(.214,.007,5,32),ink).rotation.x=pi/2
+  }
+  builtRooms.set(type,g);return g
+ }
+ function stepCity(dt){
+  D.update(dt);
+  const room=D.room==='directory'?'':D.room,walking=D.walk||!!room,wide=camera.aspect>1;
+  S.t+=dt;S.x=S.y=0;S.lane=1;S.zoneMix=1;
+  skyUniform.show.value=room?1:0;skyUniform.k.value=.59;skyUniform.snow.value=0;
+  skyUniform.time.value=S.t;
+  hemi.intensity=room?.95:.73;hemi.color.set(0xe2edff);hemi.groundColor.set(0x928299);
+  sun.position.set(-7,10,6);sun.intensity=.92;rim.position.set(4,3,-5);rim.intensity=.81;
+  scene.fog.color.set(0x48577b);scene.fog.near=33;scene.fog.far=lowMode?95:126;
+  const a=D.yaw*pi/2;
+  town.visible=!room;rooms.visible=!!room;
+  walker.visible=walking&&(!room||room==='gym'||room==='park'||room==='lobby');
+  player.visible=!walking;hoofShade.visible=!room;longShade.visible=false;
+  if(room!==activeRoom){for(let g of builtRooms.values())g.visible=false;if(room)interior(room).visible=true;activeRoom=room}
+  if(!room){
+   town.position.set(-D.x,0,-D.z);
+   for(let tile of tileSets){
+    let close=Math.hypot(tile.x-D.x,tile.z-D.z)<(lowMode?102:138);
+    if(close&&!tile.obj){tile.obj=makeTile(tile.i,tile.j);tile.obj.position.set(tile.x,0,tile.z);blocks.add(tile.obj)}
+    if(tile.obj)tile.obj.visible=close
+   }
+   for(let child of blocks.children)if(child.userData.corner)child.visible=Math.hypot(child.position.x-D.x,child.position.z-D.z)<84;
+   trainCar.position.set((D.time*10+280)%550-65,.057,115.9);
+   trainCar.visible=Math.abs(D.z-114)<70&&Math.abs(D.z-114)>5;
+   if(!walking){
+    player.rotation.y=-a;player.scale.setScalar(1);player.position.set(0,0,0);pose(dt,14,false);
+   }
+   hoofShade.position.set(0,.03,0);hoofShade.rotation.z=-a;
+   if(walking)hoofShade.scale.set(1.5,1.3,1);
+   const dist=walking?5.23:7.6;
+   camera.position.set(-sin(a)*dist,walking?2.43:3.51,cos(a)*dist);
+   camera.lookAt(sin(a)*4,walking?1.36:1.94,-cos(a)*4);
+  }else{
+   if(room==='court'&&D.ball){ballMesh.position.set(...D.ball);ballMesh.rotation.x=D.time*3}
+   const shift=wide?2.68:0;
+   camera.position.set(shift,room==='court'?3.28:2.42,room==='court'?7.25:room==='lift'?1.54:6.92);
+   camera.lookAt(shift*.62,room==='court'?(wide?1.48:.62):wide?1.83:.42,-2.8)
+  }
+  walker.rotation.y=room?0:-a;
+  walker.position.set(0,D.squat?-.46*sin(pi*D.squat/.74):0,room?1.7:0);
+  for(let {m,sign} of strides)m.rotation.x=sign*(room?0:D.moving?.51*sin(D.time*10):0)+(D.squat?.7*sin(pi*D.squat/.74):0);
+  const fov=room?wide?53:70:wide?61:76;
+  if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
+ }
+ return {start(){city();isMenu=false;world.visible=false;titleScene.visible=false;resetVisuals();stepCity(0);last=performance.now()},step:stepCity}
+})();
+
 reset(); renderTeams(); renderBoards(); setMute(muted);
 if (window.SD_PUBLIC) {
   $('privBody').innerHTML = `<p><b>No account, no sign-in.</b> The game counts visits and button clicks as anonymous totals, such as how many people played and how many clicked each Donate amount. These totals can't be traced to you: no names, emails, cookies or IP addresses are stored.</p><p><b>On your device only:</b> your team choice, best score and whether you've seen the intro stay in your own browser.</p><p><b>If you send the "Talk to Emmanuel" form,</b> it opens your own email app with the message already written. Nothing is saved by the game. United Way receives only what you choose to send.</p><p><b>Never collected:</b> payment details. Gifts are made on United Way's own donate page.</p>`;
@@ -3140,6 +3702,7 @@ envLoader.onLoad=()=>{drawScene();$('loading')?.remove()};
 
 last=performance.now();requestAnimationFrame(frame);
 }
+if(location.hash==='#downtown')district.start();
 }
 </script>
 </body>

@@ -3,7 +3,56 @@
 **Created by Emmanuel Amaechi**  
 Built with GPT-6.3 Astra (Medium)
 
-[**Play Stampede Dash**](https://emma-amechi.github.io/stampede-dash/)
+[**Explore downtown Calgary**](https://emma-amechi.github.io/stampede-dash/#downtown) · [**Race for United Way**](https://emma-amechi.github.io/stampede-dash/)
+
+![Riding west on 6 Avenue in Downtown mode](Downtown.jpg)
+
+## Astra Edition 4.0 · Downtown
+
+Start at 6 Avenue SW and 1 Street SW, facing west. Tap forward once to reach Brookfield Place. Dismount and take the game elevator to Office 12 for a street quiz or the career desk. Outside, continue west to Deville Coffee for a virtual latte. Search for “basketball” on the map to try five free throws.
+
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Move to the next point or hold to keep going | W or ↑ | ↑ |
+| Turn left or right | A or D | Curved arrows |
+| Turn around | S or ↓ | ↓ |
+| Ride or walk | H | Dismount or Ride horse |
+| Visit a stop | E | Enter |
+| Pick a route or fast travel | M | Map & places |
+| Take a shot | Space | Shoot |
+
+The playable grid has 54 junctions between 4 and 9 Avenue, from 7 Street SW to 1 Street SE. Choose any of 17 stops in the directory, or select a junction on the large map. Follow streets traces a route through the game. WebGL enables 3D, with a map view available on devices without WebGL.
+
+### Geography and activities
+
+The [City of Calgary downtown map](https://www.calgary.ca/content/dam/www/transportation/tp/documents/strategy/parking-limit-boundaries-reinvestment-maps-opt.pdf#page=8) and Google Maps helped check the street layout. Each stop has a source and a Google Maps link for checking the real destination. The game compresses blocks and simplifies connections. Entrances, traffic rules, transit access and pedestrian routes differ from real life. Use current local directions when visiting Calgary.
+
+Buildings, floor numbers, workouts, basketball courts, coffee and office activities are imagined for play. A listing implies no affiliation or endorsement. The career desk links to [SECURE](https://join.secure.ca/jobs) and [Suncor](https://www.suncor.com/en-CA/careers). Check current openings and locations there. The optional cover note stays in the game until you leave the desk. Review and send applications yourself on the employer’s site.
+
+<details>
+<summary>Downtown places and address references</summary>
+
+- [Brookfield Place](https://secure.ca/facility/calgary) · 225 6 Ave SW
+- [Deville Coffee](https://www.devillecoffee.ca/calgary-cafes) · Level 1 · 225 6 Ave SW
+- [Suncor Energy Centre](https://www.suncor.com/en-ca/who-we-are/locations/head-office) · 150 6 Ave SW
+- [The Bow](https://hrreit.ca/bowweb/bowindex.html) · 500 Centre St SE
+- [Bow Valley Square](https://bowvalleysquare.com/contact/) · 205 5 Ave SW
+- [Monogram Coffee](https://www.visitcalgary.com/eat-and-drink/cafes-and-bakeries/monogram-fifth-avenue-place) · 420 2 St SW
+- [GYMVMT Downtown](https://gymvmt.com/clubs/downtown-calgary/) · Unit 252 · 414 3 St SW
+- [Caffe Levant](https://caffelevantyyc.ca/visit) · 550 6 Ave SW
+- [Deville Coffee · Sixth Avenue](https://www.devillecoffee.ca/calgary-cafes) · 600 6 Ave SW
+- [Kings Fitness Downtown](https://kingsfitness.ca/downtown/) · 717 6 Ave SW
+- [Phil & Sebastian](https://philsebastian.com/pages/locations) · +15 level · 225 7 Ave SW
+- [CORE Shopping Centre](https://coreshopping.ca/pages/core-getting-here/) · 324 8 Ave SW
+- [Devonian Gardens](https://www.calgary.ca/parks/devonian-gardens.html) · Inside the CORE · 8 Ave SW
+- [Fairmont Palliser](https://www.fairmont.com/en/hotels/calgary/fairmont-palliser.html) · 133 9 Ave SW
+- [Calgary Tower](https://www.calgarytower.com/contact-faq) · 101 9 Ave SW
+- [Deville Coffee · SKY Café](https://www.devillecoffee.ca/calgary-cafes) · Unit 100 · 685 Centre St SW
+- [Deville Coffee · Fifth Avenue](https://www.devillecoffee.ca/calgary-cafes) · 333 5 Ave SW
+
+</details>
+
+## The race
 
 ![Stampede Dash in Calgary](thumb.jpg)
 
