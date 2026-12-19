@@ -937,8 +937,23 @@ const smallRound=new T.SphereGeometry(1,10,7),mediumRound=new T.SphereGeometry(1
 const rng=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)'), canvas=$('c');
 const renderer=(()=>{try{return new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(error){
-  $('loading').textContent='Stampede Dash needs WebGL. Open this file in a browser with graphics acceleration enabled.';$('loading').style.cssText='padding:12%;text-align:center;z-index:6;background:#171731';throw error
+  try{return new T.WebGLRenderer({canvas,antialias:false,alpha:false})}catch(unavailable){
+    for(const el of [canvas,$('tools'),$('giveDirect')])el.hidden=true;
+    const panel=$('loading');
+    panel.style.cssText='padding:16px;text-align:center;overflow:auto;z-index:999;background:radial-gradient(ellipse at top,#553561,#111329 80%)';
+    panel.innerHTML=`<section style="max-width:430px;margin:auto">
+      <span style="font:18px West;letter-spacing:3px">★ ASTRA EDITION ★</span>
+      <h1 style="font-size:clamp(30px,8vw,48px);margin:12px 0">Stampede Dash</h1>
+      <p style="font:17px/1.45 system-ui;color:#fff7e4">This browser couldn’t start 3D graphics. Try opening the game directly in Safari or Chrome with WebGL and graphics acceleration enabled.</p>
+      <button class="go" type="button">Try again</button>
+      <p style="font:16px/1.4 system-ui;color:#fff7e4">You can still support Calgary without playing.</p>
+      <a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener" style="font:bold 17px system-ui;color:#ffda79;display:inline-block;padding:12px">Give to United Way ↗</a>
+    </section>`;
+    panel.querySelector('button').onclick=()=>location.reload();
+    return null
+  }
 }})();
+if(renderer){
 const scene=new T.Scene(), camera=new T.PerspectiveCamera(56,1,.09,340);
 scene.fog=new T.Fog(0xffbf88,25,142);
 const hemi=new T.HemisphereLight(0xfff4ff,0xffc1a2,.98),sun=new T.DirectionalLight(0xffdbac,1.45),rim=new T.DirectionalLight(0xffc47e,1.2);
@@ -2915,6 +2930,7 @@ if (window.SD_PUBLIC) {
 }
 $('loading').remove(); if (saved.introDone) { $('start').hidden = false; $('play').focus(); } else showIntro('q1');
 step(0);renderer.render(scene,camera);last=performance.now();requestAnimationFrame(frame);
+}
 }
 </script>
 </body>
