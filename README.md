@@ -16,7 +16,7 @@ Pledges in the game are pretend points, not real money. The Donate buttons open 
 ## Turn on anonymous counting (about 5 minutes)
 
 1. Create a free site at https://www.goatcounter.com. It uses no cookies and stores no personal data. Check that its free plan fits your use (it is for non-commercial use), or swap in the analytics tool United Way already uses.
-2. In `index.html`, set `window.SD_GC_CODE = 'yourcode'` (the part before `.goatcounter.com`).
+2. The site code `stampede-dash` is already set in `index.html` (`window.SD_GC_CODE`). Change it if you use another GoatCounter site.
 3. Host the folder. GitHub Pages works: Settings > Pages > Deploy from branch > `main` / root. Pages on a **private** repo needs a paid GitHub plan, otherwise make the repo public first (see the checklist below).
 
 ## What you'll see in GoatCounter
