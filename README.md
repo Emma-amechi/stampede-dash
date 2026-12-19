@@ -7,6 +7,22 @@ Built with GPT-6.3 Astra (Medium)
 
 ![Riding west on 6 Avenue in Downtown mode](Downtown.jpg)
 
+## Astra Edition 4.2 · Transit spotting
+
+Choose **Map & places → Spot a bus** and pick an avenue. The camera turns toward approaching buses. Look for the nearby route and destination under the score, or read the signs on the vehicles.
+
+| Playable stretch | Services and destinations |
+| --- | --- |
+| 5 Avenue eastbound | 301 MAX Green to North Pointe, 304 MAX Yellow to City Centre, 503 Symons Valley Express to Sage Hill |
+| 6 Avenue westbound | 301 MAX Green and 503 to City Centre, 304 MAX Yellow to Woodpark |
+| 9 Avenue eastbound at Centre Street | 307 MAX Purple to East Hills |
+| 7 Avenue westbound | 201 Red Line to Tuscany and 202 Blue Line to 69 Street |
+| 7 Avenue eastbound | 201 Red Line to Somerset–Bridlewood and 202 Blue Line to Saddletowne |
+
+The game models selected straight sections of these routes. Vehicles appear and leave at the limits of their sections. Timing, spacing and lanes are simulated. The race remains an arcade course. For real trips, check [Calgary Transit](https://www.calgarytransit.com/).
+
+Route references include [MAX Green](https://www.calgarytransit.com/content/dam/transit/files/pocketschedule/MG_MAX_Green_Aug31_2026.pdf), [MAX Yellow](https://www.calgarytransit.com/content/dam/transit/rider-information/max/304_MAX%20Yellow_Jan_2024.pdf), [MAX Purple](https://www.calgarytransit.com/content/dam/transit/rider-information/max/307_MAX%20Purple_Mar_2025.pdf), [503](https://www.calgarytransit.com/content/dam/transit/service-updates/service-changes/route-change-winter-2026/503_Dec_2026.pdf) and the [CTrain map](https://www.calgarytransit.com/content/dam/transit/service-updates/service-changes/route-change-winter-2026/Red%20Line_Dec_2026.pdf).
+
 ## Astra Edition 4.1 · United Way challenge
 
 Ride alongside taxis, buses, cars and pickups. Choose **Map & places → Find a train** to head to 7 Avenue. Traffic is scenery, so a passing vehicle never ends your exploration.

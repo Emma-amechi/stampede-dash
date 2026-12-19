@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stampede Dash · Astra Edition 4.1 · Calgary</title>
+<title>Stampede Dash · Astra Edition 4.2 · Calgary</title>
 <meta name="theme-color" content="#171731">
 <meta name="description" content="Gallop through Calgary, dodge traffic and ride for your team. Play for pretend points and support United Way of Calgary and Area with an optional real gift.">
 <meta name="author" content="Emmanuel Amaechi">
@@ -484,10 +484,14 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 @media(max-width:480px){#city #perks>*{font-size:12px;padding:5px}#cityHeader{gap:4px}#cityHeader>.glass{padding:8px}#cityHint{font-size:11px}#city #perks{flex-wrap:wrap}}
 @media(max-width:370px){#mini{width:88px;height:60px}#city #corner button{font-size:11px}}
 @media(max-height:500px){#city #cityHint{display:none}#city #perks>*{min-height:32px;font-size:11px;padding:4px 7px}}
+#city #serviceTag{margin-top:6px;border-left:4px solid;padding-left:5px;line-height:1.3;font-size:13px}
+#serviceID{display:inline-block;border-radius:4px;padding:2px 6px}
+#serviceTo{display:block;font-weight:700;margin-top:2px}
+@media(max-height:450px){#city #serviceTag{font-size:11px;display:flex;gap:4px}#city #cityLabel{display:none}}
 </style>
 <div id="city" hidden>
 <canvas id="flat" hidden></canvas>
-<div id="cityHeader"><div class="glass"><div class="eyebrow" id="cityLabel"></div><strong id="cityLoc"></strong><span class="sub" id="cityHint"></span><div id="perks"><button data-do="impact"><span id="totalPts">★ 0 pts</span>United Way quiz</button><a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener" aria-label="Donate to United Way of Calgary and Area">Donate ↗</a></div></div>
+<div id="cityHeader"><div class="glass"><div class="eyebrow" id="cityLabel"></div><strong id="cityLoc"></strong><span class="sub" id="cityHint"></span><div id="perks"><button data-do="impact"><span id="totalPts">★ 0 pts</span>United Way quiz</button><a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener" aria-label="Donate to United Way of Calgary and Area">Donate ↗</a></div><div hidden id="serviceTag"><b id="serviceID"></b><span id="serviceTo"></span></div></div>
 <div id="corner"><button id="radar" data-do="map" aria-label="Open street map"><canvas id="mini" width="360" height="238"></canvas></button><button data-do="map">Map &amp; places</button></div></div>
 <span id="prize" aria-live="polite"></span><section id="impact" hidden><section class="glass" id="challenge" role="dialog" aria-label="United Way challenge"></section></section>
 <div id="cityFoot"><div id="dpad"><button class="gold" data-do="go" aria-label="Forward">↑</button><button data-do="left" aria-label="Turn left">↶</button><button data-do="back" aria-label="Turn around">↓</button><button data-do="right" aria-label="Turn right">↷</button></div><div id="context"></div></div>
@@ -499,6 +503,10 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 <div><canvas width="1040" height="650" id="bigMap"></canvas>
 <p class="sub">North is up. Tap a crossing to travel there, or choose a place below. The yellow dot is you. The red line is the 7 Avenue transit corridor. Dashed paths are game connections.</p>
 <div class="rowx"><button data-do="train" class="gold">Find a train</button><button data-do="help">How to play</button><button data-do="exit">Back to race menu</button><a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">Give to United Way ↗</a></div>
+<h3>Spot a bus</h3>
+<div class="rowx"><button data-do="busView1">5 Ave · East</button><button data-do="busView2">6 Ave · West</button><button data-do="busView5">9 Ave · East</button></div>
+<p class="sub">Watch for 301 MAX Green, 304 MAX Yellow and 503 Express on 5 and 6 Avenue. Look for 307 MAX Purple at Centre Street on 9 Avenue. On 7 Avenue, Red Line trains run west to Tuscany or east to Somerset–Bridlewood. Blue Line trains run west to 69 Street or east to Saddletowne.</p>
+<p class="sub">Simulated service on selected blocks. Check <a href="https://www.calgarytransit.com/" target="_blank" rel="noopener">Calgary Transit ↗</a> for real trips.</p>
 <p class="sub">Simplified street grid for play. Block lengths, entrances, interiors and activities are artistic interpretations. Travel works both ways in the game. Check real routes, access and opening times before visiting.</p></div>
 <div><input id="findPlace" placeholder="Find coffee, offices, gyms…" aria-label="Find a place"><div id="list"></div></div>
 </div></div></section>
@@ -1121,6 +1129,48 @@ function community(answer){
  '<div class="rowx">'+link('https://calgaryunitedway.org/donate/','Donate to United Way')+btn('resumeCity','Resume game','mint')+'</div>';
  $('challenge').scrollTop=0
 }
+// Simulated services on the sections of Calgary's transit network inside the game.
+const colours={301:'#00764b',304:'#ffcd22',307:'#7935ac',503:'#135b91',201:'#c62a3a',202:'#135bb9'};
+const titles={301:'MAX Green',304:'MAX Yellow',307:'MAX Purple',503:'Express',201:'Red Line',202:'Blue Line'};
+function service(id,to,dir){
+ return {id,to,dir,label:titles[id],colour:colours[id],ink:id===304?'#141e2a':'#ffffff'}
+}
+D.buses=[];D.trains=[];
+function corridor(row,dir,order,phase){
+ for(let i=0;i<10;i++){
+  const [id,to,min,max]=order[i%order.length];
+  D.buses.push({...service(id,to,dir),min,max,z:row*38+dir*2.72,offset:i*54+phase})
+ }
+}
+corridor(1,1,[[301,'North Pointe',52,344],[503,'Sage Hill',52,344],[304,'City Centre',52,292]],26);
+corridor(2,-1,[[301,'City Centre',0,344],[304,'Woodpark',-24,292],[503,'City Centre',0,344]],39);
+corridor(5,1,[[307,'East Hills',292,425]],7);
+for(let dir of [-1,1])for(let i=0;i<6;i++){
+ const blue=i%2===1,to=dir<0?(blue?'69 Street':'Tuscany'):(blue?'Saddletowne':'Somerset–Bridlewood');
+ D.trains.push({...service(blue?202:201,to,dir),offset:dir*96*i+(dir>0?295:347),z:114+dir*2.18})
+}
+function transitTick(){
+ let nearest=null,dist=53;
+ for(let list of [D.buses,D.trains])for(let v of list){
+  const rail=list===D.trains,period=rail?576:540;
+  v.x=((v.offset+v.dir*D.time*(rail?10:8))%period+period)%period-(rail?56:72);
+  v.active=rail||v.x>=v.min&&v.x<=v.max;
+  if(!v.active||Math.abs(v.z-D.z)>6)continue;
+  const d=Math.abs(v.x-(rail?10.53*v.dir:0)-D.x);
+  if(d<dist){nearest=v;dist=d}
+ }
+ const bar=$('serviceTag');
+ if(D.room||!nearest){bar.hidden=true;return}
+ if(D.nearest!==nearest){
+  D.nearest=nearest;
+  bar.style.borderColor=nearest.colour;
+  $('serviceID').style.background=nearest.colour;
+  $('serviceID').style.color=nearest.ink;
+  put('serviceID',nearest.id+' '+nearest.label);
+  put('serviceTo',(nearest.dir===1?'EB':'WB')+' · '+nearest.to)
+ }
+ bar.hidden=false
+}
 function locate(o){return o.place?o.place.name:av(o.z,o.x)+' × '+stations[o.x]}
 function heading(){return D.here.links[D.dir]}
 function info(){
@@ -1145,7 +1195,7 @@ function move(){
  notice='';D.dir=D.here.links.indexOf(next);D.moving=true;info()
 }
 function travel(o,instant=false){
- D.railTrip=false;if(D.room)leave();hold=false;auto=false;dest=null;journey=[];notice='';atlas.hidden=true;
+ D.arrivalDir=null;if(D.room)leave();hold=false;auto=false;dest=null;journey=[];notice='';atlas.hidden=true;
  if(instant){D.here=o;D.x=o.X;D.z=o.Z;next=null;D.moving=false;D.dir=o.place?(o.place.side+1)%4:3;D.yaw=D.dir;info();return}
  dest=o;journey=path(next||D.here,o);
  if(!next&&journey.length)move();else if(!next){dest=null;info()}else info()
@@ -1177,19 +1227,19 @@ function drawMap(c,mini=false){
  for(let p of places){let [x,y]=xy(p.node.X,p.node.Z);if(!mini){y+=dz[p.side]*21;x+=dx[p.side]*21+pinOffset(p)}
  dot(x,y,mini?4:17,'#6eead2');if(!mini){g.font='bold 18px system-ui';g.fillStyle='#082330';g.fillText(p.i+1,x,y)}}
  if(mini||c.id==='flat'){
-   for(let dir of [-1,1])for(let i=0;i<5;i++){
-    const front=((dir*112*i+(dir>0?295:347)+dir*D.time*10)%560+560)%560-56;
-    for(let t=0;t<3;t++){
-     const px=front-t*10.53*dir;if(px<0||px>396)continue;
-     let [rx,rz]=xy(px,114+dir*2.18);
-     g.fillStyle='#ff8478';g.fillRect(rx-(mini?4:10),rz-(mini?2:3),mini?8:20,mini?4:6);
-     g.fillStyle='#fff3cf';g.fillRect(rx-(mini?3:9),rz-1,mini?6:18,2)
-    }
+   for(const v of D.trains)for(let t=0;t<3;t++){
+    const px=v.x-t*10.53*v.dir;if(px<0||px>396)continue;
+    let [rx,rz]=xy(px,v.z);g.fillStyle=v.colour;g.fillRect(rx-(mini?4:10),rz-(mini?2:3),mini?8:20,mini?4:6);
+    g.fillStyle='#fff3cf';g.fillRect(rx-(mini?3:9),rz-1,mini?6:18,2)
    }
-   if(!mini)for(let j of [0,1,2,5])for(let dir of [-1,1])for(let i=0;i<10;i++){
-    let px=((i*54+j*17+(dir>0?3:31)+dir*D.time*(dir>0?8:9))%540+540)%540-72;
+   for(const v of D.buses)if(v.active&&v.x>=0&&v.x<=396){
+    const [rx,rz]=xy(v.x,v.z);g.fillStyle=v.colour;g.fillRect(rx-(mini?4:16),rz-(mini?2:9),mini?8:32,mini?5:18);
+    if(!mini){g.fillStyle=v.ink;g.font='bold 14px system-ui';g.fillText(v.id,rx,rz)}
+   }
+   if(!mini)for(let j of [0,1,2,5])for(let i=0;i<10;i++){
+    const dir=j===1||j===5?1:-1,px=((i*54+j*17+31+dir*D.time*9)%540+540)%540-72;
     if(px<0||px>396)continue;
-    const [rx,rz]=xy(px,j*38+dir*2.72);
+    const [rx,rz]=xy(px,j*38-dir*2.72);
     g.fillStyle=['#ef6865','#55d2e8','#f6eabe'][i%3];g.fillRect(rx-6,rz-3,12,6)
    }
  }
@@ -1210,7 +1260,7 @@ $('bigMap').onclick=e=>{
  if(near)travel(near)
 };
 function show(room,title,html){
- D.room=room;hold=false;$('cityFoot').hidden=true;$('corner').hidden=true;sheet.hidden=false;
+ D.room=room;$('serviceTag').hidden=true;hold=false;$('cityFoot').hidden=true;$('corner').hidden=true;sheet.hidden=false;
  sheet.innerHTML='<div class="eyebrow">Downtown  /  '+(room==='directory'?'Place guide':'Simulation')+'</div><h2>'+title+'</h2>'+html+'<div class="rowx" style="margin-top:9px">'+btn('leave',room==='directory'?'Close':'Back outside')+'</div>';sheet.scrollTop=0;info()
 }
 function leave(){sheet.hidden=true;D.room='';flight=0;travelling=0;D.ball=null;sheet.innerHTML='';$('cityFoot').hidden=false;$('corner').hidden=false;info()}
@@ -1239,7 +1289,11 @@ function action(k){
  if(k==='resumeCity'){impact.hidden=true;return}
  if(k==='nextquiz'){challenge=(challenge+1)%missions.length;return community()}
  if(k==='answer0'||k==='answer1')return community(+k.slice(-1));
- if(k==='train'){travel(grid[33]);if(next)D.railTrip=true;else{D.dir=3;info()}return}
+ if(k.startsWith('busView')){
+  const j=+k.slice(7),face=j===2?1:3;travel(grid[j*9+(j===5?7:5)]);
+  if(next)D.arrivalDir=face;else{D.dir=face;info()}return
+ }
+ if(k==='train'){travel(grid[33]);if(next)D.arrivalDir=3;else{D.dir=3;info()}return}
  if(k.startsWith('pick'))return choose(places[+k.slice(4)]);
  if(k.startsWith('route')||k.startsWith('fast'))return travel(places[+k.replace(/\D/g,'')].node,k.startsWith('fast'));
  if(k.startsWith('drink')){
@@ -1257,7 +1311,7 @@ function action(k){
  case 'left':case 'right':case 'back':{
    if(next){notice='Stop first';return}
    D.dir=(D.dir+(k==='left'?3:k==='right'?1:2))%4;notice='';info();break}
- case 'stop':D.railTrip=false;journey=[];hold=false;dest=null;info();break;
+ case 'stop':D.arrivalDir=null;journey=[];hold=false;dest=null;info();break;
  case 'mount':if(!next){D.walk=!D.walk;notice=D.walk?'Walking · H to remount':'Back in the saddle';info()}break;
  case 'enter':enter();break;
  case 'leave':leave();break;
@@ -1293,7 +1347,7 @@ addEventListener('keydown',e=>{
 },true);
 function update(dt){
  if(!impact.hidden||!atlas.hidden||D.room==='directory')return;
- D.time+=dt;
+ D.time+=dt;transitTick();
  if(D.room==='lift'&&(travelling-=dt)<=0){if(D.floor===12)office();else show('sky','Sky lounge · 20','<p>Look out over the Calgary skyline.</p>'+btn('lift1','Office · 12')+btn('enter','Lobby'))}
  else if(D.room==='lift')put('floor','Floor '+Math.ceil((1-travelling/1.9)*D.floor));
  if(D.squat)D.squat=Math.max(0,D.squat-dt);
@@ -1320,7 +1374,7 @@ function update(dt){
     if(c){c.taken=true;award('coin'+c.i,10)}
    }
    if(d<=travel){D.here=next;D.x=next.X;D.z=next.Z;D.moving=false;next=null;
-    if(journey.length)move();else{let arrived=!!dest;dest=null;if(D.railTrip){D.railTrip=false;D.dir=3}if(hold&&!arrived&&heading())move();else info()}
+    if(journey.length)move();else{let arrived=!!dest;dest=null;if(D.arrivalDir!=null){D.dir=D.arrivalDir;D.arrivalDir=null}if(hold&&!arrived&&heading())move();else info()}
    }else{D.x+=travel*x/d;D.z+=travel*z/d}
  }
 }
@@ -1328,7 +1382,7 @@ function start(){
  if(D.active)return;
  D.active=true;document.body.classList.add('inCity');ui.hidden=false;
  if(location.hash!=='#downtown')history.replaceState(null,'','#downtown');
- D.engine?.start();info();
+ transitTick();D.engine?.start();info();
  if(!D.engine){$('flat').hidden=false;map()}
  let prev=performance.now(),stamp=0;
  function frame(t){let dt=Math.min(.075,(t-prev)/1000);prev=t;
@@ -2278,10 +2332,12 @@ function station(){
  for(let j=0;j<5;j++){let z=j*4-8;box(g,red,10.24,2.16,z,.262,3.53,.272);box(g,white,8.83,3.61,z,2.131,.103,.12)}
  box(g,0x953540,9.418,3.89,0,3.773,.386,18.273);sign(g,'VICTORIA PARK',9.478,3.211,9.151,3.531,.808);box(g,0xffb125,7.925,.863,0,.161,.054,17.988);return bake(g)
 }
-function ctrain(){
+function ctrain(route={id:201,to:'Tuscany',colour:'#c62a3a'}){
  let g=group();
  for(let i=0;i<3;i++){
   let p=group(g,6.61,0,-i*10.533);
+  for(let s of [-1,1])sign(p,route.id+' '+route.to.toUpperCase(),s*1.037,1.48,0,5.21,.642,route.colour,'#ffffff',s*pi/2);
+  if(i===2)sign(p,route.id+' '+route.to.toUpperCase(),0,2.7,-5.16,1.8,.45,'#151c29','#ffce61',pi);
   box(p,0xe3e1de,0,1.766,0,1.965,2.721,10.184);box(p,red,0,1.026,0,1.998,.48,10.245);
   box(p,0x24263d,0,2.317,5.121,1.822,1.357,.065);
   for(let j=0;j<9;j++){
@@ -2292,7 +2348,7 @@ function ctrain(){
   }
   box(p,0x4d526a,0,3.293,0,1.352,.346,4.38);
   rod(p,ink,[0,3.443,.321],[0,4.121,-.645],.051);rod(p,ink,[0,4.121,-.645],[0,4.642,.218],.047);
-  if(!i){for(let s of [-1,1]){ball(p,white,.659*s,1.23,5.126,.165);glow(p,.64*s,1.23,5.251,2.162,2.162)}sign(p,'RED LINE',0,2.761,5.169,1.353,.32,'#17213b','#ffce61')}
+  if(!i){for(let s of [-1,1]){ball(p,white,.659*s,1.23,5.126,.165);glow(p,.64*s,1.23,5.251,2.162,2.162)}sign(p,route.id+' '+route.to.toUpperCase(),0,2.7,5.19,1.79,.46,'#151c29','#ffce61')}
  }
  return bake(g)
 }
@@ -2491,7 +2547,7 @@ paint.onBeforeCompile=shader=>{
  `)
 };
 const vehicles=['car','taxi','bus','pickup'];
-function vehicle(kind,tint){
+function vehicle(kind,tint,route={id:304,label:'MAX Yellow',to:'Woodpark',colour:'#ffcd22',ink:'#141e2a'}){
  const g=group(),bus=kind==='bus',truck=kind==='pickup',taxi=kind==='taxi',L=bus?10:truck?5.4:4.4,W=bus?2.5:truck?2:1.85,
  color=bus?0xe4e1df:taxi?0xffb616:[0xda3947,0x4167b6,0x29a79f,0xb7beda][tint],len=L/2,w=W/2,win=0x16283d;
  g.userData.len=L;
@@ -2548,9 +2604,13 @@ function vehicle(kind,tint){
  if(bus){
    box(g,color,0,2,0,W,1.974,L);box(g,win,0,2.276,0,W+.032,1.046,L+.039);
    for(let j=0;j<9;j++)box(g,0x738495,0,2.317,-4.69+j*1.163,W+.064,.997,.056);
-   box(g,0xd81e39,0,1.114,0,W+.03,.433,L+.063);
+   box(g,route.colour,0,1.114,0,W+.03,.433,L+.063);
    box(g,0xbbbfc8,0,3.09,0,1.81,.219,6.61);
-   sign(g,'DOWNTOWN',0,2.562,len+.033,1.79,.338,'#161827','#ffae26');
+   for(let s of [-1,1]){
+    sign(g,route.id+' '+route.to.toUpperCase(),0,2.55,s*(len+.08),2.32,.453,'#121721','#ffcc50',s<0?pi:0);
+    sign(g,route.id+' '+route.label,s*(w+.054),1.38,0,5.35,.71,route.colour,route.ink,s*pi/2);
+    sign(g,route.to.toUpperCase(),s*(w+.054),2.49,-2.67,3.56,.48,'#121721','#ffcc50',s*pi/2);
+   }
    for(let x of [-1,1])box(g,'!#ff322d',x,2.925,len+.046,.18,.082,.056)
  }else{
    let z=truck?-.794:.076,H=truck?.846:.584;
@@ -3536,31 +3596,36 @@ district.engine=(()=>{
  const fleet=[],rail=[],coins=[];
  function populate(){
   // Horizontal lanes keep the centre free for riding and leave 7 and 8 Avenue clear.
-  const kinds=['car','taxi','pickup','car','bus','car','pickup','car'];
-  for(let j of [0,1,2,5])for(let dir of [-1,1])for(let i=0;i<10;i++){
-   const k=(i+j*3+(dir>0?1:0))%8,kind=kinds[k],obj=cloneArt('city'+k,()=>vehicle(kind,[0,1,2,1,0,3,0,2][k]));
+  const kinds=['car','taxi','pickup','car','car','car','pickup','car'];
+  for(let j of [0,1,2,5])for(let i=0;i<10;i++){
+   const dir=j===1||j===5?1:-1,k=(i+j*3)%8,kind=kinds[k],obj=cloneArt('city'+k,()=>vehicle(kind,[0,1,2,1,0,3,0,2][k]));
    obj.rotation.y=-dir*pi/2;town.add(obj);
-   fleet.push({obj,j,dir,offset:i*54+j*17+(dir>0?3:31)})
+   fleet.push({obj,j,dir,offset:i*54+j*17+31})
   }
-  for(let dir of [-1,1])for(let i=0;i<5;i++){
-   const obj=cloneArt('cityRail',ctrain);obj.rotation.y=dir*pi/2;town.add(obj);
-   rail.push({obj,dir,offset:dir*112*i+(dir>0?295:347)})
+  for(const v of D.buses){
+   const obj=cloneArt('bus'+v.id+v.dir,()=>vehicle('bus',0,v));
+   obj.rotation.y=-v.dir*pi/2;town.add(obj);fleet.push({obj,v})
+  }
+  for(const v of D.trains){
+   const obj=cloneArt('rail'+v.to,()=>ctrain(v));obj.rotation.y=v.dir*pi/2;town.add(obj);
+   rail.push({obj,v})
   }
   for(let c of D.coins){
    const obj=cloneArt('cityCoin',()=>token(false));obj.scale.setScalar(1.38);town.add(obj);coins.push({obj,c})
   }
  }
  function streets(a){
-  for(const {obj,j,dir,offset} of fleet){
-   const x=((offset+dir*D.time*(dir>0?8:9))%540+540)%540-72,z=j*38+dir*2.72;
+  for(const {obj,j,dir,offset,v} of fleet){
+   if(v&&!v.active){obj.visible=false;continue}
+   const x=v?v.x:((offset+dir*D.time*9)%540+540)%540-72,z=v?v.z:j*38-dir*2.72;
    obj.position.set(x,.04,z);
    const dx=x-D.x,dz=z-D.z;
    obj.visible=Math.abs(dz)<45&&Math.abs(dx)<(lowMode?50:78)&&
     !(Math.abs(dz)<1.85&&Math.abs(dx)<obj.userData.len/2+.58)&&
     !(Math.abs(dz+Math.cos(a)*6)<2&&Math.abs(dx+Math.sin(a)*6)<obj.userData.len/2+.35)
   }
-  for(const {obj,dir,offset} of rail){
-   const x=((offset+dir*D.time*10)%560+560)%560-56,z=114+dir*2.18;
+  for(const {obj,v} of rail){
+   const {x,z,dir}=v;
    // The shared race train has a local lateral offset of 6.61.
    obj.position.set(x,.06,z+dir*6.61);
    const near=Math.abs(x-dir*10.53-D.x)<18;
