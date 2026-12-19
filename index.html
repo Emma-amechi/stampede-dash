@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stampede Dash</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="Stampede Dash is a 3D endless runner where you ride a pony through a western fair midway and along 6 Ave SW in downtown Calgary past The Bow, Suncor Energy Centre and Brookfield Place and across the Peace Bridge, with CTrains, snow squalls and chinook skies, dodging traffic and collecting coins that add pretend pledges to a live team leaderboard. An intro explains United Way of Calgary and Area and workplace giving campaigns, with a giving calculator and a contact form for workplace leaders. It plays like a lane-switching arcade runner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--red:#c8102e;--gold:#ffc72c;--sky:#1b2a4a;--ink:#fff8ec;--card:#2a1712}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#120a08;color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+h1,h2{font-family:Rye,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{background:var(--gold);color:#2a1300;font-weight:800;font-size:18px;padding:12px 28px}
+.ghost{background:#ffffff1a;color:var(--ink)}
+#hud{position:fixed;top:0;left:0;right:0;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:12px 14px;pointer-events:none;text-shadow:0 2px 4px #0008}
+.pill{background:#120a08b3;border-radius:14px;padding:8px 12px;backdrop-filter:blur(4px)}
+.big{font-family:Rye,Georgia,serif;font-size:26px;color:var(--gold);line-height:1}
+.small{font-size:13px;opacity:.85}
+#goal{width:min(260px,40vw)}
+.bar{height:10px;background:#ffffff26;border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));width:0}
+.ov{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at 50% 30%,#00000040,#000000c0);overflow:auto}
+.ov[hidden],#hud[hidden]{display:none}
+.ov{touch-action:pan-y}
+.card{background:var(--card);border:3px solid var(--gold);border-radius:22px;padding:24px;width:min(560px,100%);box-shadow:0 20px 60px #000a;text-align:center}
+.card h1{font-size:clamp(40px,9vw,60px);color:var(--gold);text-shadow:3px 3px 0 var(--red)}
+.card h2{font-size:30px;color:var(--gold)}
+.tag{margin:8px 0 16px;font-size:17px}
+.teams{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 16px}
+.teams button{background:#ffffff14;color:var(--ink);border:2px solid #ffffff30}
+.teams button[aria-pressed=true]{background:var(--red);border-color:var(--gold)}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0;font-size:14px}
+.keys div{background:#ffffff10;border-radius:10px;padding:8px}
+.keys b{display:block;color:var(--gold)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;text-align:left}
+td{padding:6px 4px;border-bottom:1px solid #ffffff20}
+td:last-child{text-align:right;font-weight:600}
+tr.me td{color:var(--gold)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.note{font-size:13px;opacity:.75;margin-top:14px}
+.note a{color:var(--gold)}
+.give{display:inline-flex;align-items:center;min-height:44px;padding:10px 22px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;text-decoration:none;border:2px solid var(--gold)}
+.give:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.stats>div{background:#ffffff10;border-radius:12px;padding:10px}
+#toast{position:fixed;left:50%;top:28%;transform:translateX(-50%);font-family:Rye,Georgia,serif;font-size:28px;color:var(--gold);text-shadow:2px 2px 0 var(--red);pointer-events:none;opacity:0;transition:opacity .3s}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font-family:Rye,Georgia,serif;font-size:28px;color:var(--gold)}
+#toast.huge{font-size:96px;top:30%}
+.streak{color:var(--gold);font-weight:800;min-height:0}
+#mute{position:fixed;right:14px;bottom:14px;font-size:14px;min-height:44px}
+#nick{display:block;width:min(320px,100%);margin:6px auto 12px;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid #ffffff40;background:#ffffff14;color:var(--ink);text-align:center}
+#nick:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.standings{margin-top:14px;text-align:left}
+.standings summary{cursor:pointer;text-align:center;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:center}
+.sub{opacity:.7;font-size:13px;font-weight:400}
+.card.wide{width:min(680px,100%);text-align:left}
+.card.wide h2,.card.wide .tag,.card.wide .row{text-align:center}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.facts div{background:#ffffff10;border-radius:14px;padding:12px}
+.facts b{display:block;font-family:Rye,Georgia,serif;font-weight:400;font-size:30px;color:var(--gold);line-height:1.1}
+.facts span{font-size:14px}
+.calc{background:#ffffff10;border-radius:14px;padding:14px;margin:14px 0;display:grid;gap:6px}
+.calc input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
+.check{display:flex;gap:8px;align-items:center;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--gold)}
+.result{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:6px}
+.result b{font-family:Rye,Georgia,serif;font-weight:400;font-size:40px;color:var(--gold);line-height:1}
+.why{padding-left:20px;margin:10px 0}.why li{margin:4px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+form label{display:grid;gap:4px;font-size:14px;margin-top:8px}
+form input,form textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid #ffffff40;background:#ffffff14;color:var(--ink);width:100%}
+form input:focus-visible,form textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.err{color:#ffb4a8;min-height:1em;margin:6px 0 0}
+.skip{text-align:center;margin:14px 0 0}
+.link{background:none;color:var(--ink);opacity:.75;text-decoration:underline;padding:6px 10px}
+.lead{background:#ffffff10;border-radius:12px;padding:12px;margin:8px 0;font-size:15px}
+.lead p{margin:6px 0 0;white-space:pre-wrap}
+input,textarea{-webkit-user-select:text;user-select:text}
+.amounts{gap:8px}.amounts .give{min-width:64px;justify-content:center;padding:10px 14px}
+.donhead{margin-top:14px;text-align:center}
+.card.dash{width:min(900px,100%)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.kpis div{background:#ffffff10;border-radius:14px;padding:12px}
+.kpis b{display:block;font-family:Rye,Georgia,serif;font-weight:400;font-size:30px;color:var(--gold);line-height:1.1}
+.kpis span{font-size:14px}
+.dash h3{font-size:17px;margin:18px 0 6px}
+.brow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.brow i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--red),var(--gold))}
+.brow b{min-width:2.5em;text-align:right}
+.scroll{overflow-x:auto}
+.ptable{min-width:640px;font-size:14px}.ptable th{text-align:left;padding:6px 4px;border-bottom:2px solid #ffffff40;font-weight:600}
+.ptable td:last-child{text-align:left}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.brow{grid-template-columns:minmax(0,1fr) auto}.brow i{grid-column:1/-1;grid-row:2}}
+@media(max-width:560px){.grid2,.facts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="loading">Saddling up…</div>
+<canvas id="c" aria-label="Game view"></canvas>
+
+<div id="hud" hidden>
+  <div class="pill"><div class="big" id="raised">$0.00</div><div class="small" id="dist">0 m · Midway</div></div>
+  <div class="pill" id="goal"><div class="small" id="teamLbl">Team</div><div class="bar"><i id="goalBar"></i></div><div class="small" id="goalTxt"></div><div class="small streak" id="streak"></div></div>
+</div>
+<button class="ghost" id="mute" type="button" aria-pressed="true">Sound on</button>
+<div id="toast"></div>
+
+<div class="ov" id="intro" hidden>
+  <div class="card wide">
+    <section data-step="q1">
+      <h2>Before you saddle up</h2>
+      <p class="tag">Have you heard of United Way of Calgary and Area?</p>
+      <div class="row">
+        <button class="go" type="button" data-go="q2">Yes, I know it</button>
+        <button class="ghost" type="button" data-go="about">Not really</button>
+      </div>
+    </section>
+
+    <section data-step="about" hidden>
+      <h2>United Way, in one minute</h2>
+      <p class="tag">United Way of Calgary and Area brings together donors, workplaces, agencies and volunteers to help people in Calgary get the support they need, from basic needs and mental health to safety and connection.</p>
+      <div class="facts">
+        <div><b>270,000+</b><span>people helped to access critical supports in 2025</span></div>
+        <div><b>100%</b><span>of your gift stays local, in Calgary and area</span></div>
+        <div><b>14–16%</b><span>cost to raise funds, well below the 35% the Canada Revenue Agency accepts</span></div>
+        <div><b>$50M+</b><span>this year's community goal</span></div>
+      </div>
+      <p class="note">Programs include All In for Youth, Community Hubs and 211, which connects people to help. Source: <a href="https://calgaryunitedway.org/impact/" target="_blank" rel="noopener">calgaryunitedway.org</a></p>
+      <div class="row"><button class="go" type="button" data-go="q2">Next</button></div>
+    </section>
+
+    <section data-step="q2" hidden>
+      <h2>Do you lead people at work?</h2>
+      <p class="tag">Are you a workplace leader, such as a manager, HR or people lead, executive, or the person who runs giving at your company, and want to learn how a workplace campaign works?</p>
+      <div class="row">
+        <button class="go" type="button" data-go="campaign">Yes, tell me more</button>
+        <button class="ghost" type="button" data-go="ride">No, just here to ride</button>
+      </div>
+    </section>
+
+    <section data-step="campaign" hidden>
+      <h2>What's a workplace campaign?</h2>
+      <p class="tag">It's how a company and its people give together. Employees give through payroll deductions or one-time gifts, often matched by the employer, and teams take part through events, volunteering and learning about local need. United Way has partnered with Calgary workplaces for more than 80 years, and runs over 500 workplace campaigns every year.</p>
+      <div class="calc">
+        <div class="small">See what your team could do</div>
+        <label for="cPeople">People who give: <b id="cPeopleV">50</b></label>
+        <input type="range" id="cPeople" min="5" max="1000" step="5" value="50">
+        <label for="cGift">Gift per paycheque: <b id="cGiftV">$10</b></label>
+        <input type="range" id="cGift" min="2" max="100" step="1" value="10">
+        <label class="check"><input type="checkbox" id="cMatch" checked> My employer matches gifts dollar for dollar</label>
+        <div class="result"><b id="cTotal">$13,000</b><span id="cNote">a year, with 26 pay periods</span></div>
+      </div>
+      <ul class="why">
+        <li>Engaged teams: United Way cites research showing employees who give together are 27% more likely to be engaged and 23% more likely to stay 3+ years.</li>
+        <li>Company matching can double or triple each employee's impact.</li>
+        <li>Every dollar stays local, and fundraising costs are only 14–16%.</li>
+      </ul>
+      <p class="note">Facts from United Way of Calgary and Area's <a href="https://calgaryunitedway.org/take-action/workplace-campaigns/" target="_blank" rel="noopener">workplace campaigns</a> page and 2026 workplace case for support. The calculator is simple arithmetic: people × gift × 26 pay periods.</p>
+      <div class="row">
+        <button class="go" type="button" data-go="contact">Talk to Emmanuel</button>
+        <button class="ghost" type="button" data-go="ride">Maybe later, let me ride</button>
+      </div>
+    </section>
+
+    <section data-step="contact" hidden>
+      <h2>Start a conversation</h2>
+      <p class="tag">Emmanuel Amaechi from United Way of Calgary and Area will get back to you about running a campaign at your workplace.</p>
+      <form id="leadForm" novalidate>
+        <div class="grid2">
+          <label>Your name<input id="lName" required autocomplete="name"></label>
+          <label>Workplace<input id="lOrg" required autocomplete="organization"></label>
+          <label>Your role<input id="lRole" autocomplete="organization-title"></label>
+          <label>Team size<input id="lSize" inputmode="numeric" placeholder="e.g. 120"></label>
+          <label>Email<input id="lEmail" type="email" required autocomplete="email"></label>
+          <label>Phone (optional)<input id="lPhone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label>Message<textarea id="lMsg" rows="3">Hi Emmanuel, I'd like to learn more about running a United Way workplace campaign at our company.</textarea></label>
+        <p class="err" id="lErr" role="alert"></p>
+        <div class="row"><button class="go" type="submit">Send to Emmanuel</button><button class="ghost" type="button" data-go="ride">Skip</button></div>
+      </form>
+    </section>
+
+    <section data-step="thanks" hidden>
+      <h2>Thank you!</h2>
+      <p class="tag" id="thanksMsg"></p>
+      <div class="row">
+        <a class="give" id="mailLink" href="#" target="_blank" rel="noopener">Send it by email</a>
+        <button class="ghost" type="button" id="copyLead">Copy message</button>
+      </div>
+      <p class="note">Emmanuel's email: <b>emmanuel.amaechi@calgaryunitedway.org</b></p>
+      <div class="row"><button class="go" type="button" data-go="ride">Now let's ride!</button></div>
+    </section>
+    <p class="skip"><button class="link" type="button" data-go="ride">Skip to the game</button></p>
+  </div>
+</div>
+
+<div class="ov" id="stats" hidden>
+  <div class="card wide dash">
+    <h2>Campaign stats</h2>
+    <p class="small">Only you see this.</p>
+    <div id="statsBody"></div>
+    <div class="row"><button class="go" type="button" id="closeStats">Close</button></div>
+  </div>
+</div>
+
+<div class="ov" id="inbox" hidden>
+  <div class="card wide">
+    <h2>Workplace leads</h2>
+    <p class="small">Only you see this. Messages people sent from the game.</p>
+    <div id="leadList"></div>
+    <div class="row"><button class="go" type="button" id="closeInbox">Close</button></div>
+  </div>
+</div>
+
+<div class="ov" id="start" hidden>
+  <div class="card">
+    <h1>Stampede Dash</h1>
+    <p class="tag">Ride through the fair and downtown. Every coin you grab adds a pledge to your team's goal.</p>
+    <label class="small" for="nick">Rider name (shown on the board)</label>
+    <input id="nick" maxlength="20" placeholder="Anonymous rider" autocomplete="nickname">
+    <div class="small">Pick your team</div>
+    <div class="teams" id="teams"></div>
+    <div class="keys">
+      <div><b>← →</b>Switch lane</div>
+      <div><b>↑ / Space</b>Jump bales</div>
+      <div><b>↓</b>Duck banners</div>
+    </div>
+    <div class="small">On a phone, swipe in any direction.</div>
+    <div class="row"><button class="go" id="play">Ride!</button></div>
+    <details class="standings"><summary>Team standings</summary><table id="board2"></table><p class="note" id="boardNote2"></p></details>
+    <div class="row"><button class="ghost" type="button" id="learn">Workplace leader? Learn about campaigns</button><button class="ghost" type="button" id="inboxBtn" hidden>Leads inbox</button><button class="ghost" type="button" id="statsBtn" hidden>Campaign stats</button></div>
+    <p class="note">Pledges in the game are pretend points, not real money. To give for real, visit <a data-donate="other" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">United Way of Calgary and Area</a>. The game counts plays and button clicks to see how the campaign is doing.</p>
+  </div>
+</div>
+
+<div class="ov" id="over" hidden>
+  <div class="card">
+    <h2 id="overTitle">Whoa there!</h2>
+    <div class="stats">
+      <div><div class="big" id="oRaised">$0</div><div class="small">pledged (pretend)</div></div>
+      <div><div class="big" id="oDist">0 m</div><div class="small">distance</div></div>
+      <div><div class="big" id="oCoins">0</div><div class="small">coins</div></div>
+    </div>
+    <div class="small">Team leaderboard</div>
+    <table id="board"></table>
+    <table id="riders"></table>
+    <p class="note" id="boardNote"></p>
+    <div class="row">
+      <button class="go" id="again">Ride again</button>
+      <button class="ghost" id="brag">Copy brag</button>
+      <button class="ghost" id="change">Change team</button>
+    </div>
+    <div class="small donhead">Make it real: give to United Way</div>
+    <div class="row amounts">
+      <a class="give" data-donate="25" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">$25</a>
+      <a class="give" data-donate="50" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">$50</a>
+      <a class="give" data-donate="100" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">$100</a>
+      <a class="give" data-donate="365" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">$365</a>
+      <a class="give" data-donate="other" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">Other</a>
+    </div>
+    <p class="note">You'll finish your gift on United Way's secure donate page.</p>
+    <p class="note">Demo numbers only. Real gifts go through calgaryunitedway.org/donate</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const TEAMS = ['Finance', 'Operations', 'Sales', 'Engineering', 'People & Culture', 'Leadership'];
+const SEED = { 'Finance': 1840, 'Operations': 2310, 'Sales': 2955, 'Engineering': 1525, 'People & Culture': 2140, 'Leadership': 980 };
+const GOAL = 5000, PER_COIN = 0.25, PER_100M = 1, ZONE_LEN = 500;
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem('sdash') || '{}'); } catch { return {}; } },
+  set(v) { try { localStorage.setItem('sdash', JSON.stringify(v)); } catch {} }
+};
+let saved = store.get();
+saved.totals = saved.totals || {};
+let team = saved.team || TEAMS[0];
+const money = v => '$' + v.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+// ---------- renderer & scene ----------
+if (!window.THREE) { $('loading').textContent = 'Could not load the 3D engine. Check your connection and reload.'; throw new Error('no three'); }
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 400);
+camera.position.set(0, 4.2, 8.5);
+camera.lookAt(0, 1.4, -6);
+const hemi = new THREE.HemisphereLight(0xffe2b8, 0x4a2a18, 0.85);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffd6a0, 1.0);
+sun.position.set(-8, 14, 6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 40 });
+scene.add(sun);
+scene.fog = new THREE.Fog(0xf0a060, 30, 140);
+
+const ZONES = {
+  midway: { sky: new THREE.Color(0xf29a5c), fog: new THREE.Color(0xf0a060), ground: new THREE.Color(0xb7834f), sun: 1.0, hemi: 0.85, name: 'Midway' },
+  downtown: { sky: new THREE.Color(0x1d2b52), fog: new THREE.Color(0x26305a), ground: new THREE.Color(0x3b3f4a), sun: 0.45, hemi: 0.6, name: 'Downtown' }
+};
+
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+}
+const stripeTex = (a, b) => canvasTex(128, 32, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? a : b; g.fillRect(i * 16, 0, 16, h); } });
+const tentTexA = stripeTex('#c8102e', '#fff4e0'), tentTexB = stripeTex('#1f5fa8', '#ffc72c');
+const windowTex = canvasTex(64, 128, (g, w, h) => {
+  g.fillStyle = '#1a2036'; g.fillRect(0, 0, w, h);
+  for (let y = 4; y < h; y += 10) for (let x = 4; x < w; x += 10) { g.fillStyle = Math.random() < .45 ? '#ffd98a' : '#2c3557'; g.fillRect(x, y, 6, 6); }
+});
+windowTex.wrapS = windowTex.wrapT = THREE.RepeatWrapping;
+const bannerTex = canvasTex(256, 64, (g, w, h) => {
+  g.fillStyle = '#c8102e'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffc72c'; g.fillRect(0, 4, w, 4); g.fillRect(0, h - 8, w, 4);
+  g.font = 'bold 34px Georgia'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff4e0'; g.fillText('DUCK, PARDNER!', w / 2, h / 2 + 2);
+});
+
+// ground: long strip that we recolour per zone; lane lines move
+const groundMat = new THREE.MeshLambertMaterial({ color: ZONES.midway.ground });
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 400), groundMat);
+ground.rotation.x = -Math.PI / 2; ground.position.z = -150; ground.receiveShadow = true; scene.add(ground);
+const trackMat = new THREE.MeshLambertMaterial({ color: 0xd9a66a });
+const track = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 400), trackMat);
+track.rotation.x = -Math.PI / 2; track.position.set(0, 0.01, -150); track.receiveShadow = true; scene.add(track);
+const dashes = [];
+const dashMat = new THREE.MeshBasicMaterial({ color: 0xfff4e0 });
+for (let i = 0; i < 40; i++) for (const x of [-1.1, 1.1]) {
+  const d = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 1.6), dashMat);
+  d.rotation.x = -Math.PI / 2; d.position.set(x, 0.02, -i * 5); scene.add(d); dashes.push(d);
+}
+
+// ---------- the pony & rider ----------
+const M = c => new THREE.MeshLambertMaterial({ color: c });
+function box(w, h, d, mat, x = 0, y = 0, z = 0, parent) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; parent && parent.add(m); return m;
+}
+const player = new THREE.Group(); scene.add(player);
+const horse = new THREE.Group(); player.add(horse);
+const coat = M(0x8a4b22), mane = M(0x2b160b), hoofM = M(0x1a0d06);
+box(0.8, 0.7, 1.7, coat, 0, 1.05, 0, horse);
+const neck = box(0.45, 0.8, 0.45, coat, 0, 1.55, -0.8, horse); neck.rotation.x = -0.5;
+const head = box(0.42, 0.42, 0.8, coat, 0, 1.9, -1.15, horse);
+box(0.12, 0.7, 0.5, mane, 0, 1.75, -0.65, horse).rotation.x = -0.5;
+box(0.1, 0.2, 0.1, coat, -0.13, 2.17, -0.95, horse); box(0.1, 0.2, 0.1, coat, 0.13, 2.17, -0.95, horse);
+const tail = box(0.15, 0.7, 0.15, mane, 0, 1.05, 0.95, horse); tail.rotation.x = 0.6;
+const legs = [[-0.28, -0.6], [0.28, -0.6], [-0.28, 0.6], [0.28, 0.6]].map(([x, z]) => {
+  const g = new THREE.Group(); g.position.set(x, 0.75, z); horse.add(g);
+  box(0.2, 0.7, 0.2, coat, 0, -0.35, 0, g); box(0.22, 0.12, 0.22, hoofM, 0, -0.7, 0, g); return g;
+});
+const rider = new THREE.Group(); rider.position.set(0, 1.4, 0.1); horse.add(rider);
+const shirt = M(0xc8102e), jeans = M(0x2d4a7a), skin = M(0xe0b08a), hatM = M(0xf2e2c0);
+box(0.5, 0.6, 0.35, shirt, 0, 0.55, 0, rider);
+box(0.18, 0.5, 0.18, jeans, -0.38, 0.1, 0, rider).rotation.z = 0.3;
+box(0.18, 0.5, 0.18, jeans, 0.38, 0.1, 0, rider).rotation.z = -0.3;
+box(0.32, 0.32, 0.32, skin, 0, 1.03, 0, rider);
+box(0.8, 0.05, 0.8, hatM, 0, 1.22, 0, rider);
+box(0.4, 0.25, 0.4, hatM, 0, 1.35, 0, rider);
+box(0.42, 0.06, 0.42, M(0x6b3a1a), 0, 1.25, 0, rider);
+const armL = box(0.14, 0.5, 0.14, shirt, -0.33, 0.55, -0.15, rider); armL.rotation.x = -0.8;
+const armR = box(0.14, 0.5, 0.14, shirt, 0.33, 0.75, 0.0, rider); armR.rotation.z = -2.5; // waving hat-arm
+player.rotation.y = 0;
+
+// ---------- obstacles, coins, scenery ----------
+const LANES = [-2.2, 0, 2.2];
+const things = []; // {mesh, type, lane, z}
+const scen = [];
+const coinGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.08, 20); coinGeo.rotateX(Math.PI / 2);
+const coinMat = new THREE.MeshStandardMaterial({ color: 0xffc72c, metalness: 0.7, roughness: 0.3, emissive: 0x553300 });
+const starMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xc8102e, emissiveIntensity: 0.6 });
+const hayMat = M(0xe2b552), hayBand = M(0x8a6a2a), barrelMat = M(0x7a3d1c), barrelBand = M(0x333333), postMat = M(0x5a3a22);
+const bannerMat = new THREE.MeshLambertMaterial({ map: bannerTex });
+const coneMat = M(0xff6a1a);
+
+function makeObstacle(type) {
+  const g = new THREE.Group();
+  if (type === 'bale') {
+    box(1.7, 0.9, 1.0, hayMat, 0, 0.45, 0, g); box(1.72, 0.92, 0.1, hayBand, 0, 0.45, 0.25, g); box(1.72, 0.92, 0.1, hayBand, 0, 0.45, -0.25, g);
+  } else if (type === 'barrels') {
+    for (const [x, y] of [[-0.45, 0.55], [0.45, 0.55], [0, 1.6]]) {
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 1.05, 14), barrelMat); b.position.set(x, y, 0); b.castShadow = true; g.add(b);
+      const r = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.04, 6, 16), barrelBand); r.rotation.x = Math.PI / 2; r.position.set(x, y + 0.3, 0); g.add(r);
+    }
+  } else if (type === 'banner') {
+    box(0.15, 2.8, 0.15, postMat, -1, 1.4, 0, g); box(0.15, 2.8, 0.15, postMat, 1, 1.4, 0, g);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.9, 0.08), [bannerMat.clone(), bannerMat.clone(), bannerMat.clone(), bannerMat.clone(), bannerMat, bannerMat]);
+    b.position.y = 2.15; b.castShadow = true; g.add(b);
+  } else if (type === 'cones') {
+    for (const x of [-0.6, 0, 0.6]) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.9, 10), coneMat); c.position.set(x, 0.45, 0); c.castShadow = true; g.add(c); }
+    box(1.8, 0.12, 0.12, M(0xffffff), 0, 0.75, 0, g);
+  } else if (type === 'barrier') return constructionBarrier();
+  else if (type === 'roadwork') return roadworkSign();
+  else return vehicle(type);
+  return g;
+}
+function spawn(type, lane, z) {
+  let mesh;
+  if (type === 'coin' || type === 'star') {
+    mesh = new THREE.Mesh(type === 'star' ? new THREE.OctahedronGeometry(0.45) : coinGeo, type === 'star' ? starMat : coinMat);
+    mesh.position.y = 1.0;
+  } else mesh = makeObstacle(type);
+  mesh.position.x = LANES[lane]; mesh.position.z = z; scene.add(mesh);
+  things.push({ mesh, type, lane, baseY: mesh.position.y, half: (mesh.userData.len || 1.2) / 2 });
+}
+
+function tent(side) {
+  const g = new THREE.Group(); const tex = Math.random() < .5 ? tentTexA : tentTexB; const r = 2 + Math.random() * 1.5;
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 2.4, 16, 1, true), new THREE.MeshLambertMaterial({ map: tex, side: THREE.DoubleSide }));
+  body.position.y = 1.2; g.add(body);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(r * 1.15, 2.2, 16), new THREE.MeshLambertMaterial({ map: tex })); roof.position.y = 3.5; roof.castShadow = true; g.add(roof);
+  const flag = box(0.05, 0.9, 0.05, postMat, 0, 5, 0, g); box(0.5, 0.3, 0.02, M(0xffc72c), 0.25, 5.3, 0, g);
+  g.position.x = side * (7 + Math.random() * 6); return g;
+}
+function ferris(side) {
+  const g = new THREE.Group(); const R = 9;
+  const wheel = new THREE.Group(); wheel.position.y = R + 2; g.add(wheel);
+  wheel.add(new THREE.Mesh(new THREE.TorusGeometry(R, 0.18, 8, 48), M(0xfff4e0)));
+  const cars = [0xc8102e, 0xffc72c, 0x1f5fa8, 0x2aa198];
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * Math.PI * 2; const s = box(0.12, R, 0.12, M(0xfff4e0), Math.cos(a) * R / 2, Math.sin(a) * R / 2, 0, wheel); s.rotation.z = a - Math.PI / 2;
+    const car = box(1, 1, 1, M(cars[i % 4]), Math.cos(a) * R, Math.sin(a) * R - 0.6, 0, wheel); car.userData.car = true;
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffe9a0 })); bulb.position.set(Math.cos(a) * R, Math.sin(a) * R, 0.2); wheel.add(bulb);
+  }
+  const legM = M(0x8899aa);
+  for (const s of [-1, 1]) { const l = box(0.3, R + 3, 0.3, legM, s * 3, (R + 2) / 2, 0, g); l.rotation.z = s * 0.3; }
+  g.userData.wheel = wheel; g.position.x = side * 28; g.rotation.y = side * 0.4; return g;
+}
+// ---------- downtown Calgary: 6 Ave SW, heading west ----------
+const BLOCK = 60;
+const STREETS = ['1 St SE', 'Centre St', '1 St SW', '2 St SW', '3 St SW', '4 St SW', '5 St SW'];
+// real towers along 6 Ave SW (side -1 = south/left, 1 = north/right when heading west)
+const LANDMARKS = [
+  { b: 0, side: 1, make: theBow },
+  { b: 2, side: -1, make: suncor },
+  { b: 3, side: 1, make: brookfield },
+  { b: 3, side: -1, make: bowValleySq }
+];
+const texCache = {};
+function facade(kind) {
+  if (texCache[kind]) return texCache[kind];
+  const cfg = {
+    glass: ['#1d3550', '#7fb3d9', '#ffe2a0', 0.35],
+    teal: ['#173f45', '#5fb3ad', '#fff0c0', 0.3],
+    concrete: ['#8c8a84', '#2a2f3a', '#ffd98a', 0.5],
+    granite: ['#7a3328', '#2a1c1a', '#ffcf8a', 0.45],
+    dark: ['#151c26', '#33475e', '#ffe2a0', 0.25],
+    sandstone: ['#c9a46a', '#3b2a1c', '#ffcc80', 0.6]
+  }[kind];
+  const t = canvasTex(64, 64, (g, w, h) => {
+    g.fillStyle = cfg[0]; g.fillRect(0, 0, w, h);
+    for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
+      g.fillStyle = Math.random() < cfg[3] ? cfg[2] : cfg[1];
+      if (kind === 'sandstone') { g.beginPath(); g.rect(x * 16 + 4, y * 16 + 6, 8, 8); g.arc(x * 16 + 8, y * 16 + 6, 4, Math.PI, 0); g.fill(); }
+      else g.fillRect(x * 16 + 2, y * 16 + 2, 12, 12);
+    }
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return texCache[kind] = new THREE.MeshLambertMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.25 });
+}
+const roofMat = M(0x2a2f38);
+function tiledBox(w, h, d, tile = 4) { // box whose UVs repeat every `tile` units
+  const g = new THREE.BoxGeometry(w, h, d), uv = g.attributes.uv;
+  const spans = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  for (let f = 0; f < 6; f++) for (let v = 0; v < 4; v++) { const i = f * 4 + v; uv.setXY(i, uv.getX(i) * spans[f][0] / tile, uv.getY(i) * spans[f][1] / tile); }
+  return g;
+}
+function bldg(w, h, d, kind, parent, x = 0, y = 0, z = 0) {
+  const mat = facade(kind);
+  const m = new THREE.Mesh(tiledBox(w, h, d), [mat, mat, roofMat, roofMat, mat, mat]);
+  m.position.set(x, y + h / 2, z); m.castShadow = true; parent.add(m); return m;
+}
+const labelCache = {};
+function label(text, w, h, bg = '#1e6b3c', fg = '#ffffff') {
+  const key = text + bg + fg;
+  if (!labelCache[key]) {
+    const tex = canvasTex(512, Math.round(512 * h / w), (g, W, H) => {
+      if (bg) { g.fillStyle = bg; g.fillRect(0, 0, W, H); g.strokeStyle = fg; g.lineWidth = 4; g.strokeRect(6, 6, W - 12, H - 12); }
+      g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
+      let fs = Math.round(H * 0.55); g.font = `bold ${fs}px Arial, sans-serif`;
+      while (g.measureText(text).width > W - 40 && fs > 10) { fs -= 2; g.font = `bold ${fs}px Arial, sans-serif`; }
+      g.fillText(text, W / 2, H / 2 + 2);
+    });
+    labelCache[key] = new THREE.MeshBasicMaterial({ map: tex, transparent: !bg });
+  }
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), labelCache[key]);
+}
+function monument(name, side) { // stone name sign at the tower's sidewalk corner
+  const g = new THREE.Group(); box(3.4, 1.1, 0.5, M(0x3a3a40), 0, 0.55, 0, g);
+  const l = label(name, 3.2, 0.7, '#1b1f27', '#f2e6c8'); l.position.set(0, 0.6, 0.26); g.add(l);
+  g.position.set(side * 5.6, 0, 0); return g;
+}
+function theBow(side) { // crescent tower with diagrid, 236 m
+  const g = new THREE.Group(); const R = 24, H = 71;
+  const t = canvasTex(128, 128, (c, w, h) => { c.fillStyle = '#4f7a9e'; c.fillRect(0, 0, w, h); c.strokeStyle = '#dfe8ee'; c.lineWidth = 5; c.beginPath(); c.moveTo(0, 0); c.lineTo(w, h); c.moveTo(w, 0); c.lineTo(0, h); c.stroke(); for (let i = 0; i < 40; i++) { c.fillStyle = Math.random() < .5 ? '#ffe2a0' : '#2b4560'; c.fillRect(Math.random() * w, Math.random() * h, 6, 4); } });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 9);
+  const mat = new THREE.MeshLambertMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.3, side: THREE.DoubleSide });
+  const shell = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 32, 1, true, 3 * Math.PI / 2 - 0.9, 1.8), mat);
+  shell.position.set(side * (7 + R), H / 2, -18); g.add(shell);
+  // flip so the convex face points at the street on either side
+  if (side < 0) shell.rotation.y = Math.PI;
+  g.add(monument('THE BOW', side)); g.userData.name = 'The Bow'; return g;
+}
+function calgaryTower(side) { // 191 m, three blocks south on 9 Ave
+  const g = new THREE.Group(); const c = M(0xcfc8b8);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 3.4, 52, 12), c); shaft.position.y = 26; g.add(shaft);
+  const pod = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 3.2, 4, 20), M(0xb33a22)); pod.position.y = 54; g.add(pod);
+  const deck = new THREE.Mesh(new THREE.CylinderGeometry(4.8, 4.8, 1.2, 20), new THREE.MeshBasicMaterial({ color: 0xffd98a })); deck.position.y = 52.5; g.add(deck);
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 4.6, 2.4, 20), M(0xb33a22)); crown.position.y = 57.2; g.add(crown);
+  const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.5, 6, 8), c); spire.position.y = 61; g.add(spire);
+  const flame = new THREE.Mesh(new THREE.ConeGeometry(1, 3.2, 8), new THREE.MeshBasicMaterial({ color: 0xff8a1a })); flame.position.y = 65.5; g.add(flame);
+  g.userData.flame = flame; g.position.set(side * 48, 0, -20);
+  const wrap = new THREE.Group(); wrap.add(g); wrap.userData.flame = flame; return wrap;
+}
+function slopedTower(w, d, h, drop, kind) { // tower whose roof slopes down by `drop`
+  const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(d, 0); s.lineTo(d, h - drop); s.lineTo(0, h); s.lineTo(0, 0);
+  const geo = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: false });
+  const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 4, uv.getY(i) / 4);
+  const m = new THREE.Mesh(geo, facade(kind)); m.rotation.y = Math.PI / 2; m.castShadow = true; return m;
+}
+function suncor(side) { // twin red-granite towers with sloped tops, 150 6 Ave SW
+  const g = new THREE.Group();
+  const east = slopedTower(14, 16, 39, 8, 'granite'); east.position.set(side > 0 ? 7 : -21, 0, -2); g.add(east);
+  const west = slopedTower(16, 18, 64, 12, 'granite'); west.position.set(side > 0 ? 8 : -24, 0, -26); g.add(west);
+  g.add(monument('SUNCOR ENERGY CENTRE', side)); g.userData.name = 'Suncor Energy Centre'; return g;
+}
+function brookfield(side) { // tallest in Calgary, 247 m, 225 6 Ave SW
+  const g = new THREE.Group();
+  bldg(16, 74, 22, 'glass', g, side * 15, 0, -16);
+  bldg(10, 78, 12, 'dark', g, side * 12, 0, -16);
+  bldg(18, 6, 26, 'concrete', g, side * 15, 0, -16);
+  g.add(monument('BROOKFIELD PLACE', side)); g.userData.name = 'Brookfield Place'; return g;
+}
+function bowValleySq(side) { // a cluster of 1970s towers, 202 6 Ave SW
+  const g = new THREE.Group();
+  bldg(12, 40, 12, 'concrete', g, side * 13, 0, -10);
+  bldg(12, 28, 12, 'concrete', g, side * 13, 0, -26);
+  bldg(8, 10, 26, 'teal', g, side * 11, 0, -18);
+  g.add(monument('BOW VALLEY SQUARE', side)); g.userData.name = 'Bow Valley Square'; return g;
+}
+function generic(side, depth) {
+  const g = new THREE.Group(); const r = Math.random();
+  const w = 8 + Math.random() * 8;
+  if (r < 0.22) bldg(w, 5 + Math.random() * 6, depth, 'sandstone', g, side * (6 + w / 2), 0, -depth / 2);
+  else if (r < 0.45) bldg(w, 14 + Math.random() * 20, depth, 'concrete', g, side * (6 + w / 2), 0, -depth / 2);
+  else if (r < 0.7) bldg(w, 20 + Math.random() * 30, depth, 'glass', g, side * (6 + w / 2), 0, -depth / 2);
+  else if (r < 0.85) bldg(w, 18 + Math.random() * 26, depth, 'teal', g, side * (6 + w / 2), 0, -depth / 2);
+  else bldg(w, 25 + Math.random() * 30, depth, 'dark', g, side * (6 + w / 2), 0, -depth / 2);
+  return g;
+}
+function skywalk() { // the +15 walkway network over the street
+  const g = new THREE.Group();
+  box(12.4, 2.4, 3, M(0x6d7682), 0, 6.2, 0, g);
+  const glassStrip = new THREE.Mesh(new THREE.PlaneGeometry(12.2, 1.2), new THREE.MeshBasicMaterial({ color: 0xffe7b0 })); glassStrip.position.set(0, 6.3, 1.52); g.add(glassStrip);
+  const l = label('+15', 1.6, 0.6, '#1b1f27', '#ffd98a'); l.position.set(0, 7.1, 1.53); g.add(l);
+  return g;
+}
+function intersection(b) {
+  const g = new THREE.Group();
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(120, 9), M(0x2e3139)); road.rotation.x = -Math.PI / 2; road.position.set(0, 0.012, -4.5); road.receiveShadow = true; g.add(road);
+  for (let x = -3.2; x <= 3.2; x += 0.8) { const s = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 2.2), dashMat); s.rotation.x = -Math.PI / 2; s.position.set(x, 0.03, -1.3); g.add(s); }
+  for (const side of [-1, 1]) {
+    const p = new THREE.Group(); p.position.set(side * 4.6, 0, 0); g.add(p);
+    box(0.18, 5.2, 0.18, M(0x2b2b2b), 0, 2.6, 0, p);
+    box(2.6, 0.14, 0.14, M(0x2b2b2b), -side * 1.3, 5.0, 0, p);
+    const head = box(0.5, 1.3, 0.4, M(0x1a1a1a), -side * 2.3, 4.4, 0, p);
+    const green = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 8), new THREE.MeshBasicMaterial({ color: 0x3dff7a })); green.position.set(-side * 2.3, 4.0, 0.22); p.add(green);
+    // cross traffic waiting at the red light
+    const car = vehicle(['car', 'pickup', 'taxi'][Math.floor(Math.random() * 3)]); car.rotation.y = side * Math.PI / 2; car.position.set(side * (9 + Math.random() * 4), 0, -6.5 + side * 2); g.add(car);
+  }
+  const blade = label(STREETS[b], 2.8, 0.55); blade.position.set(4.6, 5.6, 0.1); g.add(blade);
+  const blade2 = label('6 Ave SW', 2.8, 0.55); blade2.position.set(-4.6, 5.6, 0.1); g.add(blade2);
+  g.userData.street = STREETS[b];
+  return g;
+}
+function tree(side) {
+  const g = new THREE.Group(); box(0.2, 1.6, 0.2, M(0x5a3a22), 0, 0.8, 0, g);
+  const c = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 0), M(0x3c6b3a)); c.position.y = 2.2; c.castShadow = true; g.add(c);
+  g.position.x = side * 4.9; return g;
+}
+function sidewalk() {
+  const g = new THREE.Group();
+  for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.18, 3.05), M(0x8e8c88)); w.position.set(s * 4.9, 0.09, -1.5); w.receiveShadow = true; g.add(w); }
+  return g;
+}
+// ---------- vehicles (generic, no brands) ----------
+const wheelGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.3, 12); wheelGeo.rotateZ(Math.PI / 2);
+const tailMat = new THREE.MeshBasicMaterial({ color: 0xff2a2a }), glassMat = M(0x1d2733), plateMat = new THREE.MeshBasicMaterial({ color: 0xf4f4f4 });
+const CAR_COLS = [0xf2f2f2, 0x1a1a1a, 0xb0b5bb, 0x8f1d1d, 0x1f3e72, 0x3d4a3a];
+function vehicle(kind) {
+  const g = new THREE.Group(); const col = M(CAR_COLS[Math.floor(Math.random() * CAR_COLS.length)]);
+  const wheels = (len, w) => { for (const x of [-w / 2, w / 2]) for (const z of [-len * 0.32, len * 0.32]) { const wh = new THREE.Mesh(wheelGeo, hoofM); wh.position.set(x, 0.38, z); g.add(wh); } };
+  if (kind === 'bus') {
+    const white = M(0xeeeeee);
+    box(2.5, 2.7, 10, white, 0, 1.65, 0, g); box(2.52, 0.9, 9.6, glassMat, 0, 2.1, 0, g); box(2.54, 0.35, 10, M(0xc8102e), 0, 0.9, 0, g);
+    box(1.8, 0.7, 0.05, glassMat, 0, 2.4, 5.01, g); box(0.25, 0.4, 0.05, tailMat, -1.0, 0.9, 5.02, g); box(0.25, 0.4, 0.05, tailMat, 1.0, 0.9, 5.02, g);
+    wheels(10, 2.4); g.userData.len = 10;
+  } else if (kind === 'pickup') {
+    box(2.0, 0.8, 5.4, col, 0, 0.85, 0, g); box(1.9, 0.85, 2.2, col, 0, 1.65, -0.8, g); box(1.92, 0.5, 1.6, glassMat, 0, 1.75, -0.8, g);
+    box(2.0, 0.5, 0.12, col, 0, 1.5, 2.65, g); box(0.12, 0.5, 2.2, col, -0.94, 1.5, 1.5, g); box(0.12, 0.5, 2.2, col, 0.94, 1.5, 1.5, g);
+    box(0.2, 0.45, 0.05, tailMat, -0.85, 1.05, 2.72, g); box(0.2, 0.45, 0.05, tailMat, 0.85, 1.05, 2.72, g); box(0.6, 0.25, 0.04, plateMat, 0, 0.75, 2.72, g);
+    wheels(5.4, 2.0); g.userData.len = 5.4;
+  } else {
+    const c = kind === 'taxi' ? M(0xf2c12e) : col;
+    box(1.85, 0.65, 4.4, c, 0, 0.7, 0, g); box(1.6, 0.6, 2.3, c, 0, 1.3, 0.1, g); box(1.62, 0.42, 2.1, glassMat, 0, 1.32, 0.1, g);
+    box(0.35, 0.18, 0.05, tailMat, -0.65, 0.85, 2.21, g); box(0.35, 0.18, 0.05, tailMat, 0.65, 0.85, 2.21, g); box(0.55, 0.22, 0.04, plateMat, 0, 0.6, 2.22, g);
+    if (kind === 'taxi') { const s = label('TAXI', 0.9, 0.3, '#111111', '#f2c12e'); s.position.set(0, 1.78, 0.16); g.add(s); box(0.9, 0.3, 0.3, M(0x111111), 0, 1.75, 0, g); }
+    wheels(4.4, 1.85); g.userData.len = 4.4;
+  }
+  return g;
+}
+function constructionBarrier() {
+  const g = new THREE.Group();
+  const t = canvasTex(128, 32, (c, w, h) => { for (let i = -2; i < 10; i++) { c.fillStyle = i % 2 ? '#ff6a1a' : '#ffffff'; c.beginPath(); c.moveTo(i * 16, h); c.lineTo(i * 16 + 16, 0); c.lineTo(i * 16 + 32, 0); c.lineTo(i * 16 + 16, h); c.fill(); } });
+  box(1.8, 0.35, 0.1, new THREE.MeshLambertMaterial({ map: t }), 0, 0.7, 0, g); box(1.8, 0.35, 0.1, new THREE.MeshLambertMaterial({ map: t }), 0, 0.3, 0, g);
+  box(0.08, 0.9, 0.5, M(0x777777), -0.8, 0.45, 0, g); box(0.08, 0.9, 0.5, M(0x777777), 0.8, 0.45, 0, g);
+  return g;
+}
+function roadworkSign() {
+  const g = new THREE.Group();
+  box(0.15, 2.8, 0.15, M(0x555555), -1, 1.4, 0, g); box(0.15, 2.8, 0.15, M(0x555555), 1, 1.4, 0, g);
+  const s = label('ROAD WORK', 2.1, 0.8, '#ff7a1a', '#111111'); s.position.set(0, 2.15, 0.05); g.add(s);
+  box(2.1, 0.8, 0.08, M(0x333333), 0, 2.15, -0.01, g);
+  return g;
+}
+// ---------- midway skyline ----------
+function saddledome(side) { // saddle-shaped arena roof
+  const g = new THREE.Group(); const R = 20, H = 13, k = 0.32;
+  const roof = new THREE.PlaneGeometry(2 * R, 2 * R, 28, 28); roof.rotateX(-Math.PI / 2);
+  const p = roof.attributes.position;
+  for (let i = 0; i < p.count; i++) { let x = p.getX(i), z = p.getZ(i); const r = Math.hypot(x, z); if (r > R) { x *= R / r; z *= R / r; } p.setXYZ(i, x, H + k * (x * x - z * z) / R, z); }
+  roof.computeVertexNormals();
+  g.add(new THREE.Mesh(roof, new THREE.MeshLambertMaterial({ color: 0xd8dde2, side: THREE.DoubleSide })));
+  const wall = new THREE.CylinderGeometry(R, R, 1, 40, 1, true); const wp = wall.attributes.position;
+  for (let i = 0; i < wp.count; i++) { const x = wp.getX(i), z = wp.getZ(i); wp.setY(i, wp.getY(i) > 0 ? H + k * (x * x - z * z) / R : 0); }
+  wall.computeVertexNormals();
+  g.add(new THREE.Mesh(wall, new THREE.MeshLambertMaterial({ color: 0x8a6e5a, side: THREE.DoubleSide })));
+  g.position.x = side * 50; g.rotation.y = 0.5; return g;
+}
+function ferris(side) {
+  const g = new THREE.Group(); const R = 9;
+  const wheel = new THREE.Group(); wheel.position.y = R + 2; g.add(wheel);
+  wheel.add(new THREE.Mesh(new THREE.TorusGeometry(R, 0.18, 8, 48), M(0xfff4e0)));
+  const cars = [0xc8102e, 0xffc72c, 0x1f5fa8, 0x2aa198];
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * Math.PI * 2; const s = box(0.12, R, 0.12, M(0xfff4e0), Math.cos(a) * R / 2, Math.sin(a) * R / 2, 0, wheel); s.rotation.z = a - Math.PI / 2;
+    box(1, 1, 1, M(cars[i % 4]), Math.cos(a) * R, Math.sin(a) * R - 0.6, 0, wheel);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffe9a0 })); bulb.position.set(Math.cos(a) * R, Math.sin(a) * R, 0.2); wheel.add(bulb);
+  }
+  const legM = M(0x8899aa);
+  for (const s of [-1, 1]) { const l = box(0.3, R + 3, 0.3, legM, s * 3, (R + 2) / 2, 0, g); l.rotation.z = s * 0.3; }
+  g.userData.wheel = wheel; g.position.x = side * 28; g.rotation.y = side * 0.4; return g;
+}
+function lampPost(side) {
+  const g = new THREE.Group(); box(0.15, 4, 0.15, M(0x333333), 0, 2, 0, g);
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.35, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffe2a0 })); b.position.y = 4.1; g.add(b);
+  g.position.x = side * 5.6; return g;
+}
+function fencePost(side) {
+  const g = new THREE.Group(); box(0.18, 1.2, 0.18, postMat, 0, 0.6, 0, g); box(0.08, 0.12, 6, postMat, 0, 0.9, -3, g); box(0.08, 0.12, 6, postMat, 0, 0.5, -3, g);
+  g.position.x = side * 4.4; return g;
+}
+function addScen(obj, z) { obj.position.z = z; scene.add(obj); scen.push(obj); return obj; }
+
+// ---------- Peace Bridge over the Bow River ----------
+const BRIDGE_AT = 432, BRIDGE_LEN = 60, RIVER_FROM = 422;
+class Helix extends THREE.Curve {
+  constructor(r, len, turns, phase, dir) { super(); Object.assign(this, { r, len, turns, phase, dir }); }
+  getPoint(t, out = new THREE.Vector3()) { const a = this.phase + this.dir * t * this.turns * Math.PI * 2; return out.set(this.r * Math.cos(a), 2.2 + this.r * 0.8 * Math.sin(a), -t * this.len); }
+}
+const bridgeRed = new THREE.MeshLambertMaterial({ color: 0xd3202a, emissive: 0x3a0505 });
+function peaceBridge() {
+  const g = new THREE.Group();
+  for (let i = 0; i < 6; i++) for (const dir of [1, -1]) {
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new Helix(5.2, BRIDGE_LEN, 2.2, i / 6 * Math.PI * 2, dir), 140, 0.13, 6), bridgeRed);
+    g.add(tube);
+  }
+  // deck edges and glass railing
+  box(0.25, 0.5, BRIDGE_LEN, M(0x9aa3ad), -3.8, 0.25, -BRIDGE_LEN / 2, g); box(0.25, 0.5, BRIDGE_LEN, M(0x9aa3ad), 3.8, 0.25, -BRIDGE_LEN / 2, g);
+  for (const s of [-1, 1]) { const rail = new THREE.Mesh(new THREE.PlaneGeometry(BRIDGE_LEN, 1.1), new THREE.MeshLambertMaterial({ color: 0xbfe3f2, transparent: true, opacity: 0.35, side: THREE.DoubleSide })); rail.rotation.y = Math.PI / 2; rail.position.set(s * 3.9, 1, -BRIDGE_LEN / 2); g.add(rail); }
+  // a row of deck lights
+  for (let z = -2; z > -BRIDGE_LEN; z -= 6) for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.SphereGeometry(0.12, 6, 6), new THREE.MeshBasicMaterial({ color: 0xfff2c8 })); l.position.set(s * 3.7, 0.55, z); g.add(l); }
+  g.userData.name = 'Peace Bridge over the Bow';
+  return g;
+}
+const waterMat = new THREE.MeshLambertMaterial({ color: 0x2f7d95, emissive: 0x0a2a35 });
+function river(len) {
+  const g = new THREE.Group();
+  for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(96, len), waterMat); w.rotation.x = -Math.PI / 2; w.position.set(s * 52, 0.04, -len / 2); g.add(w); }
+  const banks = M(0x6f7b5a);
+  for (const s of [-1, 1]) { const b = box(200, 0.3, 3, banks, 0, 0.1, 0, g); b.position.z = s < 0 ? -1.5 : -len + 1.5; }
+  return g;
+}
+
+// ---------- CTrain Red Line past the fairground ----------
+const RAIL_X = 10;
+const ctWhite = M(0xf2f2f2), ctRed = M(0xc8102e), ctGlass = M(0x24303d);
+function ctrain() {
+  const g = new THREE.Group();
+  for (let c = 0; c < 3; c++) {
+    const car = new THREE.Group(); car.position.z = -c * 8.4; g.add(car);
+    box(2.6, 2.9, 8, ctWhite, 0, 1.95, 0, car); box(2.62, 0.9, 7.6, ctGlass, 0, 2.5, 0, car); box(2.64, 0.5, 8, ctRed, 0, 0.75, 0, car);
+    box(2.64, 0.18, 8, ctRed, 0, 3.3, 0, car);
+    if (c === 0) { box(2.4, 1.2, 0.06, ctGlass, 0, 2.5, 4.02, car); const hl = new THREE.MeshBasicMaterial({ color: 0xfff2c0 }); for (const x of [-0.8, 0.8]) { const h = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.2, 0.05), hl); h.position.set(x, 1.0, 4.03); car.add(h); } }
+    box(0.08, 0.9, 0.08, M(0x333333), 0, 3.85, 0, car).rotation.z = 0.4; // pantograph
+  }
+  g.position.x = RAIL_X; g.userData.vz = 22; g.userData.train = true; return g;
+}
+function railBit() {
+  const g = new THREE.Group(), steel = M(0x8c8f94);
+  box(3.2, 0.15, STEP + 0.05, M(0x5b5049), RAIL_X, 0.07, -STEP / 2, g);
+  for (const x of [-0.72, 0.72]) box(0.1, 0.12, STEP + 0.05, steel, RAIL_X + x, 0.2, -STEP / 2, g);
+  return g;
+}
+function catenary() {
+  const g = new THREE.Group(); box(0.18, 5.5, 0.18, M(0x6b6f75), RAIL_X - 2.1, 2.75, 0, g); box(2.6, 0.1, 0.1, M(0x6b6f75), RAIL_X - 0.9, 5.3, 0, g);
+  return g;
+}
+function station() {
+  const g = new THREE.Group();
+  box(3, 1, 24, M(0xa9a39a), RAIL_X + 3.1, 0.5, -12, g);
+  box(3.2, 0.15, 10, M(0x3a3f47), RAIL_X + 3.1, 3.6, -12, g);
+  for (const z of [-8, -16]) box(0.15, 2.6, 0.15, M(0x3a3f47), RAIL_X + 3.1, 2.3, z, g);
+  const s = label('Victoria Park/Stampede', 4.2, 0.6, '#c8102e', '#ffffff'); s.position.set(RAIL_X + 3.1, 3.1, -6.9); g.add(s);
+  g.userData.name = 'CTrain: Victoria Park/Stampede'; return g;
+}
+
+// ---------- weather: snow and chinooks ----------
+const SNOW_N = 1400;
+const snowGeo = new THREE.BufferGeometry(), snowPos = new Float32Array(SNOW_N * 3), snowVel = new Float32Array(SNOW_N);
+for (let i = 0; i < SNOW_N; i++) { snowPos[i * 3] = (Math.random() - .5) * 60; snowPos[i * 3 + 1] = Math.random() * 22; snowPos[i * 3 + 2] = -Math.random() * 70 + 10; snowVel[i] = 1.5 + Math.random() * 2; }
+snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+const flake = canvasTex(32, 32, (g, w, h) => { const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+const snowMat = new THREE.PointsMaterial({ size: 0.35, map: flake, transparent: true, depthWrite: false, opacity: 0 });
+const snow = new THREE.Points(snowGeo, snowMat); snow.frustumCulled = false; snow.visible = false; scene.add(snow);
+// the chinook arch: a lid of cloud with a band of clear sky above the western horizon
+const archTex = canvasTex(1024, 256, (g, w, h) => {
+  g.clearRect(0, 0, w, h);
+  const top = g.createLinearGradient(0, 0, 0, h); top.addColorStop(0, 'rgba(70,80,105,0.97)'); top.addColorStop(0.5, 'rgba(120,128,150,0.95)'); top.addColorStop(0.6, 'rgba(255,214,150,0.85)'); top.addColorStop(0.72, 'rgba(255,220,170,0)');
+  g.fillStyle = top; g.beginPath(); g.moveTo(0, 0); g.lineTo(w, 0); g.lineTo(w, h * 0.78); g.quadraticCurveTo(w / 2, h * 0.28, 0, h * 0.78); g.closePath(); g.fill();
+});
+const archMat = new THREE.MeshBasicMaterial({ map: archTex, transparent: true, opacity: 0, fog: false, depthWrite: false });
+const arch = new THREE.Mesh(new THREE.PlaneGeometry(700, 175), archMat); arch.position.set(0, 62, -300); arch.visible = false; scene.add(arch);
+const SNOW_WHITE = new THREE.Color(0xeef3f8);
+function weatherAt(d) { const p = d % 600; return p >= 250 ? 'snow' : d >= 600 ? 'chinook' : 'clear'; }
+const TEMPS = { clear: -6, snow: -18, chinook: 11 };
+
+// ---------- state ----------
+let S = {};
+const AHEAD = 150, STEP = 3;
+function reset() {
+  for (const t of things) scene.remove(t.mesh); things.length = 0;
+  for (const o of scen) scene.remove(o); scen.length = 0;
+  S = { run: false, dead: false, t: 0, speed: 16, dist: 0, coins: 0, stars: 0, lane: 1, x: 0, y: 0, vy: 0, duck: 0, nextSpawn: -30, genD: -12, gi: 0, bnext: { '-1': 0, '1': 0 }, nextBig: -60, bigI: 0, zone: 'midway', zoneMix: 0, street: '', streak: 0, count: 0, slowmo: 0, shake: 0, kick: 0, deadSp: 0, weather: 'clear', snowMix: 0, chinookMix: 0, temp: TEMPS.clear, trainT: 3 };
+  generate();
+  for (let z = -60; z > -130; z -= 14) pattern(z);
+  S.nextSpawn = -130;
+  player.position.set(0, 0, 0); horse.rotation.set(0, 0, 0); for (const sp of sparks) { sp.life = 0; sp.m.visible = false; }
+}
+function zoneAt(d) { return Math.floor(Math.max(0, d) / ZONE_LEN) % 2 ? 'downtown' : 'midway'; }
+function streetAt(d) { const l = d % ZONE_LEN, b = Math.floor(l / BLOCK); return l >= RIVER_FROM ? 'the Bow River' : STREETS[Math.min(b, STREETS.length - 1)]; }
+function generate() { // fill scenery up to AHEAD units in front, keyed on world distance
+  while (S.genD < S.dist + AHEAD) {
+    const D = S.genD, z = -(D - S.dist); S.gi++;
+    if (zoneAt(D) === 'midway') {
+      if (S.gi % 2 === 0) for (const side of [-1, 1]) { if (Math.random() < .5) { const t = addScen(tent(side), z - Math.random() * 3); if (side > 0) t.position.x += 9; } addScen(fencePost(side), z); }
+      const ml = D % ZONE_LEN;
+      addScen(railBit(), z); if (S.gi % 5 === 0) addScen(catenary(), z);
+      if (ml >= 150 && ml < 150 + STEP) addScen(station(), z);
+    } else {
+      const local = D % ZONE_LEN, b = Math.floor(local / BLOCK), w = local % BLOCK, blockEndD = D - w + BLOCK;
+      if (local < STEP) for (const s of [-1, 1]) S.bnext[s] = 0;
+      if (b >= STREETS.length) {
+        if (local >= RIVER_FROM && local < RIVER_FROM + STEP) addScen(river(ZONE_LEN - RIVER_FROM), z);
+        if (local >= BRIDGE_AT && local < BRIDGE_AT + STEP) addScen(peaceBridge(), z);
+        if (local < RIVER_FROM && S.gi % 2 === 0) { addScen(tree(-1), z); addScen(tree(1), z); }
+      }
+      else if (w < STEP) addScen(intersection(b), z);
+      else {
+        if (w >= 9) addScen(sidewalk(), z);
+        if (w >= 9 && S.gi % 4 === 0) { addScen(lampPost(-1), z); addScen(tree(1), z - 1.5); }
+        if (w >= 30 && w < 30 + STEP && Math.random() < 0.6) addScen(skywalk(), z);
+        for (const side of [-1, 1]) {
+          if (w < 10 || D < S.bnext[side]) continue;
+          const lm = LANDMARKS.find(l => l.b === b && l.side === side);
+          if (lm) { addScen(lm.make(side), z); S.bnext[side] = blockEndD; }
+          else { const depth = Math.min(blockEndD - D - 1, 10 + Math.random() * 14); if (depth > 4) addScen(generic(side, depth), z); S.bnext[side] = D + depth + 1; }
+        }
+      }
+    }
+    S.genD += STEP;
+  }
+}
+function pattern(z) {
+  const D = S.dist - z, down = zoneAt(D) === 'downtown';
+  const free = Math.floor(Math.random() * 3);
+  const diff = Math.min(1, S.dist / 2500);
+  const onBridge = down && (D % ZONE_LEN) >= RIVER_FROM - 6;
+  const types = onBridge ? ['cones', 'barrier'] : down ? ['car', 'car', 'pickup', 'pickup', 'taxi', 'bus', 'barrier', 'roadwork'] : ['bale', 'barrels', 'banner', 'cones'];
+  for (let l = 0; l < 3; l++) {
+    if (l === free) continue;
+    if (Math.random() < 0.45 + diff * 0.35) spawn(types[Math.floor(Math.random() * types.length)], l, z);
+  }
+  const n = 4 + Math.floor(Math.random() * 3);
+  for (let i = 0; i < n; i++) spawn('coin', free, z + 5 - i * 1.6);
+  if (Math.random() < 0.08) spawn('star', Math.floor(Math.random() * 3), z - 7);
+}
+
+// ---------- input ----------
+function move(d) { if (!S.run) return; const n = Math.max(0, Math.min(2, S.lane + d)); if (n !== S.lane) SFX.lane(); S.lane = n; }
+function jump() { if (!S.run) return; if (S.y < 0.05) { S.vy = 9.5; S.duck = 0; SFX.jump(); } }
+function duck() { if (!S.run) return; if (S.duck <= 0) SFX.duck(); S.duck = 0.75; if (S.y > 0) S.vy = -14; }
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') { if (e.key === 'Enter' && e.target.id === 'nick') begin(); return; }
+  if (e.key === 'm' || e.key === 'M') { initAudio(); setMute(!muted); return; }
+  if (!S.run) { if ((e.key === 'Enter' || e.key === ' ') && !$('start').hidden) { e.preventDefault(); begin(); } return; }
+  const k = e.key;
+  if (k === 'ArrowLeft' || k === 'a' || k === 'A') move(-1);
+  else if (k === 'ArrowRight' || k === 'd' || k === 'D') move(1);
+  else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') jump();
+  else if (k === 'ArrowDown' || k === 's' || k === 'S') duck();
+  else return;
+  e.preventDefault();
+});
+let touch = null;
+canvas.addEventListener('pointerdown', e => { touch = { x: e.clientX, y: e.clientY }; });
+canvas.addEventListener('pointerup', e => {
+  if (!touch) return; const dx = e.clientX - touch.x, dy = e.clientY - touch.y; touch = null;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) { jump(); return; }
+  if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 1 : -1); else if (dy < 0) jump(); else duck();
+});
+
+// ---------- sound & music ----------
+let ac = null, master = null, muted = !!saved.muted;
+function initAudio() {
+  if (ac) { ac.resume?.(); return; }
+  try { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = muted ? 0 : 1; master.connect(ac.destination); } catch { ac = null; }
+}
+function tone(f, d, type = 'square', vol = 0.06, when = 0, slideTo = 0) {
+  if (!ac) return;
+  try {
+    const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + d);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g).connect(master); o.start(t); o.stop(t + d + 0.02);
+  } catch {}
+}
+let noiseBuf = null;
+function noise(d, vol = 0.05, freq = 3000, when = 0, q = 1) {
+  if (!ac) return;
+  try {
+    if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+    const t = ac.currentTime + when, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noiseBuf; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + d + 0.02);
+  } catch {}
+}
+const sfx = (f, d, type, vol) => tone(f, d, type, vol);
+const SFX = {
+  coin(n) { const base = 988 * Math.pow(2, Math.min(n % 8, 7) / 12); tone(base, 0.06, 'square', 0.04); tone(base * 1.5, 0.1, 'square', 0.035, 0.05); },
+  star() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.18, 'triangle', 0.08, i * 0.07)); },
+  jump() { noise(0.18, 0.05, 1200, 0, 0.8); tone(300, 0.15, 'triangle', 0.05, 0, 620); },
+  duck() { noise(0.12, 0.04, 600); },
+  lane() { noise(0.05, 0.025, 2500); },
+  crash() { noise(0.5, 0.25, 180, 0, 0.6); tone(160, 0.5, 'sawtooth', 0.08, 0, 50); tone(700, 0.35, 'sawtooth', 0.04, 0.15, 1200); tone(1100, 0.3, 'sawtooth', 0.035, 0.45, 500); },
+  beep(hi) { tone(hi ? 1320 : 660, hi ? 0.35 : 0.15, 'square', 0.06); },
+  zone() { [392, 523, 659].forEach((f, i) => tone(f, 0.25, 'triangle', 0.06, i * 0.09)); }
+};
+// tiny sequencer: a hoedown on the midway, a driving beat downtown
+const SONGS = {
+  midway: { bpm: 150, bass: [98, 0, 147, 0, 98, 0, 147, 0, 131, 0, 196, 0, 147, 0, 220, 0], lead: [392, 0, 440, 494, 587, 0, 494, 440, 392, 0, 330, 392, 440, 0, 392, 0, 523, 0, 494, 440, 392, 0, 330, 294, 330, 0, 392, 440, 392, 0, 0, 0], wave: 'square' },
+  downtown: { bpm: 124, bass: [55, 55, 0, 55, 65, 0, 65, 0, 49, 49, 0, 49, 73, 0, 65, 0], lead: [440, 0, 0, 523, 0, 0, 659, 0, 587, 0, 523, 0, 440, 0, 0, 0, 392, 0, 0, 440, 0, 0, 523, 0, 494, 0, 440, 0, 392, 0, 0, 0], wave: 'sawtooth' }
+};
+let seqStep = 0, nextNote = 0, musicOn = false;
+setInterval(() => {
+  if (!ac || !musicOn || muted || ac.state !== 'running') { if (ac) nextNote = ac.currentTime; return; }
+  const song = SONGS[S.zone === 'downtown' ? 'downtown' : 'midway'], spb = 60 / song.bpm / 2;
+  if (nextNote < ac.currentTime) nextNote = ac.currentTime + 0.05;
+  while (nextNote < ac.currentTime + 0.2) {
+    const w = nextNote - ac.currentTime, i = seqStep;
+    const b = song.bass[i % 16]; if (b) tone(b, spb * 0.9, 'triangle', 0.09, w);
+    const l = song.lead[i % 32]; if (l) tone(l, spb * 0.8, song.wave, song.wave === 'square' ? 0.022 : 0.016, w);
+    if (i % 2 === 1) noise(0.04, S.zone === 'downtown' ? 0.04 : 0.025, 8000, w); // hat / snare-ish
+    if (S.zone === 'downtown' && i % 4 === 0) tone(110, 0.12, 'sine', 0.12, w, 40); // kick
+    if (S.zone !== 'downtown' && i % 4 === 2) noise(0.06, 0.05, 1800, w); // boom-chick
+    seqStep++; nextNote += spb;
+  }
+}, 60);
+function setMute(m) { muted = m; saved.muted = m; store.set(saved); if (master) master.gain.value = m ? 0 : 1; $('mute').textContent = m ? 'Sound off' : 'Sound on'; $('mute').setAttribute('aria-pressed', String(!m)); }
+
+// ---------- shared leaderboard ----------
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shared = { db: null, uid: null, rows: [], live: false, readOnly: false, failed: false, writing: Promise.resolve() };
+(async () => {
+  try {
+    if (!window.claude?.use) return;
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if (!db || !user) return;
+    const uid = await user.id(); if (!uid) return;
+    shared.db = db; shared.uid = uid; aInit();
+    const timer = setTimeout(() => { if (!shared.live) { shared.slow = true; renderBoards(); } }, 10000);
+    db.collection('scores').onSnapshot(snap => {
+      shared.rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (!snap.metadata.fromCache) { shared.live = true; shared.slow = false; clearTimeout(timer); }
+      renderBoards();
+    }, () => { clearTimeout(timer); shared.failed = true; shared.db = null; renderBoards(); });
+  } catch {}
+})();
+const isShared = () => !!shared.db && !shared.failed;
+const mine = () => shared.rows.find(r => r.id === shared.uid);
+function teamTotal(t) {
+  if (isShared()) return shared.rows.reduce((s, r) => s + (Number(r.teams?.[t]) || 0), 0);
+  return (SEED[t] || 0) + (saved.totals[t] || 0);
+}
+async function saveRun(r) {
+  saved.totals[team] = Math.round(((saved.totals[team] || 0) + r) * 100) / 100;
+  saved.best = Math.max(saved.best || 0, r); store.set(saved);
+  if (!isShared() || shared.readOnly || r <= 0) return;
+  shared.writing = shared.writing.then(async () => {
+    const m = mine() || {}; const teams = { ...(m.teams || {}) };
+    teams[team] = Math.round(((Number(teams[team]) || 0) + r) * 100) / 100;
+    const doc = { nick: nick(), team, teams, best: Math.max(Number(m.best) || 0, r), bestDist: Math.max(Number(m.bestDist) || 0, Math.floor(S.dist)), runs: (Number(m.runs) || 0) + 1, at: Date.now() };
+    try { await shared.db.doc('scores/' + shared.uid).set(doc); }
+    catch (e) { if (e?.code === 'invalid_argument') shared.readOnly = true; else if (e?.code === 'unavailable') { await new Promise(res => setTimeout(res, 800 + Math.random() * 800)); try { await shared.db.doc('scores/' + shared.uid).set(doc); } catch {} } renderBoards(); }
+  });
+}
+const nick = () => ($('nick').value.trim().slice(0, 20) || 'Anonymous rider');
+function boardNote() {
+  if (!isShared()) return 'Demo board: pretend pledges, saved in this browser only.';
+  if (shared.readOnly) return 'Live board, but your view is read-only, so your runs stay on this device.';
+  if (shared.slow && !shared.live) return 'Connecting to the live board…';
+  return 'Live board: every rider who opens this game adds to their team. Pledges are pretend.';
+}
+function renderBoards() {
+  const rows = TEAMS.map(t => [t, teamTotal(t)]).sort((a, b) => b[1] - a[1]);
+  const html = rows.map(([t, v], i) => `<tr class="${t === team ? 'me' : ''}"><td>${i + 1}. ${esc(t)}</td><td>${money(v)}</td></tr>`).join('');
+  $('board').innerHTML = html; $('board2').innerHTML = html;
+  $('boardNote').textContent = $('boardNote2').textContent = boardNote();
+  const riders = isShared() ? [...shared.rows].sort((a, b) => (Number(b.best) || 0) - (Number(a.best) || 0)).slice(0, 5) : [];
+  $('riders').innerHTML = riders.length ? '<tr><td colspan="2" class="sub">Top riders, best single run</td></tr>' + riders.map((r, i) => `<tr class="${r.id === shared.uid ? 'me' : ''}"><td>${i + 1}. ${esc(String(r.nick || 'Rider').slice(0, 20))} <span class="sub">${esc(String(r.team || ''))}</span></td><td>${money(Number(r.best) || 0)}</td></tr>`).join('') : '';
+  if (S.run) updateHud();
+}
+
+// ---------- UI ----------
+function renderTeams() {
+  $('teams').innerHTML = TEAMS.map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === team}">${esc(t)}</button>`).join('');
+}
+$('teams').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; team = b.dataset.t; saved.team = team; store.set(saved); renderTeams(); renderBoards(); });
+$('nick').value = saved.nick || '';
+$('nick').addEventListener('change', () => { saved.nick = $('nick').value.trim().slice(0, 20); store.set(saved); });
+$('mute').onclick = () => { initAudio(); setMute(!muted); };
+const raised = () => S.coins * PER_COIN + S.stars * 5 + Math.floor(S.dist / 100) * PER_100M;
+function updateHud() {
+  const r = raised();
+  $('raised').textContent = money(r);
+  const where = S.zone === 'downtown' ? ((S.dist % ZONE_LEN) >= RIVER_FROM ? 'Peace Bridge' : '6 Ave SW at ' + streetAt(S.dist)) : ZONES[S.zone].name;
+  const wx = S.weather || 'clear';
+  $('dist').textContent = `${Math.floor(S.dist)} m · ${where} · ${wx === 'snow' ? 'Snow' : wx === 'chinook' ? 'Chinook' : 'Clear'}, ${S.temp > 0 ? '+' : ''}${Math.round(S.temp ?? TEMPS.clear)}°C`;
+  const tot = teamTotal(team) + r;
+  $('teamLbl').textContent = `${team} goal${isShared() ? '' : ' (demo)'}`;
+  $('goalBar').style.width = Math.min(100, tot / GOAL * 100) + '%';
+  $('goalTxt').textContent = `${money(tot)} of ${money(GOAL)}`;
+  $('streak').textContent = S.streak >= 5 ? `Coin streak ×${S.streak}` : '';
+}
+let toastT = 0;
+function toast(msg, big) { const t = $('toast'); t.textContent = msg; t.classList.toggle('huge', !!big); t.style.opacity = 1; toastT = big ? 0.8 : 1.4; }
+function begin() {
+  initAudio(); musicOn = true;
+  $('start').hidden = true; $('over').hidden = true; $('hud').hidden = false;
+  reset(); S.count = 3.0; S.lastBeep = 4; updateHud();
+  canvas.focus?.();
+}
+function end() {
+  S.run = false; S.dead = true; S.slowmo = 1.2; S.shake = 0.6; SFX.crash(); musicOn = false;
+  const r = raised(); const prevBest = saved.best || 0;
+  saveRun(r);
+  logEv(d => { d.runs = (d.runs || 0) + 1; d.dist = Math.round((d.dist || 0) + S.dist); d.best = Math.max(d.best || 0, Math.floor(S.dist)); d.coins = (d.coins || 0) + S.coins; d.team = team; });
+  $('oRaised').textContent = money(r); $('oDist').textContent = Math.floor(S.dist) + ' m'; $('oCoins').textContent = S.coins;
+  const tot = teamTotal(team) + (isShared() && !shared.readOnly ? r : 0);
+  $('overTitle').textContent = tot >= GOAL ? `${team} hit the goal!` : (r > prevBest ? 'New personal best!' : 'Whoa there!');
+  renderBoards();
+  setTimeout(() => { $('over').hidden = false; $('again').focus(); }, 1400);
+}
+$('play').onclick = begin;
+$('again').onclick = begin;
+$('change').onclick = () => { $('over').hidden = true; $('hud').hidden = true; renderTeams(); $('start').hidden = false; };
+$('brag').onclick = async () => {
+  const txt = `I just rode ${Math.floor(S.dist)} m down 6 Ave in Stampede Dash and raised ${money(raised())} in pledges for team ${team}. Beat that!`;
+  try { await navigator.clipboard.writeText(txt); $('brag').textContent = 'Copied!'; } catch { $('brag').textContent = 'Copy blocked'; }
+  setTimeout(() => $('brag').textContent = 'Copy brag', 1500);
+};
+
+// ---------- intro: United Way + workplace campaign ----------
+const LEAD_TO = 'emmanuel.amaechi@calgaryunitedway.org';
+function showIntro(step = 'q1') {
+  $('start').hidden = true; $('over').hidden = true; $('intro').hidden = false;
+  goStep(step);
+}
+function goStep(id) {
+  if (id === 'ride' && curStep === 'q2') mark('notLeader');
+  curStep = id; mark(id === 'ride' ? 'rideFromIntro' : id);
+  if (id === 'ride') { $('intro').hidden = true; saved.introDone = true; store.set(saved); $('start').hidden = false; $('play').focus(); return; }
+  for (const s of $('intro').querySelectorAll('section')) s.hidden = s.dataset.step !== id;
+  $('intro').querySelector('.skip').hidden = id === 'thanks';
+  $('intro').scrollTop = 0;
+  const f = $('intro').querySelector(`section[data-step="${id}"] button, section[data-step="${id}"] input`); f && f.focus();
+}
+let curStep = '';
+$('intro').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) goStep(b.dataset.go); });
+$('learn').onclick = () => showIntro('campaign');
+const cad0 = v => '$' + Math.round(v).toLocaleString('en-CA');
+function calc() {
+  const n = +$('cPeople').value, g = +$('cGift').value, m = $('cMatch').checked;
+  $('cPeopleV').textContent = n; $('cGiftV').textContent = '$' + g;
+  const base = n * g * 26;
+  $('cTotal').textContent = cad0(m ? base * 2 : base);
+  $('cNote').textContent = m ? `a year: ${cad0(base)} from your team, doubled by the match` : 'a year, with 26 pay periods';
+}
+for (const id of ['cPeople', 'cGift', 'cMatch']) $(id).addEventListener('input', () => { calc(); if (!calc.used) { calc.used = true; mark('calc'); } });
+calc();
+function leadText() {
+  const v = id => $(id).value.trim();
+  return `${v('lMsg')}\n\nName: ${v('lName')}\nWorkplace: ${v('lOrg')}\nRole: ${v('lRole')}\nTeam size: ${v('lSize')}\nEmail: ${v('lEmail')}\nPhone: ${v('lPhone')}\n\n(Sent from Stampede Dash)`;
+}
+$('leadForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  if (!v('lName') || !v('lOrg') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('lEmail'))) { $('lErr').textContent = 'Please add your name, workplace and a valid email.'; return; }
+  $('lErr').textContent = '';
+  const subject = `Workplace campaign: ${v('lOrg')}`;
+  $('mailLink').href = `mailto:${LEAD_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(leadText())}`;
+  let savedOk = false;
+  if (isShared()) {
+    try {
+      await shared.db.doc('leads/' + shared.uid).set({ name: v('lName').slice(0, 80), org: v('lOrg').slice(0, 120), role: v('lRole').slice(0, 80), size: v('lSize').slice(0, 20), email: v('lEmail').slice(0, 120), phone: v('lPhone').slice(0, 40), msg: v('lMsg').slice(0, 2000), at: Date.now() });
+      savedOk = true;
+      mark('lead');
+    } catch {}
+  }
+  $('thanksMsg').textContent = savedOk
+    ? `Your details were sent to Emmanuel, who will be in touch soon. You can also email directly using the button below.`
+    : `One last step: tap "Send it by email" to send your message to Emmanuel from your own email app. If that doesn't open, copy the message and email it to the address below.`;
+  $('leadForm').reset(); calc();
+  goStep('thanks');
+});
+let lastLead = '';
+$('leadForm').addEventListener('submit', () => { lastLead = leadText(); }, true);
+$('copyLead').onclick = async () => {
+  try { await navigator.clipboard.writeText(`To: ${LEAD_TO}\n\n${lastLead}`); $('copyLead').textContent = 'Copied!'; } catch { $('copyLead').textContent = 'Copy blocked'; }
+  setTimeout(() => $('copyLead').textContent = 'Copy message', 1500);
+};
+// owner-only inbox of leads
+(async () => {
+  try {
+    if (!window.claude?.use) return;
+    const user = await claude.use('user'); if (!user || !(await user.isOwner())) return;
+    $('inboxBtn').hidden = false; $('statsBtn').hidden = false;
+  } catch {}
+})();
+$('inboxBtn').onclick = async () => {
+  $('start').hidden = true; $('inbox').hidden = false; $('leadList').textContent = 'Loading…';
+  try {
+    const snap = await shared.db.collection('leads').get();
+    const rows = snap.docs.map(d => d.data()).sort((a, b) => (b.at || 0) - (a.at || 0));
+    $('leadList').innerHTML = rows.length ? rows.map(r => `<div class="lead"><b>${esc(r.name || '')}</b>, ${esc(r.role || '')} at ${esc(r.org || '')} <span class="sub">${esc(new Date(r.at || 0).toLocaleString('en-CA'))}</span><br>${esc(r.email || '')} ${esc(r.phone || '')} · team of ${esc(r.size || '?')}<p>${esc(r.msg || '')}</p></div>`).join('') : '<p>No messages yet.</p>';
+  } catch { $('leadList').textContent = 'Could not load messages right now.'; }
+};
+$('closeInbox').onclick = () => { $('inbox').hidden = true; $('start').hidden = false; };
+
+// ---------- engagement tracking (one document per player) ----------
+const A = { ref: null, data: null, queue: [], writing: false, dirty: false };
+async function aInit() {
+  try {
+    A.ref = shared.db.doc('analytics/' + shared.uid);
+    const snap = await A.ref.get();
+    const d = snap.exists ? JSON.parse(JSON.stringify(snap.data())) : { first: Date.now(), visits: 0, runs: 0, dist: 0, best: 0, coins: 0, steps: {}, donate: {}, donateClicks: 0 };
+    d.visits = (d.visits || 0) + 1; d.last = Date.now(); d.steps = d.steps || {}; d.donate = d.donate || {};
+    A.data = d; for (const f of A.queue.splice(0)) f(d); aFlush();
+  } catch { A.ref = null; }
+}
+function logEv(fn) { if (!A.data) { A.queue.length < 50 && A.queue.push(fn); return; } fn(A.data); A.data.last = Date.now(); aFlush(); }
+async function aFlush() {
+  if (!A.ref || !A.data) return; A.dirty = true; if (A.writing) return; A.writing = true;
+  while (A.dirty) { A.dirty = false; try { await A.ref.set(JSON.parse(JSON.stringify(A.data))); } catch (e) { if (e?.code === 'invalid_argument') { A.ref = null; break; } } }
+  A.writing = false;
+}
+const mark = k => logEv(d => { d.steps[k] = (d.steps[k] || 0) + 1; });
+function trackDonate(amount, where) {
+  logEv(d => { d.donateClicks = (d.donateClicks || 0) + 1; d.donate[amount] = (d.donate[amount] || 0) + 1; d.donateFrom = where; });
+}
+for (const a of document.querySelectorAll('[data-donate]')) a.addEventListener('click', () => trackDonate(a.dataset.donate, a.closest('#over') ? 'game over' : 'start screen'));
+
+// ---------- owner dashboard ----------
+const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '0%';
+function bars(rows, max) {
+  return rows.map(([label, n, sub]) => `<div class="brow"><span>${esc(label)}</span><i style="width:${max ? Math.max(2, n / max * 100) : 0}%"></i><b>${n}${sub ? ` <span class="sub">${esc(sub)}</span>` : ''}</b></div>`).join('');
+}
+async function openStats() {
+  $('start').hidden = true; $('stats').hidden = false; $('statsBody').textContent = 'Loading…';
+  try {
+    const [as, ss] = await Promise.all([shared.db.collection('analytics').get(), shared.db.collection('scores').get()]);
+    const P = as.docs.map(d => ({ id: d.id, ...d.data() }));
+    const scores = Object.fromEntries(ss.docs.map(d => [d.id, d.data()]));
+    let names = {};
+    try { const user = await claude.use('user'); names = (await user?.profiles(P.map(p => p.id))) || {}; } catch {}
+    const nm = p => names[p.id]?.name || scores[p.id]?.nick || 'Player';
+    const sum = k => P.reduce((s, p) => s + (Number(p[k]) || 0), 0);
+    const has = k => P.filter(p => p.steps?.[k]).length;
+    const players = P.length, runs = sum('runs'), donors = P.filter(p => p.donateClicks > 0).length;
+    const week = Date.now() - 7 * 864e5, active = P.filter(p => (p.last || 0) > week).length;
+    const kpi = [['Players', players], ['Played this week', active], ['Visits', sum('visits')], ['Runs played', runs], ['Runs per player', players ? (runs / players).toFixed(1) : '0'], ['Clicked Donate', `${donors} <span class="sub">${pct(donors, players)} of players</span>`]];
+    const funnel = [
+      ['Saw the intro', has('q1')], ['Said "Not really" to United Way', has('about')], ['Reached the leader question', has('q2')],
+      ['Said they lead at work', has('campaign')], ['Used the calculator', has('calc')], ['Opened the contact form', has('contact')], ['Sent a message', has('lead')]
+    ];
+    const amt = {}; for (const p of P) for (const [k, v] of Object.entries(p.donate || {})) amt[k] = (amt[k] || 0) + v;
+    const amtRows = ['25', '50', '100', '365', 'other'].map(k => [k === 'other' ? 'Other amount' : '$' + k, amt[k] || 0]);
+    const teamRuns = {}; for (const p of P) { const t = scores[p.id]?.team || p.team; if (t) teamRuns[t] = (teamRuns[t] || 0) + (Number(p.runs) || 0); }
+    const teamRows = Object.entries(teamRuns).sort((a, b) => b[1] - a[1]);
+    const list = [...P].sort((a, b) => (b.last || 0) - (a.last || 0)).slice(0, 100);
+    $('statsBody').innerHTML = `
+      <div class="kpis">${kpi.map(([l, v]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+      <h3>Intro and workplace funnel</h3>${bars(funnel, Math.max(1, ...funnel.map(f => f[1])))}
+      <h3>Donate clicks by amount picked</h3>${bars(amtRows, Math.max(1, ...amtRows.map(r => r[1])))}
+      <p class="note">Counts clicks on the game's Donate buttons. Whether someone finished a gift happens on the United Way donate page, so it isn't visible here.</p>
+      ${teamRows.length ? `<h3>Runs by team</h3>${bars(teamRows, teamRows[0][1])}` : ''}
+      <h3>Players</h3>
+      <div class="scroll"><table class="ptable"><thead><tr><th>Player</th><th>Team</th><th>Visits</th><th>Runs</th><th>Best</th><th>Leader?</th><th>Donate clicks</th><th>Last played</th></tr></thead><tbody>
+      ${list.map(p => `<tr><td>${esc(nm(p))}</td><td>${esc(scores[p.id]?.team || p.team || '')}</td><td>${Number(p.visits) || 0}</td><td>${Number(p.runs) || 0}</td><td>${Math.floor(Number(p.best) || 0)} m</td><td>${p.steps?.lead ? 'Sent message' : p.steps?.campaign ? 'Yes' : ''}</td><td>${Number(p.donateClicks) || 0}</td><td>${esc(new Date(p.last || 0).toLocaleDateString('en-CA', { month: 'short', day: 'numeric' }))}</td></tr>`).join('') || '<tr><td colspan="8">No players yet.</td></tr>'}
+      </tbody></table></div>
+      <p class="note">Counts people signed in to Claude who can save to this game (you, your organization, and anyone you share it with as a Contributor). Visitors with view-only access play normally but aren't counted.</p>`;
+  } catch { $('statsBody').textContent = 'Could not load stats right now.'; }
+}
+$('statsBtn').onclick = openStats;
+$('closeStats').onclick = () => { $('stats').hidden = true; $('start').hidden = false; };
+
+// ---------- sparkles ----------
+const sparkMat = new THREE.MeshBasicMaterial({ color: 0xffe066, transparent: true });
+const sparkGeo = new THREE.OctahedronGeometry(0.09);
+const sparks = Array.from({ length: 80 }, () => { const m = new THREE.Mesh(sparkGeo, sparkMat); m.visible = false; scene.add(m); return { m, v: new THREE.Vector3(), life: 0 }; });
+let sparkI = 0;
+function burst(pos, n = 10, color) {
+  for (let k = 0; k < n; k++) {
+    const s = sparks[sparkI++ % sparks.length]; s.m.position.copy(pos); s.m.visible = true; s.life = 0.5 + Math.random() * 0.3;
+    s.v.set((Math.random() - .5) * 6, Math.random() * 5 + 1, (Math.random() - .5) * 4 + 3);
+    if (color) s.m.material = color; else s.m.material = sparkMat;
+  }
+}
+const starSpark = new THREE.MeshBasicMaterial({ color: 0xff4060 });
+
+// ---------- loop ----------
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+camera.fov = innerWidth < innerHeight ? 78 : 62;
+addEventListener('resize', resize); resize();
+const tmpC = new THREE.Color();
+function step(dt) {
+  S.t += dt;
+  if (S.count > 0) {
+    S.count -= dt; const n = Math.ceil(S.count);
+    if (n !== S.lastBeep) { S.lastBeep = n; if (n > 0) { toast(String(n), true); SFX.beep(false); } else { S.run = true; toast('Giddy-up!'); SFX.beep(true); } }
+  }
+  const run = S.run;
+  if (S.dead) S.deadSp *= Math.max(0, 1 - dt * 2.5);
+  const sp = run ? S.speed : (S.dead ? S.deadSp : 6);
+  if (run) { S.speed = Math.min(34, 16 + S.dist / 120); S.dist += sp * dt; }
+  const dz = sp * dt;
+  // zone blend
+  const want = zoneAt(S.dist + 40) === 'downtown' ? 1 : 0;
+  S.zoneMix += (want - S.zoneMix) * Math.min(1, dt * 0.8);
+  const nz = zoneAt(S.dist);
+  if (run && nz !== S.zone) { S.zone = nz; SFX.zone(); toast(nz === 'downtown' ? 'Downtown: 6 Ave SW' : 'Back to the midway!'); }
+  const A = ZONES.midway, B = ZONES.downtown, k = S.zoneMix;
+  tmpC.copy(A.sky).lerp(B.sky, k); scene.background = tmpC.clone();
+  scene.fog.color.copy(A.fog).lerp(B.fog, k); scene.fog.far = 140 + 110 * k; scene.fog.near = 30 + 20 * k;
+  groundMat.color.copy(A.ground).lerp(B.ground, k);
+  trackMat.color.set(0xd9a66a).lerp(new THREE.Color(0x55596a), k);
+  // weather
+  const wx = weatherAt(S.dist);
+  if (wx !== S.weather) {
+    S.weather = wx;
+    if (run) { if (wx === 'snow') toast('Snow squall!'); else if (wx === 'chinook') { toast('Chinook! Warm wind off the Rockies'); SFX.zone(); } }
+  }
+  S.snowMix += ((wx === 'snow' ? 1 : 0) - S.snowMix) * Math.min(1, dt * 0.6);
+  S.chinookMix += ((wx === 'chinook' ? 1 : 0) - S.chinookMix) * Math.min(1, dt * 0.5);
+  S.temp += (TEMPS[wx] - S.temp) * Math.min(1, dt * 0.35);
+  const sm = S.snowMix;
+  groundMat.color.lerp(SNOW_WHITE, sm * 0.8); trackMat.color.lerp(SNOW_WHITE, sm * 0.45);
+  scene.fog.color.lerp(new THREE.Color(0xc9d3de), sm * 0.7); scene.background.lerp(new THREE.Color(0xb9c4d0), sm * 0.6);
+  scene.fog.far -= sm * 60;
+  scene.background.lerp(new THREE.Color(k > 0.5 ? 0x2c4a78 : 0x7fb0dc), S.chinookMix * 0.35);
+  snow.visible = sm > 0.02; snowMat.opacity = Math.min(1, sm * 1.2);
+  if (snow.visible) {
+    const P = snowGeo.attributes.position.array;
+    for (let i = 0; i < SNOW_N; i++) {
+      P[i * 3 + 1] -= snowVel[i] * dt; P[i * 3] += Math.sin(S.t + i) * dt * 0.6; P[i * 3 + 2] += dz;
+      if (P[i * 3 + 1] < 0 || P[i * 3 + 2] > 12) { P[i * 3] = (Math.random() - .5) * 60; P[i * 3 + 1] = 12 + Math.random() * 10; P[i * 3 + 2] = -Math.random() * 70 + 10; }
+    }
+    snowGeo.attributes.position.needsUpdate = true;
+  }
+  arch.visible = S.chinookMix > 0.02; archMat.opacity = S.chinookMix;
+  // CTrain along the fairground
+  S.trainT -= dt;
+  if (S.trainT <= 0 && zoneAt(S.dist + 120) === 'midway') { S.trainT = 9 + Math.random() * 6; addScen(ctrain(), -170); }
+  sun.intensity = A.sun + (B.sun - A.sun) * k; hemi.intensity = A.hemi + (B.hemi - A.hemi) * k;
+  // move world
+  for (const d of dashes) { d.position.z += dz; if (d.position.z > 10) d.position.z -= 200; }
+  for (let i = scen.length - 1; i >= 0; i--) {
+    const o = scen[i]; o.position.z += dz * (o.userData.far ? 0.15 : 1);
+    if (o.userData.train) { o.position.z += o.userData.vz * dt; if (!o.userData.rang && o.position.z > -25) { o.userData.rang = true; if (run) { tone(1568, 0.25, 'triangle', 0.05); tone(1568, 0.25, 'triangle', 0.05, 0.3); } } }
+    if (o.userData.wheel) o.userData.wheel.rotation.z += dt * 0.25;
+    if (o.userData.flame) o.userData.flame.scale.y = 1 + Math.sin(S.t * 12) * 0.25;
+    if (o.userData.name && !o.userData.told && o.position.z > -12 && S.run) { o.userData.told = true; toast(o.userData.name); }
+    if (o.position.z > (o.userData.far ? 60 : 40)) { scene.remove(o); scen.splice(i, 1); }
+  }
+  generate();
+  S.nextBig += dz * 0.15;
+  if (S.nextBig > -60) { // distant skyline over the fairground, parallax
+    S.nextBig = -190;
+    const D = S.dist + 150, local = D % ZONE_LEN;
+    if (zoneAt(D) === 'downtown' && local < 120 && !S.towerShown) { S.towerShown = true; const o = calgaryTower(-1); o.children[0].position.x = -26; o.userData.far = true; o.userData.name = 'Calgary Tower'; addScen(o, -190); }
+    if (zoneAt(D) === 'midway') { S.towerShown = false;
+      const side = Math.random() < .5 ? -1 : 1, k = S.bigI++ % 3;
+      const o = k === 0 ? ferris(side) : k === 1 ? saddledome(side) : calgaryTower(side);
+      o.userData.far = true; addScen(o, -190);
+    }
+  }
+  if (run) { S.nextSpawn += dz; while (S.nextSpawn > -130) { S.nextSpawn -= Math.max(11, 15 - S.dist / 500); pattern(S.nextSpawn); } }
+  // player
+  S.x += (LANES[S.lane] - S.x) * Math.min(1, dt * (14 - S.snowMix * 6));
+  if (run || S.dead) { S.vy -= 26 * dt; S.y = Math.max(0, S.y + S.vy * dt); if (S.y === 0) S.vy = 0; }
+  S.duck = Math.max(0, S.duck - dt);
+  player.position.set(S.x, S.y, 0);
+  if (!S.dead) horse.rotation.z = (S.x - LANES[S.lane]) * 0.12;
+  const gallop = S.t * (sp * 0.9);
+  legs.forEach((l, i) => l.rotation.x = S.y > 0 ? (i < 2 ? -0.9 : 0.9) : Math.sin(gallop + (i % 2 ? 0 : Math.PI) + (i > 1 ? 0.6 : 0)) * 0.7);
+  if (S.y === 0) horse.position.y = Math.abs(Math.sin(gallop)) * 0.12;
+  rider.scale.y += ((S.duck > 0 ? 0.45 : 1) - rider.scale.y) * Math.min(1, dt * 20);
+  rider.position.z = S.duck > 0 ? -0.3 : 0.1;
+  head.rotation.x = S.duck > 0 ? 0.5 : 0; neck.scale.y = S.duck > 0 ? 0.7 : 1;
+  armR.rotation.x = Math.sin(S.t * 10) * 0.4;
+  // things
+  const top = S.duck > 0 ? 1.75 : 2.9;
+  for (let i = things.length - 1; i >= 0; i--) {
+    const t = things[i]; const m = t.mesh;
+    if (run || S.dead) m.position.z += dz;
+    if (t.type === 'coin') m.rotation.y += dt * 4;
+    if (t.type === 'star') { m.rotation.y += dt * 3; m.position.y = t.baseY + 0.4 + Math.sin(S.t * 4) * 0.2; }
+    const z = m.position.z;
+    if (run && Math.abs(z) < t.half + 0.3 && Math.abs(m.position.x - S.x) < 1.1) {
+      if (t.type === 'coin' || t.type === 'star') {
+        if (t.type === 'coin' && S.y > 2.2) continue;
+        scene.remove(m); things.splice(i, 1);
+        if (t.type === 'coin') { S.coins++; S.streak++; SFX.coin(S.streak); burst(m.position, 8); if (S.streak % 25 === 0) toast(`${S.streak} coin streak!`); }
+        else { S.stars++; SFX.star(); burst(m.position, 24, starSpark); S.kick = 1; toast('Pledge match! +$5'); }
+        continue;
+      }
+      let hit = false;
+      if (t.type === 'bale' || t.type === 'cones' || t.type === 'barrier') hit = S.y < (t.type === 'bale' ? 0.85 : 0.75);
+      else if (t.type === 'banner' || t.type === 'roadwork') hit = top + S.y > 1.72;
+      else hit = true; // barrels and vehicles: switch lanes
+      if (hit && Math.abs(z) < t.half) { S.deadSp = S.speed * 0.5; end(); S.vy = 7; }
+    }
+    if (t.type === 'coin' && z > 1.5 && !t.missed) { t.missed = true; S.streak = 0; }
+    if (z > 12 + t.half) { scene.remove(m); things.splice(i, 1); }
+  }
+  // camera
+  camera.position.x += (S.x * 0.6 - camera.position.x) * Math.min(1, dt * 5);
+  camera.position.y = 4.2 + S.y * 0.3;
+  S.kick = Math.max(0, S.kick - dt * 2); S.shake = Math.max(0, S.shake - dt);
+  const baseFov = innerWidth < innerHeight ? 78 : 62, fov = baseFov + (run ? (S.speed - 16) * 0.45 : 0) + S.kick * 6;
+  if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); }
+  const sh = S.shake * 0.5;
+  camera.lookAt(S.x * 0.4 + (Math.random() - .5) * sh, 1.4 + (Math.random() - .5) * sh, -6);
+  if (S.dead) { horse.rotation.z += (1.3 - horse.rotation.z) * Math.min(1, dt * 4); horse.rotation.x += (-0.5 - horse.rotation.x) * Math.min(1, dt * 4); }
+  for (const s of sparks) if (s.life > 0) { s.life -= dt; s.v.y -= 12 * dt; s.m.position.addScaledVector(s.v, dt); s.m.rotation.y += dt * 8; if (run || S.dead) s.m.position.z += dz; if (s.life <= 0) s.m.visible = false; }
+  if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').style.opacity = 0; }
+  if (run) updateHud();
+}
+let last = performance.now();
+function frame(now) {
+  let dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (S.slowmo > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) { S.slowmo -= dt; dt *= 0.3; }
+  step(dt); renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+window.__sd = { step, render: () => renderer.render(scene, camera), begin, S: () => S, end };
+reset(); renderTeams(); renderBoards(); setMute(muted);
+$('loading').remove(); if (saved.introDone) { $('start').hidden = false; $('play').focus(); } else showIntro('q1');
+if (!window.__noLoop) requestAnimationFrame(frame);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
