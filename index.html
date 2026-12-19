@@ -57,6 +57,8 @@ tr.me td{color:var(--gold)}
 #nick{display:block;width:min(320px,100%);margin:6px auto 12px;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid #ffffff40;background:#ffffff14;color:var(--ink);text-align:center}
 #nick:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .standings{margin-top:14px;text-align:left}
+.privacy{margin-top:12px;text-align:left;font-size:14px}.privacy summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:600}.privacy p{margin:6px 0}
+.consent{align-items:flex-start}.consent input{margin-top:4px;flex:none}
 .standings summary{cursor:pointer;text-align:center;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:center}
 .sub{opacity:.7;font-size:13px;font-weight:400}
 .card.wide{width:min(680px,100%);text-align:left}
@@ -182,6 +184,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
           <label>Phone (optional)<input id="lPhone" type="tel" autocomplete="tel"></label>
         </div>
         <label>Message<textarea id="lMsg" rows="3">Hi Emmanuel, I'd like to learn more about running a United Way workplace campaign at our company.</textarea></label>
+        <label class="check consent"><input type="checkbox" id="lConsent"> I agree that United Way of Calgary and Area may contact me about workplace campaigns using these details.</label>
         <p class="err" id="lErr" role="alert"></p>
         <div class="row"><button class="go" type="submit">Send to Emmanuel</button><button class="ghost" type="button" data-go="ride">Skip</button></div>
       </form>
@@ -223,7 +226,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   <div class="card">
     <h1>Stampede Dash</h1>
     <p class="tag">Ride through the fair and downtown. Every coin you grab adds a pledge to your team's goal.</p>
-    <label class="small" for="nick">Rider name (shown on the board)</label>
+    <label class="small" for="nick">Rider name (shown to other players: use a first name or nickname)</label>
     <input id="nick" maxlength="20" placeholder="Anonymous rider" autocomplete="nickname">
     <div class="small">Pick your team</div>
     <div class="teams" id="teams"></div>
@@ -236,6 +239,11 @@ input,textarea{-webkit-user-select:text;user-select:text}
     <div class="row"><button class="go" id="play">Ride!</button></div>
     <details class="standings"><summary>Team standings</summary><table id="board2"></table><p class="note" id="boardNote2"></p></details>
     <div class="row"><button class="ghost" type="button" id="learn">Workplace leader? Learn about campaigns</button><button class="ghost" type="button" id="inboxBtn" hidden>Leads inbox</button><button class="ghost" type="button" id="statsBtn" hidden>Campaign stats</button></div>
+    <details class="privacy"><summary>Your privacy: what this game saves</summary>
+      <p><b>Saved:</b> your rider name and team (shown on the leaderboard), your scores and number of plays, and which buttons you click in the game, including the Donate buttons and the amount you pick. If you use the "Talk to Emmanuel" form, the details you type are saved and shown only to Emmanuel at United Way of Calgary and Area.</p>
+      <p><b>Never collected:</b> payment details. Gifts are made on United Way's own donate page, not in this game. Your data isn't sold or used for ads.</p>
+      <p>Other players only see your rider name, team and best score. To have your details removed, email <b>emmanuel.amaechi@calgaryunitedway.org</b>.</p>
+    </details>
     <p class="note">Pledges in the game are pretend points, not real money. To give for real, visit <a data-donate="other" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">United Way of Calgary and Area</a>. The game counts plays and button clicks to see how the campaign is doing.</p>
   </div>
 </div>
@@ -1036,13 +1044,14 @@ $('leadForm').addEventListener('submit', async e => {
   e.preventDefault();
   const v = id => $(id).value.trim();
   if (!v('lName') || !v('lOrg') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('lEmail'))) { $('lErr').textContent = 'Please add your name, workplace and a valid email.'; return; }
+  if (!$('lConsent').checked) { $('lErr').textContent = 'Please tick the box so we know you are happy to be contacted.'; return; }
   $('lErr').textContent = '';
   const subject = `Workplace campaign: ${v('lOrg')}`;
   $('mailLink').href = `mailto:${LEAD_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(leadText())}`;
   let savedOk = false;
   if (isShared()) {
     try {
-      await shared.db.doc('leads/' + shared.uid).set({ name: v('lName').slice(0, 80), org: v('lOrg').slice(0, 120), role: v('lRole').slice(0, 80), size: v('lSize').slice(0, 20), email: v('lEmail').slice(0, 120), phone: v('lPhone').slice(0, 40), msg: v('lMsg').slice(0, 2000), at: Date.now() });
+      await shared.db.doc('leads/' + shared.uid).set({ name: v('lName').slice(0, 80), org: v('lOrg').slice(0, 120), role: v('lRole').slice(0, 80), size: v('lSize').slice(0, 20), email: v('lEmail').slice(0, 120), phone: v('lPhone').slice(0, 40), msg: v('lMsg').slice(0, 2000), consent: true, at: Date.now() });
       savedOk = true;
       mark('lead');
     } catch {}
