@@ -11,6 +11,7 @@
 <style>
 :root{color-scheme:dark;--red:#c8102e;--gold:#ffc72c;--sky:#1b2a4a;--ink:#fff8ec;--card:#2a1712}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%;background:#120a08;color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
 h1,h2{font-family:Rye,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
@@ -226,7 +227,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   <div class="card">
     <h1>Stampede Dash</h1>
     <p class="tag">Ride through the fair and downtown. Every coin you grab adds a pledge to your team's goal.</p>
-    <label class="small" for="nick">Rider name (shown to other players: use a first name or nickname)</label>
+    <label class="small" id="nickLbl" for="nick">Rider name (shown to other players: use a first name or nickname)</label>
     <input id="nick" maxlength="20" placeholder="Anonymous rider" autocomplete="nickname">
     <div class="small">Pick your team</div>
     <div class="teams" id="teams"></div>
@@ -239,10 +240,10 @@ input,textarea{-webkit-user-select:text;user-select:text}
     <div class="row"><button class="go" id="play">Ride!</button></div>
     <details class="standings"><summary>Team standings</summary><table id="board2"></table><p class="note" id="boardNote2"></p></details>
     <div class="row"><button class="ghost" type="button" id="learn">Workplace leader? Learn about campaigns</button><button class="ghost" type="button" id="inboxBtn" hidden>Leads inbox</button><button class="ghost" type="button" id="statsBtn" hidden>Campaign stats</button></div>
-    <details class="privacy"><summary>Your privacy: what this game saves</summary>
+    <details class="privacy"><summary>Your privacy: what this game saves</summary><div id="privBody">
       <p><b>Saved:</b> your rider name and team (shown on the leaderboard), your scores and number of plays, and which buttons you click in the game, including the Donate buttons and the amount you pick. If you use the "Talk to Emmanuel" form, the details you type are saved and shown only to Emmanuel at United Way of Calgary and Area.</p>
       <p><b>Never collected:</b> payment details. Gifts are made on United Way's own donate page, not in this game. Your data isn't sold or used for ads.</p>
-      <p>Other players only see your rider name, team and best score. To have your details removed, email <b>emmanuel.amaechi@calgaryunitedway.org</b>.</p>
+      <p>Other players only see your rider name, team and best score. To have your details removed, email <b>emmanuel.amaechi@calgaryunitedway.org</b>.</p></div>
     </details>
     <p class="note">Pledges in the game are pretend points, not real money. To give for real, visit <a data-donate="other" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">United Way of Calgary and Area</a>. The game counts plays and button clicks to see how the campaign is doing.</p>
   </div>
@@ -278,6 +279,13 @@ input,textarea{-webkit-user-select:text;user-select:text}
   </div>
 </div>
 
+<script>
+// PUBLIC BUILD: no sign-in. Counts visits and button clicks as anonymous totals with GoatCounter (no cookies, no personal data).
+window.SD_PUBLIC = true;
+// 1) Create a free site at https://www.goatcounter.com. 2) Put its code here (the part before .goatcounter.com).
+window.SD_GC_CODE = '';
+if (window.SD_GC_CODE) { const g = document.createElement('script'); g.async = true; g.src = 'https://gc.zgo.at/count.js'; g.dataset.goatcounter = 'https://' + window.SD_GC_CODE + '.goatcounter.com/count'; document.head.appendChild(g); }
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -983,6 +991,7 @@ function updateHud() {
 let toastT = 0;
 function toast(msg, big) { const t = $('toast'); t.textContent = msg; t.classList.toggle('huge', !!big); t.style.opacity = 1; toastT = big ? 0.8 : 1.4; }
 function begin() {
+  ping('play');
   initAudio(); musicOn = true;
   $('start').hidden = true; $('over').hidden = true; $('hud').hidden = false;
   reset(); S.count = 3.0; S.lastBeep = 4; updateHud();
@@ -1010,6 +1019,8 @@ $('brag').onclick = async () => {
 
 // ---------- intro: United Way + workplace campaign ----------
 const LEAD_TO = 'emmanuel.amaechi@calgaryunitedway.org';
+// Anonymous event counting for the public build only (GoatCounter: no cookies, no personal data). No-op elsewhere.
+function ping(name) { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: 'sd/' + name, title: name, event: true }); } catch {} }
 function showIntro(step = 'q1') {
   $('start').hidden = true; $('over').hidden = true; $('intro').hidden = false;
   goStep(step);
@@ -1046,6 +1057,7 @@ $('leadForm').addEventListener('submit', async e => {
   if (!v('lName') || !v('lOrg') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('lEmail'))) { $('lErr').textContent = 'Please add your name, workplace and a valid email.'; return; }
   if (!$('lConsent').checked) { $('lErr').textContent = 'Please tick the box so we know you are happy to be contacted.'; return; }
   $('lErr').textContent = '';
+  ping('lead');
   const subject = `Workplace campaign: ${v('lOrg')}`;
   $('mailLink').href = `mailto:${LEAD_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(leadText())}`;
   let savedOk = false;
@@ -1103,8 +1115,9 @@ async function aFlush() {
   while (A.dirty) { A.dirty = false; try { await A.ref.set(JSON.parse(JSON.stringify(A.data))); } catch (e) { if (e?.code === 'invalid_argument') { A.ref = null; break; } } }
   A.writing = false;
 }
-const mark = k => logEv(d => { d.steps[k] = (d.steps[k] || 0) + 1; });
+const mark = k => { ping(k); logEv(d => { d.steps[k] = (d.steps[k] || 0) + 1; }); };
 function trackDonate(amount, where) {
+  ping('donate-' + amount);
   logEv(d => { d.donateClicks = (d.donateClicks || 0) + 1; d.donate[amount] = (d.donate[amount] || 0) + 1; d.donateFrom = where; });
 }
 for (const a of document.querySelectorAll('[data-donate]')) a.addEventListener('click', () => trackDonate(a.dataset.donate, a.closest('#over') ? 'game over' : 'start screen'));
@@ -1304,6 +1317,11 @@ function frame(now) {
 }
 window.__sd = { step, render: () => renderer.render(scene, camera), begin, S: () => S, end };
 reset(); renderTeams(); renderBoards(); setMute(muted);
+if (window.SD_PUBLIC) {
+  $('privBody').innerHTML = `<p><b>No account, no sign-in.</b> The game counts visits and button clicks as anonymous totals, such as how many people played and how many clicked each Donate amount. These totals can't be traced to you: no names, emails, cookies or IP addresses are stored.</p><p><b>On your device only:</b> your team choice, best score and whether you've seen the intro stay in your own browser.</p><p><b>If you send the "Talk to Emmanuel" form,</b> it opens your own email app with the message already written. Nothing is saved by the game. United Way receives only what you choose to send.</p><p><b>Never collected:</b> payment details. Gifts are made on United Way's own donate page.</p>`;
+  $('nick').hidden = true; $('nickLbl').hidden = true;
+  for (const n of ['inboxBtn', 'statsBtn']) $(n).remove();
+}
 $('loading').remove(); if (saved.introDone) { $('start').hidden = false; $('play').focus(); } else showIntro('q1');
 if (!window.__noLoop) requestAnimationFrame(frame);
 }
