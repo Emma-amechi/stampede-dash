@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stampede Dash · Calgary in 4K</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070f17;color:#fff4dd;font:16px system-ui,sans-serif}
+main{width:min(100%,1500px);margin:auto;padding:clamp(14px,2.3vw,36px)}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:12px 0 18px}
+h1{font:900 clamp(20px,3vw,36px) Georgia,serif;letter-spacing:-.02em;margin:0}
+b{font:bold 12px system-ui;letter-spacing:.13em;color:#ffc975;text-transform:uppercase}
+a,button{color:#ffe1a0;font:600 15px system-ui;border-radius:9px;text-underline-offset:4px;padding:12px 0}
+nav{justify-content:flex-start;gap:7px}button{cursor:pointer;background:#162533;border:1px solid #375064;padding:12px 16px}
+button[aria-pressed=true],.play{color:#231602;background:#ffcb70;padding:12px 16px;text-decoration:none}button:hover{border-color:#ffcb70}
+figure{margin:0;position:relative}figure a{display:block;padding:0}img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px}
+figcaption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 0 0}
+p{line-height:1.5;color:#b6c8d5;max-width:62ch;margin:6px 0}footer a{color:#fff}
+@media(max-width:520px){button,button[aria-pressed=true],.play{font-size:14px;padding:12px 10px}figcaption a{padding:3px 0}header{padding-top:0}}
+</style>
+<main>
+<header><div><b>Calgary · Astra Edition</b><h1>Stampede Dash in 4K</h1></div><a class="play" href="./">Play Stampede Dash →</a></header>
+<figure>
+<a id="full" href="Midway-4K.jpg" aria-label="Open the current frame at full resolution"><img id="still" src="Midway-4K.jpg" width="3840" height="2160" alt="Rider and pony passing the Ferris wheel at sunset"></a>
+<figcaption><nav aria-label="Choose a scene">
+<button aria-pressed="true">Midway</button><button aria-pressed="false">6 Ave SW</button><button aria-pressed="false">Peace Bridge</button>
+</nav><a id="open" href="Midway-4K.jpg">Open 3840 × 2160 ↗</a></figcaption></figure>
+<footer><p aria-live="polite" id="note">01 / 03 · The midway at sunset. Captured in the game’s Ultra mode.</p>
+<a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">Give to United Way ↗</a></footer>
+</main>
+<script>
+const frames=[['Midway','The midway at sunset','Rider and pony passing the Ferris wheel at sunset'],['Avenue','Downtown after rain','A rider beside a pickup under the lights of 6 Ave SW'],['Bridge','Fireworks over the Bow River','Rider approaching the red arches of Calgary’s Peace Bridge']];
+const buttons=Array.from(document.querySelectorAll('button'));
+let current=0;
+function show(i){
+ current=(i+frames.length)%frames.length;
+ const [file,label,alt]=frames[current];
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b===buttons[current]));
+ for(const id of ['full','open'])document.getElementById(id).href=file+'-4K.jpg';
+ document.getElementById('still').alt=alt;
+ document.getElementById('still').src=file+'-4K.jpg';
+ document.getElementById('note').textContent='0'+(current+1)+' / 03 · '+label+'. Captured in the game’s Ultra mode.'
+}
+buttons.forEach((button,i)=>button.onclick=()=>show(i));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){show(current+(e.key==='ArrowRight'?1:-1));buttons[current].focus()}});
+</script></html>
