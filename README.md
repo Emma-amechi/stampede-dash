@@ -7,6 +7,16 @@ Built with GPT-6.3 Astra (Medium)
 
 ![Riding west on 6 Avenue in Downtown mode](Downtown.jpg)
 
+## Astra Edition 4.1 · United Way challenge
+
+Ride alongside taxis, buses, cars and pickups. Choose **Map & places → Find a train** to head to 7 Avenue. Traffic is scenery, so a passing vehicle never ends your exploration.
+
+Pick up gold coins on foot or horseback. Each new street segment earns 10 points and entering each new destination adds 25. Fast travel skips street coins. Tap **United Way quiz** to try four scenarios and earn 50 points per correct answer. Replaying a question lets you review the program without scoring twice. Your Downtown points reset when you reload or leave the mode.
+
+The questions draw on [Community Hubs](https://calgaryunitedway.org/impact/communities/community-hubs/), [All In for Youth](https://calgaryunitedway.org/impact/kids/all-in-for-youth/), [Healthy Aging Alberta](https://calgaryunitedway.org/healthy-aging-alberta/) and [Planet Youth Calgary](https://www.planetyouthcalgary.ca/about).
+
+**Donate** opens [United Way of Calgary and Area](https://calgaryunitedway.org/donate/) in a separate tab. You can give at any score or keep playing for free. No points are exchanged for money and no payment information enters the game.
+
 ## Astra Edition 4.0 · Downtown
 
 Start at 6 Avenue SW and 1 Street SW, facing west. Tap forward once to reach Brookfield Place. Dismount and take the game elevator to Office 12 for a street quiz or the career desk. Outside, continue west to Deville Coffee for a virtual latte. Search for “basketball” on the map to try five free throws.

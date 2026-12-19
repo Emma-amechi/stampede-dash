@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stampede Dash · Astra Edition 4.0 · Calgary</title>
+<title>Stampede Dash · Astra Edition 4.1 · Calgary</title>
 <meta name="theme-color" content="#171731">
 <meta name="description" content="Gallop through Calgary, dodge traffic and ride for your team. Play for pretend points and support United Way of Calgary and Area with an optional real gift.">
 <meta name="author" content="Emmanuel Amaechi">
@@ -473,11 +473,23 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
  #city #context .sub{font-size:12px}
 }
 @media(max-height:500px){#citySheet{width:min(350px,53vw);max-height:87dvh}#mini{height:64px;width:99px}#city #corner{display:flex;align-items:start}#city .glass{padding:9px}}
+#city #perks{display:flex;gap:5px;margin-top:7px;align-items:center}
+#city #perks>*{padding:7px 10px;font-size:13px;min-height:40px}
+#city #perks button{display:grid;gap:1px;line-height:1.15}
+#city #perks a{background:#a92236;color:white}
+#city #totalPts,#city .reward{color:#ffda79;font-weight:800}
+#city #prize{position:absolute;left:50%;top:31%;opacity:0;background:#132336eb;color:#ffda79;padding:7px 12px;border-radius:13px;font-weight:900}
+#city #impact{position:absolute;inset:0;background:#04131fcc;display:grid;place-items:center;z-index:8}
+#city #challenge{width:min(450px,94vw);max-height:92dvh;overflow:auto;touch-action:pan-y;padding:20px}
+@media(max-width:480px){#city #perks>*{font-size:12px;padding:5px}#cityHeader{gap:4px}#cityHeader>.glass{padding:8px}#cityHint{font-size:11px}#city #perks{flex-wrap:wrap}}
+@media(max-width:370px){#mini{width:88px;height:60px}#city #corner button{font-size:11px}}
+@media(max-height:500px){#city #cityHint{display:none}#city #perks>*{min-height:32px;font-size:11px;padding:4px 7px}}
 </style>
 <div id="city" hidden>
 <canvas id="flat" hidden></canvas>
-<div id="cityHeader"><div class="glass"><div class="eyebrow" id="cityLabel"></div><strong id="cityLoc"></strong><span class="sub" id="cityHint"></span></div>
+<div id="cityHeader"><div class="glass"><div class="eyebrow" id="cityLabel"></div><strong id="cityLoc"></strong><span class="sub" id="cityHint"></span><div id="perks"><button data-do="impact"><span id="totalPts">★ 0 pts</span>United Way quiz</button><a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener" aria-label="Donate to United Way of Calgary and Area">Donate ↗</a></div></div>
 <div id="corner"><button id="radar" data-do="map" aria-label="Open street map"><canvas id="mini" width="360" height="238"></canvas></button><button data-do="map">Map &amp; places</button></div></div>
+<span id="prize" aria-live="polite"></span><section id="impact" hidden><section class="glass" id="challenge" role="dialog" aria-label="United Way challenge"></section></section>
 <div id="cityFoot"><div id="dpad"><button class="gold" data-do="go" aria-label="Forward">↑</button><button data-do="left" aria-label="Turn left">↶</button><button data-do="back" aria-label="Turn around">↓</button><button data-do="right" aria-label="Turn right">↷</button></div><div id="context"></div></div>
 <section id="citySheet" class="glass" hidden></section>
 <section id="atlas" hidden aria-label="Downtown map">
@@ -486,7 +498,7 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 <div class="mapGrid">
 <div><canvas width="1040" height="650" id="bigMap"></canvas>
 <p class="sub">North is up. Tap a crossing to travel there, or choose a place below. The yellow dot is you. The red line is the 7 Avenue transit corridor. Dashed paths are game connections.</p>
-<div class="rowx"><button data-do="help">How to play</button><button data-do="exit">Back to race menu</button><a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">Give to United Way ↗</a></div>
+<div class="rowx"><button data-do="train" class="gold">Find a train</button><button data-do="help">How to play</button><button data-do="exit">Back to race menu</button><a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">Give to United Way ↗</a></div>
 <p class="sub">Simplified street grid for play. Block lengths, entrances, interiors and activities are artistic interpretations. Travel works both ways in the game. Check real routes, access and opening times before visiting.</p></div>
 <div><input id="findPlace" placeholder="Find coffee, offices, gyms…" aria-label="Find a place"><div id="list"></div></div>
 </div></div></section>
@@ -1082,6 +1094,33 @@ const put=(id,t)=>{$(id).textContent=t};
 const btn=(id,label,cl='')=>'<button data-do="'+id+'" class="'+cl+'">'+label+'</button>';
 const link=(url,txt)=>'<a href="'+url+'" target="_blank" rel="noopener">'+txt+' ↗</a>';
 const maps=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.address+' Calgary Alberta');
+const missions=[
+ ['A neighbour just moved in and wants to meet people and find local support. Where would you take them?','Community Hubs','All In for Youth',0,'Community Hubs bring neighbours together to meet, find services and work on local projects.','https://calgaryunitedway.org/impact/communities/community-hubs/'],
+ ['A student needs a mentor and help overcoming the costs of finishing high school. Which initiative fits?','Healthy Aging Alberta','All In for Youth',1,'All In for Youth helps students tackle barriers to graduation and explore what comes after school.','https://calgaryunitedway.org/impact/kids/all-in-for-youth/'],
+ ['A grandparent wants to keep living at home. Which initiative helps community groups support older Albertans?','Planet Youth Calgary','Healthy Aging Alberta',1,'Healthy Aging Alberta connects organizations that help older adults stay independent and connected.','https://calgaryunitedway.org/healthy-aging-alberta/'],
+ ['Your team wants young people to help shape a healthier neighbourhood. What guides Planet Youth Calgary?','Local youth surveys and partnerships','Downtown foot traffic',0,'United Way leads Planet Youth Calgary. Local youth data helps families, schools and community partners plan prevention together.','https://www.planetyouthcalgary.ca/about']
+];
+const impact=$('impact'),earned=new Set(),won=new Set();
+let pts=0,challenge=0;
+D.coins=edges.map(([a,b],i)=>({x:(a.X+b.X)/2,z:(a.Z+b.Z)/2,a,b,i}));
+function award(key,n){
+ if(earned.has(key))return;
+ earned.add(key);pts+=n;put('totalPts','★ '+pts+' pts');
+ const chip=$('totalPts');chip.animate?.([{color:'#fff',transform:'scale(1.15)'},{color:'#ffda79',transform:'scale(1)'}],{duration:520});
+ put('prize','+'+n+' pts');$('prize').getAnimations().forEach(a=>a.cancel());
+ $('prize').animate?.([{opacity:1,transform:'translateY(6px)'},{opacity:1,offset:.7},{opacity:0,transform:'translateY(-16px)'}],{duration:1250})
+}
+function community(answer){
+ hold=false;impact.hidden=false;
+ const q=missions[challenge],correct=answer===q[3],fresh=correct&&!won.has(challenge);
+ if(correct){won.add(challenge);award('quiz'+challenge,50)}
+ $('challenge').innerHTML='<div class="eyebrow">United Way of Calgary and Area</div><h2>'+ (won.size===4?'Community champion ★':'Calgary challenge')+'</h2><div class="sub">'+pts+' points · '+won.size+'/4 solved · '+D.coins.filter(c=>c.taken).length+' street coins</div><p>'+q[0]+'</p>'+
+ (correct?'<p class="reward">'+(fresh?'+50 points · ':'')+q[1+answer]+'</p><p>'+q[4]+'</p><div class="rowx">'+btn('nextquiz',challenge===3?'Play again':'Next question','mint')+link(q[5],'Explore program')+'</div>':
+ '<div class="rowx">'+btn('answer0',q[1],'gold')+btn('answer1',q[2],'gold')+'</div>'+(answer!==undefined?'<p>Try the other option. You keep all your points.</p>':''))+
+ '<p class="sub">Collect a coin on each new stretch of street (+10). Enter a new place (+25). Each correct answer earns 50 once per visit to Downtown. Points have no cash value. Giving is optional.</p>'+
+ '<div class="rowx">'+link('https://calgaryunitedway.org/donate/','Donate to United Way')+btn('resumeCity','Resume game','mint')+'</div>';
+ $('challenge').scrollTop=0
+}
 function locate(o){return o.place?o.place.name:av(o.z,o.x)+' × '+stations[o.x]}
 function heading(){return D.here.links[D.dir]}
 function info(){
@@ -1106,7 +1145,7 @@ function move(){
  notice='';D.dir=D.here.links.indexOf(next);D.moving=true;info()
 }
 function travel(o,instant=false){
- if(D.room)leave();hold=false;auto=false;dest=null;journey=[];notice='';atlas.hidden=true;
+ D.railTrip=false;if(D.room)leave();hold=false;auto=false;dest=null;journey=[];notice='';atlas.hidden=true;
  if(instant){D.here=o;D.x=o.X;D.z=o.Z;next=null;D.moving=false;D.dir=o.place?(o.place.side+1)%4:3;D.yaw=D.dir;info();return}
  dest=o;journey=path(next||D.here,o);
  if(!next&&journey.length)move();else if(!next){dest=null;info()}else info()
@@ -1137,6 +1176,24 @@ function drawMap(c,mini=false){
  function dot(x,z,r,color){g.beginPath();g.arc(x,z,r,0,Math.PI*2);g.fillStyle=color;g.fill()}
  for(let p of places){let [x,y]=xy(p.node.X,p.node.Z);if(!mini){y+=dz[p.side]*21;x+=dx[p.side]*21+pinOffset(p)}
  dot(x,y,mini?4:17,'#6eead2');if(!mini){g.font='bold 18px system-ui';g.fillStyle='#082330';g.fillText(p.i+1,x,y)}}
+ if(mini||c.id==='flat'){
+   for(let dir of [-1,1])for(let i=0;i<5;i++){
+    const front=((dir*112*i+(dir>0?295:347)+dir*D.time*10)%560+560)%560-56;
+    for(let t=0;t<3;t++){
+     const px=front-t*10.53*dir;if(px<0||px>396)continue;
+     let [rx,rz]=xy(px,114+dir*2.18);
+     g.fillStyle='#ff8478';g.fillRect(rx-(mini?4:10),rz-(mini?2:3),mini?8:20,mini?4:6);
+     g.fillStyle='#fff3cf';g.fillRect(rx-(mini?3:9),rz-1,mini?6:18,2)
+    }
+   }
+   if(!mini)for(let j of [0,1,2,5])for(let dir of [-1,1])for(let i=0;i<10;i++){
+    let px=((i*54+j*17+(dir>0?3:31)+dir*D.time*(dir>0?8:9))%540+540)%540-72;
+    if(px<0||px>396)continue;
+    const [rx,rz]=xy(px,j*38+dir*2.72);
+    g.fillStyle=['#ef6865','#55d2e8','#f6eabe'][i%3];g.fillRect(rx-6,rz-3,12,6)
+   }
+ }
+ if(!mini)for(const c of D.coins)if(!c.taken)dot(...xy(c.x,c.z),4,'#ffcc56');
  const [x,y]=xy(D.x,D.z);g.save();g.translate(x,y);g.rotate(D.yaw*Math.PI/2);g.scale(mini?.6:1,mini?.6:1);
  dot(0,0,18,'#051317');dot(0,0,13,'#ffcc56');g.fillStyle='#ffcc56';g.beginPath();g.moveTo(-9,-14);g.lineTo(0,-32);g.lineTo(9,-14);g.fill();g.restore()
 }
@@ -1159,7 +1216,7 @@ function show(room,title,html){
 function leave(){sheet.hidden=true;D.room='';flight=0;travelling=0;D.ball=null;sheet.innerHTML='';$('cityFoot').hidden=false;$('corner').hidden=false;info()}
 function enter(){
  let p=D.here.place;if(!p||next)return;
- D.walk=true;notice='';D.goals.add(p.i);
+ D.walk=true;notice='';D.goals.add(p.i);award('visit'+p.i,25);
  if(p.kind==='Coffee')show('cafe','At the coffee counter','<p>Choose a virtual drink for a 45-second walking boost.</p><div class="rowx">'+['Espresso','Latte','Decaf'].map((t,i)=>btn('drink'+i,t,i===1?'gold':'')).join('')+'</div>');
  else if(p.kind==='Gym')show('gym','Training floor','<p>Take a virtual workout or play on our fictional practice court. A real court at this club is not implied.</p><div class="rowx">'+btn('court','Shoot hoops','gold')+btn('workout','Do a set')+'</div>');
  else if(p.kind==='Office'||p.kind==='Hotel'||p.name==='Calgary Tower')show('lobby','Street lobby','<p>Choose a stop on the game elevator.</p><div class="rowx">'+btn('lift1','Office · 12','gold')+btn('lift2','Sky lounge · 20')+'</div>');
@@ -1178,6 +1235,11 @@ function court(){
  score=shots=flight=0;D.ball=[0,1.45,4];show('court','Free throws','<p id="results">Shoot five times. Aim for the green zone.</p><div class="meter"><i id="needle"></i></div><div class="rowx">'+btn('shoot','Shoot · Space','gold')+btn('enter','Gym')+'</div>')
 }
 function action(k){
+ if(k==='impact')return community();
+ if(k==='resumeCity'){impact.hidden=true;return}
+ if(k==='nextquiz'){challenge=(challenge+1)%missions.length;return community()}
+ if(k==='answer0'||k==='answer1')return community(+k.slice(-1));
+ if(k==='train'){travel(grid[33]);if(next)D.railTrip=true;else{D.dir=3;info()}return}
  if(k.startsWith('pick'))return choose(places[+k.slice(4)]);
  if(k.startsWith('route')||k.startsWith('fast'))return travel(places[+k.replace(/\D/g,'')].node,k.startsWith('fast'));
  if(k.startsWith('drink')){
@@ -1195,7 +1257,7 @@ function action(k){
  case 'left':case 'right':case 'back':{
    if(next){notice='Stop first';return}
    D.dir=(D.dir+(k==='left'?3:k==='right'?1:2))%4;notice='';info();break}
- case 'stop':journey=[];hold=false;dest=null;info();break;
+ case 'stop':D.railTrip=false;journey=[];hold=false;dest=null;info();break;
  case 'mount':if(!next){D.walk=!D.walk;notice=D.walk?'Walking · H to remount':'Back in the saddle';info()}break;
  case 'enter':enter();break;
  case 'leave':leave();break;
@@ -1222,6 +1284,7 @@ addEventListener('keyup',e=>{if(['w','arrowup'].includes(e.key.toLowerCase()))ho
 addEventListener('keydown',e=>{
  if(!D.active)return;
  e.stopImmediatePropagation();let key=e.key.toLowerCase();
+ if(!impact.hidden){if(key==='escape')impact.hidden=true;return}
  if(key==='escape'){e.preventDefault();action(!atlas.hidden?'closeMap':D.room?'leave':'map');return}
  if(e.target.matches('input,textarea')||e.repeat||!atlas.hidden)return;
  if(D.room){if(D.room==='court'&&key===' '){e.preventDefault();action('shoot')}return}
@@ -1229,7 +1292,7 @@ addEventListener('keydown',e=>{
  if(cmd){e.preventDefault();if(cmd==='go')hold=true;action(cmd)}
 },true);
 function update(dt){
- if(!atlas.hidden||D.room==='directory')return;
+ if(!impact.hidden||!atlas.hidden||D.room==='directory')return;
  D.time+=dt;
  if(D.room==='lift'&&(travelling-=dt)<=0){if(D.floor===12)office();else show('sky','Sky lounge · 20','<p>Look out over the Calgary skyline.</p>'+btn('lift1','Office · 12')+btn('enter','Lobby'))}
  else if(D.room==='lift')put('floor','Floor '+Math.ceil((1-travelling/1.9)*D.floor));
@@ -1252,8 +1315,12 @@ function update(dt){
  D.yaw=(D.yaw+4)%4;
  if(next&&Math.abs(turn)<.1){
    let x=next.X-D.x,z=next.Z-D.z,d=Math.hypot(x,z),travel=dt*(D.walk?(boost>0?10:6):16);
+   if(d-travel<=Math.hypot(next.X-D.here.X,next.Z-D.here.Z)/2){
+    const c=D.coins.find(c=>!c.taken&&((c.a===D.here&&c.b===next)||(c.b===D.here&&c.a===next)));
+    if(c){c.taken=true;award('coin'+c.i,10)}
+   }
    if(d<=travel){D.here=next;D.x=next.X;D.z=next.Z;D.moving=false;next=null;
-    if(journey.length)move();else{let arrived=!!dest;dest=null;if(hold&&!arrived&&heading())move();else info()}
+    if(journey.length)move();else{let arrived=!!dest;dest=null;if(D.railTrip){D.railTrip=false;D.dir=3}if(hold&&!arrived&&heading())move();else info()}
    }else{D.x+=travel*x/d;D.z+=travel*z/d}
  }
 }
@@ -3463,9 +3530,47 @@ function frame(now){
 // Downtown shares the racing materials, renderer and articulated rider.
 district.engine=(()=>{
  const D=district;
- let town,blocks,rooms,road,walker,trainCar,ballMesh,activeRoom='';
+ let town,blocks,rooms,road,walker,ballMesh,activeRoom='';
  const strides=[],tileSets=[],builtRooms=new Map();
  const lamp='!#ffdf97',steel=0x203443,brass=0xc99a60;
+ const fleet=[],rail=[],coins=[];
+ function populate(){
+  // Horizontal lanes keep the centre free for riding and leave 7 and 8 Avenue clear.
+  const kinds=['car','taxi','pickup','car','bus','car','pickup','car'];
+  for(let j of [0,1,2,5])for(let dir of [-1,1])for(let i=0;i<10;i++){
+   const k=(i+j*3+(dir>0?1:0))%8,kind=kinds[k],obj=cloneArt('city'+k,()=>vehicle(kind,[0,1,2,1,0,3,0,2][k]));
+   obj.rotation.y=-dir*pi/2;town.add(obj);
+   fleet.push({obj,j,dir,offset:i*54+j*17+(dir>0?3:31)})
+  }
+  for(let dir of [-1,1])for(let i=0;i<5;i++){
+   const obj=cloneArt('cityRail',ctrain);obj.rotation.y=dir*pi/2;town.add(obj);
+   rail.push({obj,dir,offset:dir*112*i+(dir>0?295:347)})
+  }
+  for(let c of D.coins){
+   const obj=cloneArt('cityCoin',()=>token(false));obj.scale.setScalar(1.38);town.add(obj);coins.push({obj,c})
+  }
+ }
+ function streets(a){
+  for(const {obj,j,dir,offset} of fleet){
+   const x=((offset+dir*D.time*(dir>0?8:9))%540+540)%540-72,z=j*38+dir*2.72;
+   obj.position.set(x,.04,z);
+   const dx=x-D.x,dz=z-D.z;
+   obj.visible=Math.abs(dz)<45&&Math.abs(dx)<(lowMode?50:78)&&
+    !(Math.abs(dz)<1.85&&Math.abs(dx)<obj.userData.len/2+.58)&&
+    !(Math.abs(dz+Math.cos(a)*6)<2&&Math.abs(dx+Math.sin(a)*6)<obj.userData.len/2+.35)
+  }
+  for(const {obj,dir,offset} of rail){
+   const x=((offset+dir*D.time*10)%560+560)%560-56,z=114+dir*2.18;
+   // The shared race train has a local lateral offset of 6.61.
+   obj.position.set(x,.06,z+dir*6.61);
+   const near=Math.abs(x-dir*10.53-D.x)<18;
+   obj.visible=Math.abs(x-D.x)<109&&Math.abs(D.z-114)<78&&!(near&&(Math.abs(z-D.z)<1.55||Math.abs(z-D.z+Math.cos(a)*6)<1.4))
+  }
+  for(const {obj,c} of coins){
+   obj.visible=!c.taken&&Math.hypot(c.x-D.x,c.z-D.z)<46;
+   if(obj.visible){obj.position.set(c.x,1.32+.13*Math.sin(D.time*3+c.i),c.z);obj.rotation.y=D.time*2+c.i}
+  }
+ }
  function makeTile(i,j){
   const seed=scatter(895+i*399+j*7021),g=group(),w=D.xx[i+1]-D.xx[i],a=w/2;
   box(g,0x3a4552,0,.05,0,w-11,.12,27);
@@ -3534,7 +3639,7 @@ district.engine=(()=>{
    }
    bake(post);post.userData.corner=true
   }
-  for(let z of [-1.52,-.11,1.52,2.94])box(paint,0x9a9cac,198,.036,114+z,476,.05,.079);
+  for(let z of [-2.89,-1.47,1.47,2.89])box(paint,0x9a9cac,198,.036,114+z,476,.05,.079);
   for(let i=0;i<9;i++)if(i<8&&i!==3)for(let j of [1,2]){
    if((i+j)%3!==0)continue;
    const g=group(paint,D.xx[i],0,D.Z(j)+20);
@@ -3558,7 +3663,7 @@ district.engine=(()=>{
    sign(g,String(p.i+1).padStart(2,'0'),1.6,3.21,-6.91,1.11,.96,'#085f5c');
    bake(g);g.userData.corner=true
   }
-  trainCar=ctrain();blocks.add(trainCar);trainCar.rotation.y=pi/2;
+  populate();
   // A light articulated street outfit with independent hips and shoulders.
   walker=group(scene);let coat=group(walker,0,.98,0);
   ball(coat,teal,0,.12,0,.294,.415,.216);ball(coat,scarlet,0,.425,0,.281,.098,.244);
@@ -3665,8 +3770,7 @@ district.engine=(()=>{
     if(tile.obj)tile.obj.visible=close
    }
    for(let child of blocks.children)if(child.userData.corner)child.visible=Math.hypot(child.position.x-D.x,child.position.z-D.z)<84;
-   trainCar.position.set((D.time*10+280)%550-65,.057,115.9);
-   trainCar.visible=Math.abs(D.z-114)<70&&Math.abs(D.z-114)>5;
+   streets(a);
    if(!walking){
     player.rotation.y=-a;player.scale.setScalar(1);player.position.set(0,0,0);pose(dt,14,false);
    }
