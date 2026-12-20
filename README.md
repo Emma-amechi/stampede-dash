@@ -5,9 +5,11 @@ Built with GPT-6.3 Astra (Medium)
 
 [**Play Stampede Dash**](https://emma-amechi.github.io/stampede-dash/) · [Give to United Way of Calgary and Area](https://calgaryunitedway.org/donate/)
 
-## Race friends
+## Single Player or Multiplayer
 
-[Open a race](https://emma-amechi.github.io/stampede-dash/?race=1) or [host on a projector](https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/board). On a phone, select **Race friends**, pick a team and create a room. Invite 1–9 more players by QR, link or six-digit PIN. A projector host can start a race without taking a runner slot. **Watch** follows a room without racing. Keep the tab open. Reloading loses your place and host controls.
+Choose **Single Player** for an immediate solo run, or **Multiplayer** to host, join or watch a room.
+
+[Open a race](https://emma-amechi.github.io/stampede-dash/?race=1) or [host on a projector](https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/board). On a phone, select **Multiplayer**, pick a team and create a room. Invite 1–9 more players by QR, link or six-digit PIN. A projector host can start a race without taking a runner slot. **Watch** follows a room without racing. Keep the tab open. Reloading loses your place and host controls.
 
 All players get the same course and a shared five-second countdown. Phones run their own simulations and exchange standings about once per second. Everyone gets three attempts within three minutes. The last distance received before the cutoff counts, with coins breaking ties. Identical results share a rank. A disconnected runner keeps the last reported score. The projector shows individual and combined team distances. Race standings are for fun, independent of pretend pledges and donations.
 
@@ -19,7 +21,7 @@ Online races use an external service. Anyone with the PIN can view the room’s 
 
 ![Stampede Dash at sunset with Calgary Tower and the midway](Calgary-Start.jpg)
 
-Jess and Rio meet under Calgary Tower before the race. Watch their conversation or press **Run** to start on foot. Follow the gold coins through the midway and downtown, passing Red and Blue Line trains on a fictional three-track course. Each new stretch gets faster until Jess reaches top speed. The game takes inspiration from Calgary landmarks and transit. Never enter real rail tracks.
+Jess and Rio meet under Calgary Tower before the race. Watch their conversation or press **Single Player** to start on foot. Follow the gold coins through the midway and downtown, passing Red and Blue Line trains on a fictional three-track course. Each new stretch gets faster until Jess reaches top speed. The game takes inspiration from Calgary landmarks and transit. Never enter real rail tracks.
 
 ![A cowboy hat, three tracks and an approaching CTrain on the midway](Rail-Run.jpg)
 

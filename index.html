@@ -892,10 +892,27 @@ body.riding #cue{z-index:3;left:50%;bottom:max(105px,calc(env(safe-area-inset-bo
 <path d="M-231 0L-150 -2V2ZM231 0L150 -2V2Z"/>
 <text y="9" fill="#fff4d8" text-anchor="middle" font-family="West" font-size="26" letter-spacing="4" textLength="144" lengthAdjust="spacingAndGlyphs">CALGARY</text>
 </g></svg></div>
-    <div id="banter"><strong id="chatName">JESS</strong><span id="chatLine">Ready, Calgary?</span></div><button class="go" id="play">▶ RUN</button>
+    <div id="banter"><strong id="chatName">JESS</strong><span id="chatLine">Ready, Calgary?</span></div><div id="playModes" role="group" aria-label="Choose how to play">
+<button id="play" class="go">Single Player<small>Solo run</small></button>
+<button id="raceOpen" aria-haspopup="dialog">Multiplayer<small>2–10 runners</small></button>
+</div>
+<style>
+#start.ov #playModes{position:absolute;top:62%;left:22%;width:min(42vw,530px);transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,1vw,14px);container-type:inline-size}
+#start.ov #playModes :is(#play,#raceOpen){position:static;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-width:0;min-height:44px;transform:none;margin:0;padding:clamp(5px,1.4vh,12px) 0;border:3px solid #32152e;border-radius:19px;background:linear-gradient(#ffed8a,#ffaf24);color:#32152e;font:clamp(14px,7.3cqw,38px)/1 West,system-ui;letter-spacing:0;text-shadow:none;white-space:nowrap;box-shadow:inset 0 3px #fff5ad,0 4px #c8591c,0 7px #32152e;cursor:pointer}
+#start.ov #playModes #raceOpen{background:linear-gradient(#a5f9ed,#35d5c3);color:#10283b;box-shadow:inset 0 3px #e1fff8,0 4px #097780,0 7px #32152e}
+#start.ov #playModes small{font:850 clamp(9px,2.9cqw,13px)/1.1 system-ui;letter-spacing:.075em;text-transform:uppercase;color:inherit}
+#start.ov #playModes button:is(#play,#raceOpen):active{transform:translateY(3px)}
+#start.ov #playModes button:focus-visible{outline:3px solid white;outline-offset:5px}
+@media(max-aspect-ratio:92/100){#start.ov #playModes{left:50%;width:min(94vw,470px);top:75%}}
+@media(max-height:500px) and (min-aspect-ratio:92/100){#start.ov #playModes{top:55%}}
+@media(max-height:570px){#start.ov #playModes small{display:none}}
+@media(max-width:710px) and (min-aspect-ratio:92/100){#start.ov #playModes{left:26%;width:49vw}#start.ov .hint61{left:26%;font-size:11px}}
+@media(max-height:385px){#start.ov .hint61{top:70%}}
+</style>
+
     <div class="hint61"><span>← →</span> Change tracks &nbsp; <span>↑</span> Jump &nbsp; <span>↓</span> Roll</div>
     <div id="best6"></div>
-    <div class="menuLinks"><button id="raceOpen">Race friends</button><button id="openPass">✦ Passport</button><button id="moreRail" aria-expanded="false" aria-controls="railPanel">Team &amp; United Way</button></div>
+    <div class="menuLinks"><button id="openPass">✦ Passport</button><button id="moreRail" aria-expanded="false" aria-controls="railPanel">Team &amp; United Way</button></div>
     <div id="railPanel" hidden><button id="closeRail">Back to start</button>
     <p>Press the arrow keys or swipe. Down rolls under signs. Tap to jump. Follow the coins and switch tracks to avoid trains. Three tries per run. Press B or double tap for a board. Jump onto train roofs or absorb one hit. Collect three stars to recharge.</p>
     <details id="setup61"><summary id="loadout">Choose team</summary>
