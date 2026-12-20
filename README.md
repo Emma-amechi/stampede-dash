@@ -21,6 +21,20 @@ Jess and Rio meet under Calgary Tower before the race. Watch their conversation 
 | Activate the Aurora board | Double tap or use the board button | B |
 | Pause | Tap pause | P or Escape |
 
+### Calgary Passport
+
+Choose **Passport** at the start, pause with **P** during a run, or open the passport from your results. Four challenges track coins, sky rings, total metres and stars. Each stamp introduces one of [United Way of Calgary and Area’s four focus areas](https://calgaryunitedway.org/our-work/). Progress carries across runs and resets at midnight in Calgary. Your four unlockable trail colours stay in this browser while site data is kept. You can switch colours or turn the effect off. The game respects reduced motion settings.
+
+### Sky rings
+
+![A turquoise ring and an approaching Red Line train at the midway](Sky-Rings.jpg)
+
+Turquoise rings float above the coin path. Jump through one just before you reach it. Three consecutive rings power the coin magnet for eight seconds. Missing one breaks the chain and costs no attempt. These bonuses never trigger a donation.
+
+### Challenge a friend
+
+After the third attempt, **Copy challenge** prepares a link with the course number and your distance. Send it yourself to invite someone to beat your run on the same obstacle layout. The link does not include your team or contact information. The distance is an informal target, with no server verification. **Home** returns to fresh courses. Scores and passport stamps are local to each browser.
+
 ### Land on the roof
 
 ![Jess lands on a Blue Line train on the Aurora board](Rooftop.jpg)
@@ -38,6 +52,12 @@ Switch tracks to dodge a train. A gold arrow appears beside Jess when a train bl
 Open **Team & United Way** on the title screen to choose a team or learn about the campaign.
 
 Playing is free. Your score is a pretend pledge. The game awards $0.25 per coin, $5 per star and $1 per full 100 metres. No run triggers a payment. Donations are optional and completed on United Way’s site, where you choose the final amount. The game cannot confirm completed gifts.
+
+### Design references
+
+- [SYBO’s daily Word Hunt](https://sybo.helpshift.com/hc/en/5-subway-surfers/faq/134-word-hunt/?p=web) and [Temple Run 2’s daily challenges](https://templerun2.zendesk.com/hc/en-us/articles/4406644022803-Challenges-menu-v1-81) informed the passport. All four goals can be completed across multiple runs without a daily login streak.
+- [Alto’s Odyssey](https://play.google.com/store/apps/details?id=com.noodlecake.altosodyssey) informed the ring chain. The player can choose to stay on the ground or aim for the bonus.
+- [United Way of Calgary and Area](https://calgaryunitedway.org/our-work/) is the source for the four focus areas. The stamps, colours and prompts are original game features. They do not measure real-world impact.
 
 ## Separate city exploration
 
