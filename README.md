@@ -5,7 +5,17 @@ Built with GPT-6.3 Astra (Medium)
 
 [**Explore downtown Calgary**](https://emma-amechi.github.io/stampede-dash/city.html#downtown) · [**Race for United Way**](https://emma-amechi.github.io/stampede-dash/)
 
-![Riding west on 6 Avenue in Downtown mode](Downtown.jpg)
+![Morning ride on 6 Avenue SW at 1 Street SW](Sixth-Avenue.jpg)
+
+### Three ways to see downtown
+
+[Morning ride](https://emma-amechi.github.io/stampede-dash/city.html#morning) · [Rainy afternoon walk](https://emma-amechi.github.io/stampede-dash/city.html#rainwalk) · [Night drive](https://emma-amechi.github.io/stampede-dash/city.html#nightdrive)
+
+Each link sets a travel mode, time and weather for the opening scene. Tap the clock to return to local conditions. The main exploration link starts with Calgary time.
+
+The latest exploration build adds curved car and pickup bodies, reflective windows, segmented tail lights, street furniture, new tower details and weather-dependent lighting. The rider has new saddlebags and tack. Maya blinks and waves during the United Way tour.
+
+<p><img src="Rain-walk.jpg" width="260" alt="A pedestrian and a sunset reflected on wet pavement"> <img src="Night-drive.jpg" width="260" alt="A night drive on 6 Avenue"></p>
 
 ## Calgary 6.1
 
