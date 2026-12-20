@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stampede Dash · Astra Edition 5.3 · Calgary</title>
+<title>Stampede Dash · Astra Edition 5.4 · Calgary</title>
 <meta name="theme-color" content="#171731">
 <meta name="description" content="Gallop through Calgary, dodge traffic and ride for your team. Play for pretend points and support United Way of Calgary and Area with an optional real gift.">
 <meta name="author" content="Emmanuel Amaechi">
@@ -1229,7 +1229,7 @@ function locate(o){return o.place?o.place.name:av(o.z,o.x)+' × '+stations[o.x]}
 function heading(){return D.here.links[D.dir]}
 D.mode='Horse';D.weather='Dry';D.live=false;D.hour=12;D.clock='';D.conditions='';D.auto=true;
 function modeName(){return D.walk?'Walk':D.mode}
-D.onFoot=()=>D.walk||D.mode==='Horse';
+D.onFoot=()=>D.walk;
 const shopX=[...new Set(places.map(p=>p.node.X))].sort((a,b)=>a-b);
 const shopZ=[...new Set(places.map(p=>p.node.Z))].sort((a,b)=>a-b);
 D.placeOnStreet=(x=D.x,z=D.z,a=D.yaw*Math.PI/2)=>{
@@ -1385,7 +1385,7 @@ D.reportWait=msg=>{
 function setMode(n){D.walk=n==='Walk';D.mode=n;info()}
 function tripSpeed(){return (D.net?1.6:1)*( D.walk?(boost>0?10:6):D.mode==='Horse'?20:D.mode==='Taxi'?30:34)}
 function selectMode(){
- show('directory','How will you travel?','<p>Walk or ride your horse on the sidewalk. Look left and right at the curb, then choose Cross. Cars and taxis use the road and brake for people crossing. Pick a destination on the map to travel automatically.</p><div class="rowx">'+['Walk','Horse','Car','Taxi'].map((m,i)=>btn('ride'+i,m===modeName()?m+' ✓':m,m===modeName()?'mint':'')).join('')+'</div>')
+ show('directory','How will you travel?','<p>Walk on the sidewalk and look both ways before choosing Cross. Horses, cars and taxis travel on the road and stop for pedestrians. Pick a destination on the map to travel automatically.</p><div class="rowx">'+['Walk','Horse','Car','Taxi'].map((m,i)=>btn('ride'+i,m===modeName()?m+' ✓':m,m===modeName()?'mint':'')).join('')+'</div>')
 }
 let nextClock=-1,liveCondition='',temp='',weatherStamp=0;
 function localTime(){
