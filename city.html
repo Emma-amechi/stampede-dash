@@ -436,7 +436,11 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 #mini{display:block;width:180px;height:119px}
 #cityFoot{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;align-items:end}
 #city #dpad{display:grid;grid-template-columns:repeat(3,48px);gap:4px;flex:none}
-#city #dpad button{font-size:23px;height:48px;padding:0}
+#city #wallCrash{position:absolute;inset:0;pointer-events:auto;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:18px 16px max(6vh,env(safe-area-inset-bottom));background:linear-gradient(#070e1870,transparent 44%,#130e19bb);box-shadow:inset 0 0 72px #d72b206b}
+#city #wallCrash .glass{width:min(360px,95vw);border-top:3px solid #ff7559;text-align:center}
+#city #wallCrash h2{margin:4px 0 6px;font-size:24px}
+#city #driveAgain{margin-top:12px;width:100%}
+#city #dpad button{touch-action:none;user-select:none;-webkit-touch-callout:none;font-size:23px;height:48px;padding:0}
 #city #dpad [data-do=go]{grid-column:2}
 #city #dpad [data-do=left]{grid-column:1}
 #city #context{display:grid;text-align:right;gap:6px;max-width:min(370px,56vw)}
@@ -516,7 +520,11 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 <a id="credit" hidden target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a><canvas id="flat" hidden></canvas>
 <div id="cityHeader"><div class="glass"><div class="eyebrow" id="cityLabel"></div><strong id="cityLoc"></strong><span class="sub" id="cityHint"></span><br><button id="cityClock" data-do="clock"></button><div id="perks"><button data-do="impact"><span id="totalPts">★ 0 pts</span>United Way quiz</button><a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener" aria-label="Donate to United Way of Calgary and Area">Donate ↗</a></div><div hidden id="serviceTag"><b id="serviceID"></b><span id="serviceTo"></span></div></div>
 <div id="corner"><button id="radar" data-do="map" aria-label="Open street map"><canvas id="mini" width="360" height="238"></canvas></button><button data-do="map">Map &amp; places</button><button class="mint visitBtn" data-do="visitUW">Visit United Way</button></div></div>
-<span id="prize" aria-live="polite"></span><section id="impact" hidden><section class="glass" id="challenge" role="dialog" aria-label="United Way challenge"></section></section>
+<section id="wallCrash" hidden role="alertdialog" aria-modal="true" aria-labelledby="hitTitle">
+<div class="glass"><div class="eyebrow" id="lostPts"></div><h2 id="hitTitle">You hit a building</h2>
+<div class="sub">Back to 6 Ave SW with zero points in <span id="resetSeconds">3</span>s</div>
+<button id="driveAgain" class="gold">Restart now</button></div></section>
+<span id="prize"  aria-live="polite"></span><section id="impact" hidden><section class="glass" id="challenge" role="dialog" aria-label="United Way challenge"></section></section>
 <div id="cityFoot"><div id="dpad"><button class="gold" data-do="go" aria-label="Forward">↑</button><button data-do="left" aria-label="Turn left">↶</button><button data-do="back" aria-label="Turn around">↓</button><button data-do="right" aria-label="Turn right">↷</button></div><div id="context"></div></div>
 <section id="citySheet" class="glass" hidden></section>
 <section id="atlas" hidden aria-label="Downtown map">
@@ -1220,7 +1228,7 @@ function modeName(){return D.walk?'Walk':D.mode}
 function setMode(n){D.walk=n==='Walk';D.mode=n;info()}
 function tripSpeed(){return (D.net?1.6:1)*( D.walk?(boost>0?10:6):D.mode==='Horse'?20:D.mode==='Taxi'?30:34)}
 function selectMode(){
- show('directory','How will you travel?','<p>Choose a ride. Taxis and cars are simulated and free. Pick a destination on the map to travel automatically.</p><div class="rowx">'+['Walk','Horse','Car','Taxi'].map((m,i)=>btn('ride'+i,m===modeName()?m+' ✓':m,m===modeName()?'mint':'')).join('')+'</div>')
+ show('directory','How will you travel?','<p>Choose a ride. Taxis and cars are simulated and free. While driving, hold left or right to steer. Release to centre. Hitting a building resets your points and returns you to 6 Ave SW.</p><div class="rowx">'+['Walk','Horse','Car','Taxi'].map((m,i)=>btn('ride'+i,m===modeName()?m+' ✓':m,m===modeName()?'mint':'')).join('')+'</div>')
 }
 let nextClock=-1,liveCondition='',temp='',weatherStamp=0;
 function localTime(){
@@ -1326,7 +1334,7 @@ function lineNet(c,mini=false){
  function dot(x,z,r,col){g.beginPath();g.fillStyle=col;g.arc(X(x),Y(z),r,0,Math.PI*2);g.fill()}
  if(!mini&&origin)dot(origin.x,origin.z,12,'#ffda68');
  if(!mini&&target){dot(target.x,target.z,15,'#ee4d48');dot(target.x,target.z,6,'#fff')}
- if(D.net){dot(R.x,R.z,10,'#ffda68');g.save();g.translate(X(R.x),Y(R.z));g.rotate(R.a);g.fillStyle='#ffda68';g.beginPath();g.moveTo(-7,-11);g.lineTo(0,-23);g.lineTo(7,-11);g.fill();g.restore()}
+ if(D.net){dot(R.x+D.offX,R.z+D.offZ,10,'#ffda68');g.save();g.translate(X(R.x+D.offX),Y(R.z+D.offZ));g.rotate(R.a+D.steer);g.fillStyle='#ffda68';g.beginPath();g.moveTo(-7,-11);g.lineTo(0,-23);g.lineTo(7,-11);g.fill();g.restore()}
 }
 function chooseStreet(e,node){
  selected=e;target=node||e.a;origin=originPin();
@@ -1358,11 +1366,12 @@ function roadInfo(){
  put('cityHint',R.route.length?(returning!==null?'To '+locate(grid[returning]):'To '+R.route[R.route.length-1].e.name)+' · '+Math.ceil((R.route.reduce((a,s)=>a+s.e.len,0)-Math.hypot(R.x-R.here.x,R.z-R.here.z))/scale)+' m':crossings.has(R.here.i)?locate(grid[crossings.get(R.here.i)]):'← → Choose road · ↑ Go');
  $('serviceTag').hidden=true;$('corner').hidden=false;$('cityFoot').hidden=false;
  ui.querySelector('[data-do=go]').disabled=false;
- $('context').innerHTML=(R.route.length?btn('stop','Stop at next point'):btn('mode','Travel · '+modeName(),'gold'))+'<div class="rowx">'+btn('roads','Streets','mint')+btn('core',crossings.has(R.here.i)?'Enter core':'To core')+'</div>';
+ $('context').innerHTML=(R.route.length?(roadCar()?'<div class="sub">Hold ← → to steer</div>':'')+btn('stop','Stop at next point'):btn('mode','Travel · '+modeName(),'gold'))+'<div class="rowx">'+btn('roads','Streets','mint')+btn('core',crossings.has(R.here.i)?'Enter core':'To core')+'</div>';
  if(!R.route.length&&Math.hypot(R.x-officeEdge.a.x,R.z-officeEdge.a.z)<36)$('context').insertAdjacentHTML('afterbegin',btn('visitUW','Enter United Way','gold'));
  if(!R.route.length&&Math.hypot(R.x-eastEdge.a.x,R.z-eastEdge.a.z)<30)$('context').insertAdjacentHTML('afterbegin',btn('eastEnter','Tim Hortons','gold'))
 }
 function beginRoad(follow){
+ centreCar();
  returning=null;manual=false;stopAfter=false;hold=false;fadeStreet();
  rp.hidden=true;atlas.hidden=true;if(D.room)leave();
  const carry=follow&&D.net?R.route.slice(0,1):[];
@@ -1399,6 +1408,7 @@ function leaveGrid(s){
  history.replaceState(null,'','#streets');$('credit').hidden=false;fadeStreet();roadInfo()
 }
 function land(i){
+ centreCar();
  const heading=Math.round(R.a*2/Math.PI);
  D.dir=D.yaw=(heading%4+4)%4;D.net=false;R.route=[];returning=null;manual=false;D.arrivalDir=null;
  next=dest=null;journey=[];D.here=grid[i];D.x=D.here.X;D.z=D.here.Z;
@@ -1460,7 +1470,7 @@ function info(){
  const p=D.here.place;
  put('cityLabel',(D.engine?'Calgary':'2D map')+'  /  '+(D.room?'Game interior':dirs[D.dir]+' · '+modeName()));
  put('cityLoc',D.visit?'United Way · '+(D.level===1?'Lobby':'Floor '+D.level):D.room?p?.name||'Downtown':locate(D.here));
- put('cityHint',D.schoolView?'School pickup · Simulated':D.visit?'Virtual tour · 919 11 Ave SW':D.room?'Fictional activity · No purchases':next?'Toward '+locate(next):notice||p?.address||(D.here.z===3?'7 Avenue transit corridor':D.here.z===4?'8 Avenue · Stephen Avenue':'Turn with ← → and go with ↑'));
+ put('cityHint',D.schoolView?'School pickup · Simulated':D.visit?'Virtual tour · 919 11 Ave SW':D.room?'Fictional activity · No purchases':next?roadCar()?'Hold ← → to steer · Avoid walls':'Toward '+locate(next):notice||p?.address||(D.here.z===3?'7 Avenue transit corridor':D.here.z===4?'8 Avenue · Stephen Avenue':'Turn with ← → and go with ↑'));
  if(D.room)return;
  let n=heading(),exit=exitStep(),content='';
  if(next)content='<div class="sub">'+(dest?'Route to '+locate(dest):'Moving '+dirs[D.dir].toLowerCase())+'</div>'+btn('stop','Stop at next point');
@@ -1483,7 +1493,7 @@ function move(){
  notice='';D.dir=D.here.links.indexOf(next);D.moving=true;info()
 }
 function travel(o,instant=false){
- D.arrivalDir=null;if(D.room)leave();hold=false;auto=false;dest=null;journey=[];notice='';atlas.hidden=true;
+ centreCar();D.arrivalDir=null;if(D.room)leave();hold=false;auto=false;dest=null;journey=[];notice='';atlas.hidden=true;
  if(instant){D.here=o;D.x=o.X;D.z=o.Z;next=null;D.moving=false;D.dir=o.place?(o.place.side+1)%4:3;D.yaw=D.dir;info();return}
  dest=o;journey=path(next||D.here,o);
  if(!next&&journey.length)move();else if(!next){dest=null;info()}else info()
@@ -1534,7 +1544,7 @@ function drawMap(c,mini=false){
  }
  if(c.id==='flat')for(const u of grid)if(u.z!==3&&u.z!==4){const [x,y]=xy(u.X,u.Z);dot(x-8,y-9,5,['#ff5146','#ffba33','#66ef84'][D.signal(false)])}
  if(!mini)for(const c of D.coins)if(!c.taken)dot(...xy(c.x,c.z),4,'#ffcc56');
- const [x,y]=xy(D.x,D.z);g.save();g.translate(x,y);g.rotate(D.yaw*Math.PI/2);g.scale(mini?.6:1,mini?.6:1);
+ const [x,y]=xy(D.x+D.offX,D.z+D.offZ);g.save();g.translate(x,y);g.rotate(D.yaw*Math.PI/2+D.steer);g.scale(mini?.6:1,mini?.6:1);
  dot(0,0,18,'#051317');dot(0,0,13,'#ffcc56');g.fillStyle='#ffcc56';g.beginPath();g.moveTo(-9,-14);g.lineTo(0,-32);g.lineTo(9,-14);g.fill();g.restore()
 }
 function map(){hold=false;atlas.hidden=false;$('findPlace').value='';placeList();drawMap($('bigMap'));atlas.scrollTop=0}
@@ -1550,6 +1560,7 @@ $('bigMap').onclick=e=>{
  if(near)travel(near)
 };
 function show(room,title,html){
+ clearWheel();
  D.room=room;$('serviceTag').hidden=true;hold=false;$('cityFoot').hidden=true;$('corner').hidden=true;sheet.hidden=false;
  sheet.innerHTML='<div class="eyebrow">Downtown  /  '+(room==='directory'?'Place guide':'Simulation')+'</div><h2>'+title+'</h2>'+html+'<div class="rowx" style="margin-top:9px">'+btn('leave',D.visit?'Return downtown':room==='directory'?'Close':'Back outside')+'</div>';sheet.scrollTop=0;info()
 }
@@ -1621,6 +1632,7 @@ function tourAction(k){
  return true
 }
 function action(k){
+ if(D.crash)return;
  if(D.schoolView&&k!=='school'){D.schoolView=false;info()}
  if(k==="visitUW")rp.hidden=true;
  if(lifeAction(k)||roadAction(k))return;
@@ -1672,21 +1684,138 @@ function action(k){
  }
 }
 ui.addEventListener('click',e=>{let b=e.target.closest('[data-do]');if(b)action(b.dataset.do)});
-ui.querySelector('[data-do=go]').onpointerdown=e=>{hold=true;move()};
-for(let name of ['pointerup','pointercancel','blur'])addEventListener(name,()=>hold=false);
+ui.querySelector('[data-do=go]').onpointerdown=e=>{if(!D.crash){hold=true;move()}};
+const throttle=ui.querySelector('[data-do=go]');let heldFinger=null;
+throttle.addEventListener('pointerdown',e=>{heldFinger=e.pointerId;if(e.isTrusted)throttle.setPointerCapture?.(e.pointerId)});
+for(let name of ['pointerup','pointercancel'])addEventListener(name,e=>{if(heldFinger===e.pointerId){hold=false;heldFinger=null}});
 addEventListener('keyup',e=>{if(['w','arrowup'].includes(e.key.toLowerCase()))hold=false});
 addEventListener('keydown',e=>{
  if(!D.active)return;
  e.stopImmediatePropagation();let key=e.key.toLowerCase();
+ if(D.crash){e.preventDefault();if(!e.repeat&&['enter',' '].includes(key))restartDrive();return}
  if(!rp.hidden){if(key==='escape')rp.hidden=true;return}
  if(!impact.hidden){if(key==='escape')impact.hidden=true;return}
  if(key==='escape'){e.preventDefault();action(!atlas.hidden?'closeMap':D.room?'leave':'map');return}
  if(e.target.matches('input,textarea')||e.repeat||!atlas.hidden)return;
  if(D.room){if(D.room==='court'&&key===' '){e.preventDefault();action('shoot')}return}
  let cmd=({arrowup:'go',w:'go',arrowright:'right',d:'right',arrowleft:'left',a:'left',arrowdown:'back',s:'back',m:'map',h:'mount',e:'enter'})[key];
- if(cmd){e.preventDefault();if(cmd==='go')hold=true;action(cmd)}
+ if(cmd){e.preventDefault();if(steerInput(cmd,key))return;if(cmd==='go')hold=true;action(cmd)}
 },true);
+// Keep routes on their centre lines. Resolve the vehicle body in world space.
+const roadCar=()=>!D.walk&&(D.mode==='Car'||D.mode==='Taxi');
+const drivingNow=()=>roadCar()&&!D.room&&rp.hidden&&impact.hidden&&atlas.hidden&&!D.crash;
+const course=()=>D.net?R.a:D.yaw*Math.PI/2;
+const position=()=>D.net?R:D;
+const drivingSegment=()=>D.net?R.route.length>0:!!next;
+const crashPanel=$('wallCrash');
+let sideKey='',sidePointer=null,nudge=0;
+function clearWheel(){sideKey='';sidePointer=null;nudge=0}
+function centreCar(){D.offX=D.offZ=D.steer=0;clearWheel()}
+centreCar();D.crash=0;
+const solid=[];
+for(let i=0;i<8;i++)for(let j=0;j<5;j++){
+ if(i===2&&j===2)continue;
+ solid.push([(xx[i]+xx[i+1])/2,j*38+19,(xx[i+1]-xx[i])/2-8.39,10.61])
+}
+// The visible doors are slightly in front of the main walls.
+for(let p of places){
+ const ax=dx[p.side],az=dz[p.side];
+ solid.push([p.node.X+ax*7.84,p.node.Z+az*7.84,ax?.1:1.6,az?.1:1.6])
+}
+const lots=new Map();
+function lot(i,j,edges){
+ const key=i+','+j;
+ if(lots.has(key))return lots.get(key);
+ let dist=1e6,x=i*13,z=j*13;
+ for(const {a,b,len,name} of edges){
+  if(!len||x<Math.min(a.x,b.x)-52||x>Math.max(a.x,b.x)+52||z<Math.min(a.z,b.z)-52||z>Math.max(a.z,b.z)+52)continue;
+  const dx=b.x-a.x,dz=b.z-a.z,t=Math.min(1,Math.max(0,((x-a.x)*dx+(z-a.z)*dz)/(len*len)));
+  dist=Math.min(dist,Math.hypot(a.x+t*dx-x,a.z+t*dz-z)+(name==='Service lane'?3:0));
+  if(dist<9)break
+ }
+ const id=Math.abs(i*317+j*743+i*j*13);
+ const result=dist<9||dist>51?null:{id,park:id%11===0||dist<11.2};
+ lots.set(key,result);return result
+}
+D.lot=lot;
+function overlap(x,z,a){
+ const c=Math.cos(a),s=Math.sin(a),u=Math.abs(c),v=Math.abs(s);
+ function hit(bx,bz,w,d){
+  const p=x-bx,q=z-bz;
+  return Math.abs(p)<=w+.92*u+2.225*v&&Math.abs(q)<=d+.92*v+2.225*u&&
+    Math.abs(c*p+s*q)<=.92+w*u+d*v&&Math.abs(s*p-c*q)<=2.225+w*v+d*u
+ }
+ if(!D.net)return solid.some(b=>hit(...b));
+ for(let i=Math.ceil((x-7.3)/13);i<=(x+7.3)/13;i++)for(let j=Math.ceil((z-7.3)/13);j<=(z+7.3)/13;j++){
+  if(!hit(i*13,j*13,4.79,4.79))continue;
+  const b=lot(i,j,R.edges);if(b&&!b.park)return true
+ }
+ return false
+}
+function impactWall(){
+ D.crash=3;heldFinger=null;hold=false;D.moving=false;clearWheel();
+ put('lostPts',pts+' pts this run');put('resetSeconds','3');
+ crashPanel.hidden=false;$('cityFoot').hidden=true;
+ $('prize').getAnimations().forEach(a=>a.cancel());
+ $('driveAgain').focus({preventScroll:true})
+}
+function restartDrive(){
+ if(!D.crash)return;
+ D.crash=0;centreCar();hold=auto=manual=stopAfter=false;returning=null;next=dest=null;journey=[];R.route=[];
+ D.arrivalDir=null;D.net=D.moving=D.schoolView=false;D.here=grid[24];D.x=D.here.X;D.z=D.here.Z;D.dir=D.yaw=3;
+ pts=boost=challenge=score=shots=flight=travelling=0;D.time=0;nextClock=-1;D.coffee='';D.squat=0;D.visit=false;D.goals.clear();
+ earned.clear();won.clear();stamps.clear();page=0;for(let c of D.coins)c.taken=false;
+ put('totalPts','★ 0 pts');put('prize','');crashPanel.hidden=true;$('cityFoot').hidden=false;
+ if(location.hash==='#streets')history.replaceState(null,'','#downtown');
+ notice='New drive · Hold ↑ to start';transitTick();info()
+}
+$('driveAgain').onclick=restartDrive;
+function steerInput(k,id){
+ if(!drivingNow()||!drivingSegment()||!['left','right'].includes(k))return false;
+ sideKey=k;sidePointer=id;nudge=.13;return true
+}
+for(const k of ['left','right']){
+ const b=ui.querySelector('[data-do='+k+']');
+ b.addEventListener('pointerdown',e=>{
+  if(steerInput(k,e.pointerId)){if(b.hasPointerCapture?.(e.pointerId)===false&&e.isTrusted)b.setPointerCapture(e.pointerId);b.dataset.steering='1'}
+  else delete b.dataset.steering
+ });
+ b.addEventListener('click',e=>{if(b.dataset.steering){delete b.dataset.steering;e.stopPropagation()}})
+}
+for(let k of ['pointerup','pointercancel'])addEventListener(k,e=>{
+ if(sidePointer===e.pointerId){sidePointer=null;if(k==='pointercancel')clearWheel()}
+});
+addEventListener('keyup',e=>{if(sidePointer===e.key.toLowerCase())sidePointer=null});
+addEventListener('blur',()=>{hold=false;clearWheel()});
 function update(dt){
+ if(D.crash){
+  if(dt>=D.crash){restartDrive();return}
+  D.crash-=dt;put('resetSeconds',Math.ceil(D.crash));return
+ }
+ if(!drivingNow()){if(!roadCar())centreCar();else clearWheel();simulate(dt);return}
+ const previousOffset=D.offX||D.offZ,oldNet=D.net,old=position(),x=old.x+D.offX,z=old.z+D.offZ,a=course()+D.steer,rolling=drivingSegment();
+ simulate(dt);
+ if(oldNet!==D.net){centreCar();return}
+ const p=position(),yaw=course(),input=rolling&&(sidePointer!==null||nudge>0)?(sideKey==='left'?-1:1):0;
+ nudge=Math.max(0,nudge-dt);
+ const ux=Math.cos(yaw),uz=Math.sin(yaw);
+ let lateral=D.offX*ux+D.offZ*uz;
+ if(input)lateral=Math.max(-12,Math.min(12,lateral+input*dt*(D.net?21:13)));
+ else lateral=Math.sign(lateral)*Math.max(0,Math.abs(lateral)-dt*(D.net?15:9));
+ D.steer+=(input*.34-D.steer)*(1-Math.exp(-13*dt));
+ D.offX=ux*lateral;D.offZ=uz*lateral;
+ if(!lateral&&!input&&!previousOffset)return;
+ const vx=p.x+D.offX-x,vz=p.z+D.offZ-z,da=norm(yaw+D.steer-a);
+ const steps=Math.max(1,Math.ceil((Math.hypot(vx,vz)+2.41*Math.abs(da))/.12));
+ for(let i=1;i<=steps;i++){
+  let t=i/steps;
+  if(overlap(x+t*vx,z+t*vz,a+t*da)){
+   t=(i-1)/steps;D.offX=x+t*vx-p.x;D.offZ=z+t*vz-p.z;D.steer=norm(a+t*da-yaw);impactWall();return
+  }
+ }
+}
+
+function simulate(dt){
  if(!rp.hidden||!impact.hidden||!atlas.hidden||D.room==='directory')return;
  D.time+=dt;if(D.time>=nextClock){localTime();nextClock=D.time+10}
  if(D.net&&!D.room){if(boost>0)boost-=dt;updateRoad(dt);return}
@@ -4524,7 +4653,7 @@ district.engine=(()=>{
    traceFloor=sticker(outer,traceMat,0,0,0,384,384);traceFloor.rotation.x=-pi/2;
    for(let j=0;j<12;j++){let m=cloneArt('cityCoin',()=>token(false));outer.add(m);nextMarkers.push(m)}
   }
-  outer.visible=true;outer.position.set(-r.x,0,-r.z);
+  outer.visible=true;outer.position.set(-r.x-D.offX,0,-r.z-D.offZ);
   if(Math.hypot(ox-r.x,oz-r.z)>56){
    ox=r.x;oz=r.z;traceFloor.position.set(ox,0,oz);
    let c=traceMat.map.image.getContext('2d');c.setTransform(4,0,0,4,768-ox*4,768-oz*4);
@@ -4543,13 +4672,8 @@ district.engine=(()=>{
    for(let i=Math.floor(ox/13)-10;i<=Math.floor(ox/13)+10;i++)for(let j=Math.floor(oz/13)-10;j<=Math.floor(oz/13)+10;j++){
     const x=i*13,z=j*13;
     if(Math.hypot(x-ox,z-oz)>129)continue;
-    let dist=1e6;
-    for(const {a,b,len,name} of near){
-     const dx=b.x-a.x,dz=b.z-a.z,t=Math.min(1,Math.max(0,((x-a.x)*dx+(z-a.z)*dz)/(len*len)));
-     dist=Math.min(dist,Math.hypot(a.x+t*dx-x,a.z+t*dz-z)+(name==="Service lane"?3:0))
-    }
-    if(dist<9||dist>51)continue;
-    const id=Math.abs(i*317+j*743+i*j*13),park=id%11===0||dist<11.2;
+    const parcel=D.lot(i,j,near);if(!parcel)continue;
+    const {id,park}=parcel;
     const kind=park?5:id%5;
     if(!lotPool[k])lotPool[k]=[];
     for(let old of lotPool[k])if(old)old.visible=false;
@@ -4665,7 +4789,10 @@ district.engine=(()=>{
  function animateLife(room,a){
   let motor=!room&&!D.walk&&['Car','Taxi'].includes(D.mode);
   personal.visible=motor&&D.mode==='Car';taxiRide.visible=motor&&D.mode==='Taxi';
-  personal.rotation.y=taxiRide.rotation.y=-a;
+  personal.rotation.y=taxiRide.rotation.y=-a-D.steer;
+  const shock=D.crash?Math.max(0,(D.crash-2.56)/.44):0;
+  personal.rotation.x=taxiRide.rotation.x=-.085*shock;
+  if(shock&&!reduce.matches){camera.position.y+=.134*shock*sin(75*shock);camera.rotation.z+=.043*shock*cos(shock*42)}
   if(motor){player.visible=false;hoofShade.visible=false}
   schoolBus.visible=D.school&&Math.hypot(D.x-267,D.z-42)<85;
   if(schoolBus.visible)for(let i=0;i<pupils.length;i++){
@@ -4716,7 +4843,7 @@ district.engine=(()=>{
   if(room!==activeRoom){for(let g of builtRooms.values())g.visible=false;if(room)interior(room).visible=true;activeRoom=room}
   if(!room){
    if(D.net)expanded();else{
-   town.position.set(-D.x,0,-D.z);
+   town.position.set(-D.x-D.offX,0,-D.z-D.offZ);
    for(let tile of tileSets){
     let close=Math.hypot(tile.x-D.x,tile.z-D.z)<(lowMode?102:138);
     if(close&&!tile.obj){tile.obj=makeTile(tile.i,tile.j);tile.obj.position.set(tile.x,0,tile.z);blocks.add(tile.obj)}
@@ -4732,7 +4859,11 @@ district.engine=(()=>{
    const driving=!walking&&(D.mode==='Taxi'||D.mode==='Car');
    const dist=walking?4.85:driving?7.34:wide?6.94:7.48;
    camera.position.set(-sin(a)*dist,walking?2.04:driving?2.55:2.79,cos(a)*dist);
-   camera.lookAt(sin(a)*4,walking?1.28:driving?1.01:1.81,-cos(a)*4);
+   if(D.crash){
+    const swing=Math.max(-4.2,Math.min(4.2,(D.offX*cos(a)+D.offZ*sin(a))*.66));
+    camera.position.x-=cos(a)*swing;camera.position.z-=sin(a)*swing;camera.position.y+=1.45;
+    camera.lookAt(sin(a)*.68,1.04,-cos(a)*.68)
+   }else camera.lookAt(sin(a)*4,walking?1.28:driving?1.01:1.81,-cos(a)*4);
   }else{
    if(room==='court'&&D.ball){ballMesh.position.set(...D.ball);ballMesh.rotation.x=D.time*3}
    const guide=builtRooms.get(room)?.userData.guide;

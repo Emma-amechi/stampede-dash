@@ -39,6 +39,12 @@ Choose **Visit United Way** and take the elevator to 4. Maya, a fictional recept
 
 ![Maya greeting a visitor on floor 4](Reception.jpg)
 
+### Driving and crashes
+
+[Start a night drive](https://emma-amechi.github.io/stampede-dash/city.html#nightdrive) or select **Travel → Car** or **Taxi**. Hold ↑ to drive and use ← or → while moving to steer. On a phone, hold forward with one finger and steer with the other. Release the steering control to return to the centre. Turn at stops as usual.
+
+Hitting a building ends the exploration run. Choose **Restart now** or wait three seconds to restart in the same vehicle at 6 Ave SW and 1 St SW. The reset clears points, route, collectibles, quiz and tour progress. It leaves donations and the separate race untouched.
+
 ### Finding your way
 
 In **Map & places**, open **Greater Downtown**. Tap the map or search for a road. Use **Follow route** for an automatic trip, or **Start here** to jump to the selected section. Left and right cycle through outgoing links at a junction. Forward travels along the selected link. Return to the core for the detailed street scenes, traffic lights, transit routes and building activities. At 22 exits the forward arrow takes you onto the wider street network. Follow the same road back into the core, or choose **To core** for a route to a nearby junction. Your points and travel mode carry over. The yellow dot on the route planner marks your starting junction.
