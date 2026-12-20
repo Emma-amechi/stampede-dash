@@ -1,11 +1,40 @@
-# Stampede Dash · Astra Edition
+# Stampede Dash · Calgary
 
 **Created by Emmanuel Amaechi**  
 Built with GPT-6.3 Astra (Medium)
 
-[**Explore downtown Calgary**](https://emma-amechi.github.io/stampede-dash/#downtown) · [**Race for United Way**](https://emma-amechi.github.io/stampede-dash/)
+[**Explore downtown Calgary**](https://emma-amechi.github.io/stampede-dash/city.html#downtown) · [**Race for United Way**](https://emma-amechi.github.io/stampede-dash/)
 
 ![Riding west on 6 Avenue in Downtown mode](Downtown.jpg)
+
+## Calgary 6.1
+
+[Play the Calgary chase](https://emma-amechi.github.io/stampede-dash/). The single Play button starts the race. Choose the separate exploration link above for the street map, simulated transport and United Way tour. From exploration, open Map & places and choose Back to race menu to return.
+
+## Greater Downtown · Exploration mode
+
+[**Open the street map**](https://emma-amechi.github.io/stampede-dash/city.html#streets) · [**Take the United Way tour**](https://emma-amechi.github.io/stampede-dash/city.html#unitedway)
+
+### Visiting United Way
+
+Choose **Visit United Way** and take the elevator to 4. Maya, a fictional receptionist, introduces six stops across floors 4 and 3. Complete the tour for 100 game points. The reception desk, guide, activities and interiors are imagined. The office address is [Suite 410, 919 11 Avenue SW](https://calgaryunitedway.org/about-us/contact/). The tour covers the [Community Impact Fund](https://calgaryunitedway.org/our-work/community-impact-fund/), [Community Hubs](https://calgaryunitedway.org/impact/communities/community-hubs/), [All In for Youth](https://calgaryunitedway.org/impact/kids/all-in-for-youth/), [workplace campaigns](https://calgaryunitedway.org/take-action/workplace-campaigns/), [volunteering](https://calgaryunitedway.org/take-action/volunteer/) and 211. The quiz and optional donation link remain available.
+
+![Maya greeting a visitor on floor 4](Reception.jpg)
+
+### Finding your way
+
+In **Map & places**, open **Greater Downtown**. Tap the map or search for a road. Use **Follow route** for an automatic trip, or **Start here** to jump to the selected section. Left and right cycle through outgoing links at a junction. Forward travels along the selected link. Return to **Core** for the detailed street scenes, traffic lights, transit routes and building activities. Core and Greater Downtown keep separate positions. They share points and travel choices.
+
+The extended map has 5,662 segments between 4,941 points, including bends, service lanes and streets beyond the downtown boundary. The 191 labels include generic categories such as Service lane. Some groups of roads are disconnected and require fast travel. Both directions are allowed for gameplay. Buildings are procedural, and the network does not reproduce every entrance, lane, turn restriction, grade separation or closure. It is unsuitable for navigation. The [City’s Greater Downtown Plan](https://www.calgary.ca/content/dam/www/pda/pd/documents/downtown-strategy/calgary-greater-downtown-plan.pdf) and Google Maps informed coverage checks.
+
+Road data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The [downloadable street database](streets.json) is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The game embeds the same data for offline play. Sources include the [regional OSM road database](https://github.com/rami-maalouf/open-city-streets/tree/main/scene/calgary/region) via Geofabrik Alberta and a [central Calgary OSM extract](https://github.com/semirhaji07/sumo-drone-traffic-sim/blob/HEAD/calgary/dt.osm). Local coordinates are metres east and south of 51.047 N, 114.064 W. Each link stores two point indexes and a street-label index.
+
+### A day in Calgary
+
+- Tap **Travel** while stopped to walk, ride a horse, drive or take a simulated taxi. There is no booking or charge.
+- Tap the clock to see the weekday morning, midday, evening, nighttime, rain and snow previews. Local mode uses America/Edmonton time. The game asks [Open-Meteo](https://open-meteo.com/) for current conditions at a fixed downtown location every 15 minutes. No player geolocation is requested. Dry weather is the fallback. Weather data by Open-Meteo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Map & places → School pickup** previews an animated school bus stop. Core traffic includes simulated police vehicles and coordinated signals. School pickups, patrols and outreach are fictional scenes with no live tracking. Meet outreach near 6 Avenue and 2 Street SW to learn about community support.
+- Look for Tim Hortons at [202 6 Avenue SW](https://locations.timhortons.ca/en/ab/calgary/-100-202-6th-ave-sw-bow-valley-bottom/), 444 5 Avenue SW, [324 7 Avenue SW](https://locations.timhortons.ca/en/ab/calgary/dome-tower-324-7-ave-sw/), [401 9 Avenue SW](https://locations.timhortons.ca/en/ab/calgary/401-9th-ave-sw/) and [345 6 Avenue SE](https://locations.timhortons.ca/en/ab/calgary/345-6th-ave-se/). The last is in the extended map. The other four are in Core. Storefronts represent approximate blocks, including businesses inside buildings.
 
 ## Astra Edition 4.2 · Transit spotting
 
@@ -35,19 +64,19 @@ The questions draw on [Community Hubs](https://calgaryunitedway.org/impact/commu
 
 ## Astra Edition 4.0 · Downtown
 
-Start at 6 Avenue SW and 1 Street SW, facing west. Tap forward once to reach Brookfield Place. Dismount and take the game elevator to Office 12 for a street quiz or the career desk. Outside, continue west to Deville Coffee for a virtual latte. Search for “basketball” on the map to try five free throws.
+Start at 6 Avenue SW and 1 Street SW, facing west. Head west past Tim Hortons to reach Brookfield Place. Dismount and take the game elevator to Office 12 for a street quiz or the career desk. Outside, continue west to Deville Coffee for a virtual latte. Search for “basketball” on the map to try five free throws.
 
 | Action | Keyboard | Touch |
 | --- | --- | --- |
 | Move to the next point or hold to keep going | W or ↑ | ↑ |
 | Turn left or right | A or D | Curved arrows |
 | Turn around | S or ↓ | ↓ |
-| Ride or walk | H | Dismount or Ride horse |
+| Ride or walk | H | Travel |
 | Visit a stop | E | Enter |
 | Pick a route or fast travel | M | Map & places |
 | Take a shot | Space | Shoot |
 
-The playable grid has 54 junctions between 4 and 9 Avenue, from 7 Street SW to 1 Street SE. Choose any of 17 stops in the directory, or select a junction on the large map. Follow streets traces a route through the game. WebGL enables 3D, with a map view available on devices without WebGL.
+The playable grid has 54 junctions between 4 and 9 Avenue, from 7 Street SW to 1 Street SE. Choose any of 21 stops in the directory, or select a junction on the large map. Follow streets traces a route through the game. WebGL enables 3D, with a map view available on devices without WebGL.
 
 ### Geography and activities
 
@@ -119,7 +148,11 @@ Each ride has three attempts. After the first two crashes, continue at the same 
 | Pause and resume | P | Pause button |
 | Toggle sound | M | Speaker button |
 
-## Run and publish
+## Earlier Astra release notes
+
+The following build notes apply to the archived Astra source only. Keep the current index.html for the 6.1 chase and city.html for exploration. Do not regenerate either from the archived source.
+
+### Run and publish
 
 Open [index.html](index.html) in a browser with WebGL support. Three.js r128 and the fonts are embedded. No package installation or build step is required to play. For GitHub Pages, serve the repository root from the main branch. Keep gallery.html, the three 4K JPEGs, thumb.jpg and .nojekyll alongside the game for the full hosted site. The game itself embeds its rendering assets.
 
