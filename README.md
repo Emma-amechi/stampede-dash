@@ -31,7 +31,7 @@ Start each run with one Aurora board. Activate it just before a train and jump w
 
 ![Jess rolls backward as the track rewinds](Rewind.jpg)
 
-Switch tracks to dodge a train. The four arrow buttons stay on screen. Prompts call out a move as a hazard approaches. Every unprotected crash sends Jess into a backward tumble and rewinds ten metres before the retry screen appears. Reduced motion softens the tumble. You get three attempts per run. Continue after the first two crashes with your coins, stars and three seconds of protection. Play again after the third to start from zero. Collect 20 coins to activate a six-second magnet.
+Switch tracks to dodge a train. A gold arrow appears beside Jess when a train blocks her track. Follow it with the arrow keys or a swipe. The sign clears when you switch tracks. Every unprotected crash sends Jess into a backward tumble and rewinds ten metres before the retry screen appears. Reduced motion softens the tumble. You get three attempts per run. Continue after the first two crashes with your coins, stars and three seconds of protection. Play again after the third to start from zero. Collect 20 coins to activate a six-second magnet.
 
 ### Ride for United Way
 

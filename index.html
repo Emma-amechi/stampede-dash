@@ -649,13 +649,8 @@ body:has(#start:not([hidden])) #giveDirect{display:flex}
  #start.ov .hint61{top:68%}#start.ov #best6{display:none}
  #banter{left:51%;top:15%;font-size:13px;padding:6px 10px}#banter strong{font-size:16px}
 }
-#pad{display:flex;gap:clamp(6px,2vw,13px);position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:3}
-#pad button{width:clamp(55px,16vw,76px);padding:4px 0 6px;background:linear-gradient(#38284eec,#13182fef);color:white;box-shadow:0 4px #120b24;border:2px solid #fff0bc;border-radius:16px;font:16px West;letter-spacing:1px;touch-action:none}
-#pad svg{display:block;width:32px;fill:#ffce45;margin:auto;filter:drop-shadow(0 2px #b33c1b)}
-#pad button.active,#pad button:active{background:#04867e;transform:translateY(-5px);box-shadow:0 0 20px #68fff1}
 body.riding #tools{top:max(10px,env(safe-area-inset-top))!important;bottom:auto!important}
 body.riding #cue{z-index:3;left:50%;bottom:max(105px,calc(env(safe-area-inset-bottom) + 89px));transform:translateX(-50%);padding:7px 21px;font:clamp(21px,4vh,30px) West;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;color:#341933;background:linear-gradient(#fff38e,#ffb333);border:3px solid #4c1d29;border-radius:30px;box-shadow:0 4px 0 #c94022,0 6px 20px #190a24a3}
-@media(max-height:510px){#pad button{font-size:12px;width:49px}#pad svg{width:22px}body.riding #cue{bottom:74px}}
 @media(max-aspect-ratio:92/100){
  #start.ov .crest{top:max(56px,6vh);width:min(66vw,28vh)}
  #banter{top:max(23%,calc(60px + 14vh));font-size:clamp(13px,1.95vh,17px);padding:7px 10px}
@@ -663,9 +658,6 @@ body.riding #cue{z-index:3;left:50%;bottom:max(105px,calc(env(safe-area-inset-bo
 @media(min-aspect-ratio:92/100){
  body.riding #cue{bottom:auto;top:8%;font-size:clamp(18px,3.8vh,28px)}
  #banter{top:max(66px,11%);width:min(38%,480px);left:54%}
- #pad{gap:8px}
- #pad button{width:clamp(51px,10vh,76px);font-size:clamp(13px,2.3vh,16px)}
- #pad svg{width:clamp(22px,4.7vh,35px)}
 }
 @media(min-aspect-ratio:92/100) and (max-height:510px){
  #banter{top:15%;padding:4px 9px}
@@ -680,7 +672,6 @@ body.riding #cue{z-index:3;left:50%;bottom:max(105px,calc(env(safe-area-inset-bo
 #boardBtn{position:fixed;z-index:3;right:max(11px,env(safe-area-inset-right));top:max(66px,calc(54px + env(safe-area-inset-top)));border-radius:16px;border:2px solid #91ffef;font:17px West;letter-spacing:.65px;color:#edfffd;background:linear-gradient(#047b78,#0c3648);box-shadow:0 3px #11203b;min-height:43px;padding:6px 13px}
 #boardBtn:disabled{opacity:1;background:#202038d9}
 @media(max-width:500px){#boardBtn{font-size:14px;padding:4px 9px}}
-@media(prefers-reduced-motion:no-preference){#pad button.active svg{animation:point .44s ease-in-out infinite alternate}@keyframes point{to{scale:1.26}}}
 </style><div id="city" hidden>
 <section id="chase" hidden aria-label="Stampede Dash">
 <div class="top"><div class="dash"><small>STAMPEDE DASH</small><strong id="miles"></strong><span id="pot"></span><small id="mag61"></small><div id="magLine"><i id="magFill"></i></div></div>
@@ -738,7 +729,25 @@ body.riding #cue{z-index:3;left:50%;bottom:max(105px,calc(env(safe-area-inset-bo
   <div class="pill" id="goal"><div class="small" id="teamLbl">Team</div><div class="bar"><i id="goalBar"></i></div><div class="small" id="goalTxt"></div><div class="small streak" id="streak"></div></div>
 </div>
 
-<div id="toast" role="status"></div><div id="cue" hidden></div><button id="boardBtn" hidden>✦ Board · B</button><div id="pad" hidden><button aria-label="Left" data-action="Left"><svg viewBox="0 0 40 40" style="transform:rotate(-90deg)"><path d="M3 17 20 2 37 17 31 23 25 17V37H15V17L9 23Z"/></svg>Left</button><button aria-label="Jump" data-action="Jump"><svg viewBox="0 0 40 40" style="transform:rotate(0deg)"><path d="M3 17 20 2 37 17 31 23 25 17V37H15V17L9 23Z"/></svg>Jump</button><button aria-label="Roll" data-action="Roll"><svg viewBox="0 0 40 40" style="transform:rotate(180deg)"><path d="M3 17 20 2 37 17 31 23 25 17V37H15V17L9 23Z"/></svg>Roll</button><button aria-label="Right" data-action="Right"><svg viewBox="0 0 40 40" style="transform:rotate(90deg)"><path d="M3 17 20 2 37 17 31 23 25 17V37H15V17L9 23Z"/></svg>Right</button></div>
+<div id="toast" role="status"></div><div id="cue" hidden></div><button id="boardBtn" hidden>✦ Board · B</button><div id="turnSign" role="img" hidden>
+<svg viewBox="0 0 132 86" aria-hidden="true">
+<defs>
+ <linearGradient id="goldSign" x2="0%" y2="100%"><stop stop-color="#fff9a1"/><stop offset=".48" stop-color="#ffda37"/><stop offset="1" stop-color="#ff890c"/></linearGradient>
+ <path id="signShape" d="M120 43 76 8V27H37L49 43 37 59H76V78Z M14 27H25L37 43 25 59H14L26 43Z"/>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <use href="#signShape" fill="#47152b" stroke="#33122a" stroke-width="12" transform="translate(0 3)"/>
+ <use href="#signShape" fill="url(#goldSign)" stroke="#fffbe1" stroke-width="6"/>
+ <use href="#signShape" fill="url(#goldSign)" stroke="#e57709" stroke-width="1.5"/>
+</g>
+</svg></div>
+<style>
+#turnSign{position:fixed;pointer-events:none;z-index:3;top:47%;width:clamp(74px,18vmin,146px);transform:translate(-50%,-50%);left:calc(50% + min(22vw,21vh));filter:drop-shadow(0 4px 5px #37112380)}
+#turnSign[data-way="left"]{left:calc(50% - min(22vw,21vh));transform:translate(-50%,-50%) scaleX(-1)}
+#turnSign svg{display:block;width:100%;overflow:visible}
+@media(prefers-reduced-motion:no-preference){#turnSign svg{animation:signalTurn .46s ease-in-out infinite alternate}@keyframes signalTurn{from{transform:translateX(-5%)}to{transform:translateX(6%)}}}
+@media(max-height:510px){body.riding #cue{bottom:auto;top:9%}}
+</style>
 <div class="ov" id="retryRide" hidden><div class="card" role="dialog" aria-labelledby="retryTitle"><h2 id="retryTitle">Try again!</h2><p id="retryInfo"></p><p>Keep your coins and stars. Run again with three seconds of protection.</p><button class="go" id="resumeRide">Continue run</button></div></div>
 
 <div class="ov" id="intro" aria-label="Stampede Dash introduction" hidden>
@@ -3841,7 +3850,7 @@ function guide(){
    if(arrival>S.shield&&arrival<lead){target=t;lead=arrival}
  }
  const cue=$('cue');
- let msg='';
+ let msg='',way='';
  if(target){
    if(hurdle(target)){if(S.y<.12&&S.vy<=0&&lead<.66)msg='↑  Jump'}
    else if(target.vehicle||target.type==='barrels'){
@@ -3850,25 +3859,20 @@ function guide(){
        o.mesh.position.z+o.half>=target.mesh.position.z-target.half-S.speed*.22&&o.mesh.position.z-o.half<.7);
      const left=clear(S.lane-1),right=clear(S.lane+1);
      const goLeft=left&&(!right||target.safe<S.lane);
-     msg=left||right?(goLeft?'← Swipe left':'Swipe right →'):'↔ Switch tracks'
+     if(left||right)way=goLeft?'left':'right'
    }
    else if(!S.duck&&lead<.57)msg='↓  Roll'
  }
  if(S.dead&&!S.finished)msg='◀◀  Rewind  −'+Math.round(S.rolled)+' m';
- else if(!target&&S.run&&S.dist<27)msg='↔ Swipe to move';
- if(!finger.matches)msg=msg.replace('Swipe to move','Arrow keys to move').replace('Swipe left','Press left').replace('Swipe right','Press right');
  if(S.board&&target?.expressCar)msg=S.y>.15?'':lead<.76?'↑ Jump onto roof':'Roof ahead';
  if(!S.dead&&S.y>3.39)msg='';
- if(guide.last!==msg){
-   guide.last=msg;
-   for(const b of $('pad').children)b.classList.toggle('active',msg.toLowerCase().includes(b.dataset.action.toLowerCase()))
+ if(msg||S.board||S.y>3.39||S.dead)way='';
+ const sign=$('turnSign');
+ if(sign.dataset.way!==way){
+   sign.dataset.way=way;sign.hidden=!way;
+   if(way)sign.setAttribute('aria-label','Move '+way)
  }
  if(cue.textContent!==msg){cue.textContent=msg;cue.hidden=!msg}
-}
-for(const b of $('pad').children){
- const fire=()=>{if(!S.run||paused)return;const key=b.dataset.action;if(key==='Jump')jump();else if(key==='Roll')duck();else move(key==='Left'?-1:1);b.blur()};
- b.onpointerdown=e=>{e.preventDefault();fire()};
- b.onclick=e=>{if(e.detail===0)fire()}
 }
 function duck() { if (!S.run||paused) return; S.jumpBuffer=0; if(S.duck>0)return;SFX.duck(); S.duck = 0.75; if (S.y > 0) S.vy = -14; }
 addEventListener('keydown', e => {
@@ -4075,7 +4079,7 @@ function begin() {
   ping('play');
   initAudio(); musicOn = true;seqStep=0;nextNote=0;
   $('start').hidden = true; $('over').hidden = true; $('hud').hidden = false;
-  $('pad').hidden=false;rideTools(true); reset(); S.count=0; S.run=true;SFX.beep(true); updateHud();
+  rideTools(true); reset(); S.count=0; S.run=true;SFX.beep(true); updateHud();
   canvas.focus?.();
 }
 function end() {
@@ -4083,7 +4087,7 @@ function end() {
   S.crashT=0;S.run=false;S.dead=true;$('boardBtn').hidden=true;S.slowmo=0;S.shake=.41;SFX.crash();musicOn=false;
   S.rebound=Math.min(10,S.dist);S.rolled=0;S.rollbackEnd=S.dist-S.rebound;S.nextSpawn-=S.rebound;
   S.duck=0;S.vy=3.2;S.y=Math.min(S.y,.34);
-  $('gear').hidden=true;$('pad').hidden=true;
+  $('gear').hidden=true;$('turnSign').hidden=true;
   $('retryTitle').textContent=S.hitLabel+' · Back 10 m';
   $('toast').style.opacity=0;toastT=0;
   if(S.attempt<3)return;
@@ -4112,7 +4116,7 @@ $('resumeRide').onclick = () => {
  if($('retryRide').hidden || !S.dead || S.attempt>=3)return;
  $('retryRide').hidden=true; $('gear').hidden=false;if(S.rebound){S.dist=S.rollbackEnd;S.rebound=0}S.jumpBuffer=0;S.attempt++; S.dead=false;S.finished=false; S.deadSp=0; S.slowmo=0; S.shake=0; S.crashT=0; S.y=0; S.vy=0; S.duck=0; S.streak=0; S.shield=3;
  for(let i=things.length-1;i>=0;i--){const t=things[i]; if(!['coin','star'].includes(t.type)&&Math.abs(t.mesh.position.z)<12+t.half){recycle(t);things.splice(i,1);}}
- $('pad').hidden=false;S.count=1; S.lastBeep=2; touch=null;last=performance.now();musicOn=true; initAudio(); updateHud(); canvas.focus?.();
+ S.count=1; S.lastBeep=2; touch=null;last=performance.now();musicOn=true; initAudio(); updateHud(); canvas.focus?.();
 };
 $('play').onclick = begin;
 $('again').onclick = begin;
@@ -4491,7 +4495,7 @@ function resetVisuals(){
  for(let e of routes)e.told=false;
  gait=.08;sideLean=0;tuck=0;camX=0;S.crashT=0;
  for(const o of [...tail,...locks]){o.val=0;o.v=0}
- touch=null;$('cue').hidden=true;$('cue').textContent='';
+ touch=null;$('turnSign').dataset.way='';$('turnSign').hidden=true;$('cue').hidden=true;$('cue').textContent='';
  player.rotation.set(0,0,0);player.scale.setScalar(1);
  $('toast').style.opacity='0';toastT=0;rim.position.set(4,6,8);
 }
