@@ -5,71 +5,36 @@ Built with GPT-6.3 Astra (Medium)
 
 [**Play Stampede Dash**](https://emma-amechi.github.io/stampede-dash/) · [Give to United Way of Calgary and Area](https://calgaryunitedway.org/donate/)
 
-## Single Player or Multiplayer
+## A day on the Stampede grounds
 
-Choose **Single Player** for an immediate solo run, or **Multiplayer** to host, join or watch a room.
+Pick **Single Player** for an untimed visit. Walk with the joystick, WASD or arrow keys. Tap a visitor to chat, tap a booth, or select **Grounds** to travel directly to any of the 12 stops. Use **E** to visit the nearest stop and **M** for the directory. Choose **Finish → End visit** to save a personal score.
 
-[Open a race](https://emma-amechi.github.io/stampede-dash/?race=1) or [host on a projector](https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/board). On a phone, select **Multiplayer**, pick a team and create a room. Invite 1–9 more players by QR, link or six-digit PIN. A projector host can start a race without taking a runner slot. **Watch** follows a room without racing. Keep the tab open. Reloading loses your place and host controls.
+![A sunset stroll along the Stampede Dash midway](Stampede-Midway.png)
 
-All players get the same course and a shared five-second countdown. Phones run their own simulations and exchange standings about once per second. Everyone gets three attempts within three minutes. The last distance received before the cutoff counts, with coins breaking ties. Identical results share a rank. A disconnected runner keeps the last reported score. The projector shows individual and combined team distances. Race standings are for fun, independent of pretend pledges and donations.
+| Stop | What you can do |
+| --- | --- |
+| Mini donuts and Pancake grill | Serve orders and time your flips |
+| Balloon pop and Ring toss | Pop moving targets and land rings |
+| Barn buddies and Barrel racing | Match care requests and guide a rider around the barrels |
+| Music stage and Line dance | Repeat a melody or learn a dance pattern |
+| Community tent | Help neighbours find support and learn about United Way |
+| Carousel and Superwheel | Take a moving 3D ride through the grounds or up above the park |
+| Grandstand | Drive a chuckwagon or light up the evening sky with fireworks |
 
-**Rankings** shows the top ten personal runs today, over seven Calgary calendar days, or all time in this browser. The history starts with this update and retains up to 400 entries including the top ten. The room board is temporary. There is no global leaderboard. If the race service cannot be reached from GitHub, [open the race service directly](https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/?race=1) and enter the same PIN. Local records stay on their original site.
+Each new stop earns one stamp, 10 bonus points and a bonus ticket. Every successful round adds three points and one ticket per objective. The two Grandstand events share one stamp. Each ticket represents 25 cents of pretend pledges. Real donations happen only on the United Way website.
 
-Online races use an external service. Anyone with the PIN can view the room’s generated aliases, teams, distances and coin counts. A random token authorizes each player or host for the life of the tab. Room access expires after 30 minutes. New room creation removes expired records in batches. The service limits implausible scores and locks finished runs, but cannot independently verify gameplay. Use only for friendly competition.
+This is an independent, fictional fair with original characters and a compact layout. Inspiration includes the Calgary Stampede’s [Midway](https://www.calgarystampede.com/stampede/attractions/midway), [music venues](https://www.calgarystampede.com/stampede/music) and [Evening Show](https://www.calgarystampede.com/stampede/shows/evening). Use the official event listings for directions, schedules and tickets.
 
-## Calgary Rail Run · On foot
+## Multiplayer
 
-![Stampede Dash at sunset with Calgary Tower and the midway](Calgary-Start.jpg)
+[Open a challenge](https://emma-amechi.github.io/stampede-dash/?race=1) or [host on a projector](https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/board). Choose a team and create a room. Invite 1–9 more players by QR, link or six-digit PIN. A projector host can start without taking a player slot. **Watch** follows the room from a separate screen. Keep the tab open. Reloading loses your place and host controls.
 
-Jess and Rio meet under Calgary Tower before the race. Watch their conversation or press **Single Player** to start on foot. Follow the gold coins through the midway and downtown, passing Red and Blue Line trains on a fictional three-track course. Each new stretch gets faster until Jess reaches top speed. The game takes inspiration from Calgary landmarks and transit. Never enter real rail tracks.
+After a five-second countdown everyone has three minutes to earn points. Explore independently and share standings about once a second. The last score received before the cutoff counts. Tickets break ties. Identical scores share a rank. The projector displays individual and combined team points.
 
-![A cowboy hat, three tracks and an approaching CTrain on the midway](Rail-Run.jpg)
 
-| Move | Phone | Keyboard |
-| --- | --- | --- |
-| Change one track | Swipe left or right | ← or →, A or D |
-| Jump a low obstacle | Tap or swipe up | ↑, W or Space |
-| Roll under a banner or land early | Swipe down | ↓ or S |
-| Activate the Aurora board | Double tap or use the board button | B |
-| Pause | Tap pause | P or Escape |
+**Rankings** shows the top ten personal visits today, over seven Calgary calendar days, or all time in this browser. The history starts with this update and retains up to 400 entries including the top ten. The room board is temporary. There is no global leaderboard. If the race service cannot be reached from GitHub, [open the race service directly](https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/?race=1) and enter the same PIN. Local records stay on their original site.
 
-### Calgary Passport
-
-Choose **Passport** at the start, pause with **P** during a run, or open the passport from your results. Four challenges track coins, sky rings, total metres and stars. Each stamp introduces one of [United Way of Calgary and Area’s four focus areas](https://calgaryunitedway.org/our-work/). Progress carries across runs and resets at midnight in Calgary. Your four unlockable trail colours stay in this browser while site data is kept. You can switch colours or turn the effect off. The game respects reduced motion settings.
-
-### Sky rings
-
-![A turquoise ring and an approaching Red Line train at the midway](Sky-Rings.jpg)
-
-Turquoise rings float above the coin path. Jump through one just before you reach it. Three consecutive rings power the coin magnet for eight seconds. Missing one breaks the chain and costs no attempt. These bonuses never trigger a donation.
-
-### Challenge a friend
-
-After the third attempt, **Copy challenge** prepares a link with the course number and your distance. Send it yourself to invite someone to beat your run on the same obstacle layout. The link does not include your team or contact information. The distance is an informal target, with no server verification. **Home** returns to fresh courses. Solo scores and passport stamps are local to each browser.
-
-### Land on the roof
-
-![Jess lands on a Blue Line train on the Aurora board](Rooftop.jpg)
-
-Start each run with one Aurora board. Activate it just before a train and jump when the roof prompt appears. For 12 seconds the board boosts jumps and can absorb one collision. Collect three stars to recharge it. Press Down to cut a jump short. You can also switch tracks in midair.
-
-### Recover after a crash
-
-![Jess rolls backward as the track rewinds](Rewind.jpg)
-
-Switch tracks to dodge a train. A gold arrow appears beside Jess when a train blocks her track. Follow it with the arrow keys or a swipe. The sign clears when you switch tracks. Every unprotected crash sends Jess into a backward tumble and rewinds ten metres before the retry screen appears. Reduced motion softens the tumble. You get three attempts per run. Continue after the first two crashes with your coins, stars and three seconds of protection. Play again after the third to start from zero. Collect 20 coins to activate a six-second magnet.
-
-### Ride for United Way
-
-Open **Team & United Way** on the title screen to choose a team or learn about the campaign.
-
-Playing is free. Your score is a pretend pledge. The game awards $0.25 per coin, $5 per star and $1 per full 100 metres. No run triggers a payment. Donations are optional and completed on United Way’s site, where you choose the final amount. The game cannot confirm completed gifts.
-
-### Design references
-
-- [SYBO’s daily Word Hunt](https://sybo.helpshift.com/hc/en/5-subway-surfers/faq/134-word-hunt/?p=web) and [Temple Run 2’s daily challenges](https://templerun2.zendesk.com/hc/en-us/articles/4406644022803-Challenges-menu-v1-81) informed the passport. All four goals can be completed across multiple runs without a daily login streak.
-- [Alto’s Odyssey](https://play.google.com/store/apps/details?id=com.noodlecake.altosodyssey) informed the ring chain. The player can choose to stay on the ground or aim for the bonus.
-- [United Way of Calgary and Area](https://calgaryunitedway.org/our-work/) is the source for the four focus areas. The stamps, colours and prompts are original game features. They do not measure real-world impact.
+Online challenges use an external service. Anyone with the PIN can view the room’s generated aliases, teams, points and tickets. A random token authorizes each player or host for the life of the tab. Room access expires after 30 minutes. New room creation removes expired records in batches. The service limits implausible scores and locks finished runs, but cannot independently verify gameplay. Use only for friendly competition.
 
 ## Separate city exploration
 
@@ -132,7 +97,7 @@ Road data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyrigh
 
 ## Running the game
 
-The playable race is the self-contained [index.html](index.html) at the repository root. Open it in a WebGL browser or serve the repository as a static site. The city simulation has its own entry point in [city.html](city.html). Older release files and build scripts predate Rail Run.
+The playable midway is the self-contained [index.html](index.html) at the repository root. Open it in a WebGL browser or serve the repository as a static site. The city simulation has its own entry point in [city.html](city.html). Older release files and build scripts predate Rail Run.
 
 ## Campaign setup
 
@@ -144,7 +109,7 @@ On the hosted game, the browser sends limited page and button counts to GoatCoun
 
 - Play through [the HTTPS site](https://emma-amechi.github.io/stampede-dash/). Check that the donation page is on [calgaryunitedway.org](https://calgaryunitedway.org/donate/) before providing payment information. The game has no payment form.
 - The campaign form prepares a draft in memory after consent. You choose whether to open your email app and send it. Avoid entering sensitive information. The recipient and subject are fixed.
-- Local scores, unlocks, team totals and shared challenge targets are for friendly competition. Do not use them to award prizes, issue tax receipts or record actual gifts. The browser validates saved data but the player controls their own device.
+- Local scores, unlocks, team totals and room rankings are for friendly competition. Do not use them to award prizes, issue tax receipts or record actual gifts. The browser validates saved data but the player controls their own device.
 - The public game uses a hash-based Content Security Policy for scripts. It blocks embedded frames, plug-ins, form submissions and unlisted scripts. Inline styling remains enabled for the game interface. Each page uses a no-referrer policy and isolates new external tabs.
 - The page policy cannot control which sites frame this game. For deployments with control of HTTP headers, configure a suitable CSP frame-ancestors policy after checking any approved showcase embeds. For example, use frame-ancestors 'none' for a standalone site. Check HTTPS enforcement, hosting permissions and account security separately.
 
