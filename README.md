@@ -5,11 +5,11 @@ Built with GPT-6.3 Astra (Medium)
 
 [**Play Stampede Dash**](https://emma-amechi.github.io/stampede-dash/) · [Give to United Way of Calgary and Area](https://calgaryunitedway.org/donate/)
 
-## Calgary Rail Run
+## Calgary Rail Run · On foot
 
 ![Stampede Dash at sunset with Calgary Tower and the midway](Calgary-Start.jpg)
 
-Tap **Play** to start galloping. Follow the gold coins through the midway and downtown, passing Red and Blue Line trains on a fictional three-track course. Each new stretch gets faster until the horse reaches top speed. The game takes inspiration from Calgary landmarks and transit. Never enter real rail tracks.
+Jess and Rio meet under Calgary Tower before the race. Watch their conversation or press **Run** to start on foot. Follow the gold coins through the midway and downtown, passing Red and Blue Line trains on a fictional three-track course. Each new stretch gets faster until Jess reaches top speed. The game takes inspiration from Calgary landmarks and transit. Never enter real rail tracks.
 
 ![A cowboy hat, three tracks and an approaching CTrain on the midway](Rail-Run.jpg)
 
@@ -17,16 +17,27 @@ Tap **Play** to start galloping. Follow the gold coins through the midway and do
 | --- | --- | --- |
 | Change one track | Swipe left or right | ← or →, A or D |
 | Jump a low obstacle | Tap or swipe up | ↑, W or Space |
-| Duck under a banner or land early | Swipe down | ↓ or S |
+| Roll under a banner or land early | Swipe down | ↓ or S |
+| Activate the Aurora board | Double tap or use the board button | B |
 | Pause | Tap pause | P or Escape |
 
-Switch tracks to dodge a train. A hit pushes you back six metres. You get three attempts per run. Continue after the first two crashes with your coins, stars and three seconds of protection. Play again after the third to start from zero. Collect 20 coins to activate a six-second magnet.
+### Land on the roof
+
+![Jess lands on a Blue Line train on the Aurora board](Rooftop.jpg)
+
+Start each run with one Aurora board. Activate it just before a train and jump when the roof prompt appears. For 12 seconds the board boosts jumps and can absorb one collision. Collect three stars to recharge it. Press Down to cut a jump short. You can also switch tracks in midair.
+
+### Recover after a crash
+
+![Jess rolls backward as the track rewinds](Rewind.jpg)
+
+Switch tracks to dodge a train. The four arrow buttons stay on screen. Prompts call out a move as a hazard approaches. Every unprotected crash sends Jess into a backward tumble and rewinds ten metres before the retry screen appears. Reduced motion softens the tumble. You get three attempts per run. Continue after the first two crashes with your coins, stars and three seconds of protection. Play again after the third to start from zero. Collect 20 coins to activate a six-second magnet.
 
 ### Ride for United Way
 
 Open **Team & United Way** on the title screen to choose a team or learn about the campaign.
 
-Playing is free. Your score is a pretend pledge. The game awards $0.25 per coin, $5 per star and $1 per full 100 metres. No ride triggers a payment. Donations are optional and completed on United Way’s site, where you choose the final amount. The game cannot confirm completed gifts.
+Playing is free. Your score is a pretend pledge. The game awards $0.25 per coin, $5 per star and $1 per full 100 metres. No run triggers a payment. Donations are optional and completed on United Way’s site, where you choose the final amount. The game cannot confirm completed gifts.
 
 ## Separate city exploration
 
