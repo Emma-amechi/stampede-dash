@@ -4973,7 +4973,7 @@ district.engine=(()=>{
   });
   // Clone the articulated pony but leave the rider behind. Each pursuer has its own gait.
   detailActor(false);
-  herd=[-1,1].map((side,i)=>{
+  herd=[].map((side,i)=>{
    const root=group(scene),h=horse.clone(),parts=new Map();
    function pair(a,b){parts.set(a,b);a.children.forEach((v,n)=>pair(v,b.children[n]))}
    pair(horse,h);root.add(h);parts.get(rider).visible=false;h.scale.setScalar(.94);
