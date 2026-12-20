@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stampede Dash · Astra Edition 5.2 · Calgary</title>
+<title>Stampede Dash · Astra Edition 5.3 · Calgary</title>
 <meta name="theme-color" content="#171731">
 <meta name="description" content="Gallop through Calgary, dodge traffic and ride for your team. Play for pretend points and support United Way of Calgary and Area with an optional real gift.">
 <meta name="author" content="Emmanuel Amaechi">
@@ -460,6 +460,14 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 #city .meter{height:16px;background:linear-gradient(90deg,#bb593a,#f1b426 40%,#76ebc3 40%,#76ebc3 60%,#f1b426 60%,#bb593a);border-radius:9px;margin:12px 3px}
 #needle{display:block;background:white;width:5px;height:22px;position:relative;top:-3px;box-shadow:0 0 5px #111}
 #city #flat{object-fit:contain;position:absolute;width:100%;height:100%;background:#091923}
+#city.checking :is(#cityFoot,#cityHeader,#prize){display:none}
+#city #curb{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:96vw;text-align:center;padding:10px 12px;box-sizing:border-box}
+#curb div{display:flex;gap:5px;justify-content:center;margin-top:7px}
+#city #curb button{min-height:42px;padding:8px 12px}
+#city #curb [aria-pressed=true]{background:#245775;border-color:#8dead7}
+#curb b{display:block;font-size:16px}
+@media(max-width:580px){#city #curb button{font-size:12px;padding:5px 7px}#city #curb{padding:9px 6px}#curb .sub{display:none}}
+@media(max-height:460px){#curb .sub{display:none}#city #curb{padding:5px;bottom:4px}}
 #city [hidden]{display:none!important}
 @media(max-width:760px){
  #city .mapGrid{display:block}#city #list{max-height:none;margin-top:8px}
@@ -518,6 +526,10 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 <div id="corner"><button id="radar" data-do="map" aria-label="Open street map"><canvas id="mini" width="360" height="238"></canvas></button><button data-do="map">Map &amp; places</button><button class="mint visitBtn" data-do="visitUW">Visit United Way</button></div></div>
 <span id="prize" aria-live="polite"></span><section id="impact" hidden><section class="glass" id="challenge" role="dialog" aria-label="United Way challenge"></section></section>
 <div id="cityFoot"><div id="dpad"><button class="gold" data-do="go" aria-label="Forward">↑</button><button data-do="left" aria-label="Turn left">↶</button><button data-do="back" aria-label="Turn around">↓</button><button data-do="right" aria-label="Turn right">↷</button></div><div id="context"></div></div>
+<section id="curb" class="glass" aria-label="Check the crossing" hidden>
+<b id="curbTitle" aria-live="polite"></b><span class="sub">Use ← and → to look both ways. Press Space to cross or Esc to turn back.</span>
+<div><button data-do="lookL">← Left</button><button data-do="ahead">Ahead</button><button data-do="lookR">Right →</button><button class="gold" data-do="cross">Cross</button><button data-do="retreat">Back</button></div>
+</section>
 <section id="citySheet" class="glass" hidden></section>
 <section id="atlas" hidden aria-label="Downtown map">
 <div class="glass">
@@ -1218,13 +1230,26 @@ function heading(){return D.here.links[D.dir]}
 D.mode='Horse';D.weather='Dry';D.live=false;D.hour=12;D.clock='';D.conditions='';D.auto=true;
 function modeName(){return D.walk?'Walk':D.mode}
 D.onFoot=()=>D.walk||D.mode==='Horse';
+const shopX=[...new Set(places.map(p=>p.node.X))].sort((a,b)=>a-b);
+const shopZ=[...new Set(places.map(p=>p.node.Z))].sort((a,b)=>a-b);
 D.placeOnStreet=(x=D.x,z=D.z,a=D.yaw*Math.PI/2)=>{
  if(!D.onFoot())return {x:x+2.68*Math.cos(a),z:z+2.68*Math.sin(a)};
  // A corner belongs to both sidewalks. Turning at a stop never swings through traffic.
  const pathCoord=(v,axis,w)=>{
   let i=1;while(i<axis.length-1&&v>axis[i])i++;
   const lo=axis[i-1],hi=axis[i],end=hi+(i===axis.length-1?-w:w);
-  return lo+w+(v-lo)*(end-lo-w)/(hi-lo)
+  // Interpolate between curb corners and shop entrances on this block.
+  const span=hi-lo;
+  if(v===hi)return end;
+  const anchors=axis===xx?shopX:shopZ;
+  let left=lo,l=lo+w;
+  for(const u of anchors){
+   if(u<=lo||u>=hi)continue;
+   const pos=lo+w+1.2+(u-lo)*(span-2*w-2.4)/span;
+   if(v<=u)return l+(v-left)*(pos-l)/(u-left);
+   left=u;l=pos
+  }
+  return l+(v-left)*(end-l)/(hi-left)
  };
  return {x:pathCoord(x,xx,6.6),z:pathCoord(z,[0,38,76,114,152,190],7)}
 };
@@ -1241,8 +1266,59 @@ D.crossings=[0,1,2,3,5].map((row,i)=>({row,x:xx[[4,5,6,6,7][i]]+7.32,z:row*38-7,
 const laneTimes=new Map();
 D.laneTimes=laneTimes;
 function railX(v,t){return ((v.offset+v.dir*t*10)%576+576)%576-56}
+let approved=null;
+const curb=$('curb');
+function checkCurb(name){
+ D.checking=true;D.moving=false;hold=false;D.look=0;
+ ui.classList.add('checking');curb.hidden=false;
+ put('curbTitle','Look both ways · '+name);
+ aim(0)
+}
+function aim(n){
+ D.look=n;
+ for(const [i,k] of ['lookL','ahead','lookR'].entries())curb.querySelector('[data-do="'+k+'"]').setAttribute('aria-pressed',String(n===i-1))
+}
+function curbAction(k){
+ if(k==='lookL'||k==='lookR'||k==='ahead'){aim(k==='lookL'?-1:k==='lookR'?1:0);return}
+ if(k!=='cross'&&k!=='retreat')return;
+ D.checking=false;D.look=0;hold=false;curb.hidden=true;ui.classList.remove('checking');
+ if(k==='cross'){approved=D.net?R.route[0]:next;D.moving=true;return}
+ if(D.net){
+  const rev=R.route[0].v.out.find(t=>t.v===R.here&&t.e===R.route[0].e);
+  R.route=[];if(rev&&Math.hypot(R.x-R.here.x,R.z-R.here.z)>.01){chooseTurn(rev);R.route=[rev];approved=rev}
+  roadInfo()
+ }else{
+  journey=[];dest=null;D.arrivalDir=null;D.dir=(D.dir+2)%4;
+  next=Math.hypot(D.x-D.here.X,D.z-D.here.Z)>.01?D.here:null;
+  approved=next;D.moving=!!next;info()
+ }
+}
+function coreCurb(travel=0){
+ if(!next||!D.onFoot()||approved===next||D.room||Math.abs(Math.sin((D.dir-D.yaw)*Math.PI/4))>.001)return;
+ const vertical=D.dir%2===0,axis=vertical?'z':'x',sign=vertical?dz[D.dir]:dx[D.dir];
+ const from=D.position()[axis],to=D.placeOnStreet(next.X,next.Z)[axis];
+ for(const [i,c] of (vertical?[0,38,76,114,152,190]:xx).entries()){
+  const gap=(c-from)*sign;
+  if(gap<=0||(to-c)*sign<=0)continue;
+  const margin=vertical?7:6.6;
+  if(gap>margin+.001&&travel>0){
+   const sample=t=>D.placeOnStreet(D.x+t*dx[D.dir],D.z+t*dz[D.dir])[axis];
+   if((c-sample(travel))*sign>margin)continue;
+   // Stop at the curb even on a fast frame or a short block.
+   let left=0,right=travel;
+   for(let j=0;j<15;j++){
+    const mid=(left+right)/2;
+    if((c-sample(mid))*sign>margin)left=mid;else right=mid
+   }
+   D.x+=left*dx[D.dir];D.z+=left*dz[D.dir]
+  }else if(gap>margin+.001)continue;
+  {
+   checkCurb(vertical?(i===3?'7 Avenue · CTrain tracks':av(i,D.here.x)):stations[i]);return
+  }
+ }
+}
 function crossingTick(dt){
- const p=D.placeOnStreet(),foot=D.onFoot(),active=next&&!D.room;
+ const p=D.placeOnStreet(),foot=D.onFoot(),active=next&&!D.room&&!D.checking;
  D.waiting='';
  const requests=[];
  for(const h of D.crossings){
@@ -1309,7 +1385,7 @@ D.reportWait=msg=>{
 function setMode(n){D.walk=n==='Walk';D.mode=n;info()}
 function tripSpeed(){return (D.net?1.6:1)*( D.walk?(boost>0?10:6):D.mode==='Horse'?20:D.mode==='Taxi'?30:34)}
 function selectMode(){
- show('directory','How will you travel?','<p>Walk or ride your horse on the sidewalk. Cars and taxis use the road and brake for people crossing. Pick a destination on the map to travel automatically.</p><div class="rowx">'+['Walk','Horse','Car','Taxi'].map((m,i)=>btn('ride'+i,m===modeName()?m+' ✓':m,m===modeName()?'mint':'')).join('')+'</div>')
+ show('directory','How will you travel?','<p>Walk or ride your horse on the sidewalk. Look left and right at the curb, then choose Cross. Cars and taxis use the road and brake for people crossing. Pick a destination on the map to travel automatically.</p><div class="rowx">'+['Walk','Horse','Car','Taxi'].map((m,i)=>btn('ride'+i,m===modeName()?m+' ✓':m,m===modeName()?'mint':'')).join('')+'</div>')
 }
 let nextClock=-1,liveCondition='',temp='',weatherStamp=0;
 function localTime(){
@@ -1507,7 +1583,7 @@ function updateVisitors(dt){
   return d>2.7&&d<7.6&&Math.abs(a*dz-b*dx)<3.1
  };
  const foot=D.onFoot();
- if(foot)crowd.push(at);
+ if(foot&&!D.checking)crowd.push(at);
  for(const {v,e,dx,dz,dir} of cars){
   const start=dir===1?e.a:e.b,fx=dx*dir,fz=dz*dir;
   const x=start.x-fz*2.85,z=start.z+fx*2.85;
@@ -1520,12 +1596,27 @@ function updateVisitors(dt){
  return wait
 }
 function updateRoad(dt){
- if(updateVisitors(dt)){D.moving=false;return}
+ if(updateVisitors(dt)||D.checking){D.moving=false;return}
  let step=R.route[0],turn=norm(R.heading-R.a);R.a+=Math.sign(turn)*Math.min(Math.abs(turn),dt*5);
  D.moving=!!step;if(!step||Math.abs(turn)>.08)return;
  let dx=step.v.x-R.x,dz=step.v.z-R.z,l=Math.hypot(dx,dz),speed=dt*tripSpeed();
+ if(D.onFoot()&&step!==approved){
+  const at=D.position(),fx=Math.sin(step.ang),fz=-Math.cos(step.ang);
+  for(const other of step.v.out){
+   if(other.e===step.e)continue;
+   const ex=Math.sin(other.ang),ez=-Math.cos(other.ang),det=fx*ez-fz*ex;
+   if(Math.abs(det)<.35)continue;
+   const tx=step.v.x-at.x,tz=step.v.z-at.z;
+   const along=(tx*ez-tz*ex)/det,across=(tx*fz-tz*fx)/det;
+   if(across>=0&&across<=other.e.len&&along>=0&&along<=l+.1&&(along-speed)*Math.abs(det)<=(other.e.name==='Service lane'?3.6:6.95)){
+    const delta=Math.max(0,along-(other.e.name==='Service lane'?3.6:6.95)/Math.abs(det));
+    R.x+=delta*fx;R.z+=delta*fz;
+    checkCurb(other.e.name);return
+   }
+  }
+ }
  if(l>speed){R.x+=dx/l*speed;R.z+=dz/l*speed;return}
- R.here=step.v;R.x=R.here.x;R.z=R.here.z;R.route.shift();
+ R.here=step.v;R.x=R.here.x;R.z=R.here.z;R.route.shift();approved=null;
  if(step.e.len>8)award('street'+step.e.id,10);
  const choices=R.here.out.filter(t=>t.v!==step.u).sort((a,b)=>Math.abs(norm(a.ang-step.ang))-Math.abs(norm(b.ang-step.ang)));
  chooseTurn(R.route[0]||choices[0]||R.here.out[0]);
@@ -1700,6 +1791,7 @@ function tourAction(k){
  return true
 }
 function action(k){
+ if(D.checking)return curbAction(k);
  if(D.schoolView&&k!=='school'){D.schoolView=false;info()}
  if(k==="visitUW")rp.hidden=true;
  if(lifeAction(k)||roadAction(k))return;
@@ -1757,6 +1849,11 @@ addEventListener('keyup',e=>{if(['w','arrowup'].includes(e.key.toLowerCase()))ho
 addEventListener('keydown',e=>{
  if(!D.active||$('settings').open||e.code==='KeyF'||e.code==='KeyG')return;
  e.stopImmediatePropagation();let key=e.key.toLowerCase();
+ if(D.checking){
+  e.preventDefault();if(e.repeat)return;
+  const cmd=({arrowleft:'lookL',a:'lookL',arrowright:'lookR',d:'lookR',arrowup:'ahead',w:'ahead',' ':'cross',escape:'retreat',arrowdown:'retreat',enter:e.target.closest('button[data-do]')?.dataset.do})[key];
+  if(cmd)curbAction(cmd);return
+ }
  if(!rp.hidden){if(key==='escape')rp.hidden=true;return}
  if(!impact.hidden){if(key==='escape')impact.hidden=true;return}
  if(key==='escape'){e.preventDefault();action(!atlas.hidden?'closeMap':D.room?'leave':'map');return}
@@ -1769,7 +1866,8 @@ function update(dt){
  if(!rp.hidden||!impact.hidden||!atlas.hidden||D.room==='directory')return;
  D.time+=dt;if(D.time>=nextClock){localTime();nextClock=D.time+10}
  if(D.net&&!D.room){if(boost>0)boost-=dt;updateRoad(dt);return}
- crossingTick(dt);transitTick();
+ if(!D.checking)coreCurb();
+ crossingTick(dt);transitTick();if(D.checking)return;
  if(D.room==='uwLift'){
    travelling-=dt;const progress=Math.min(1,1-travelling/1.9);
    $('uwProgress').value=progress;put('uwFloor','Floor '+Math.round(fromFloor+(toFloor-fromFloor)*progress));
@@ -1794,13 +1892,15 @@ function update(dt){
  const turn=((D.dir-D.yaw+6)%4+4)%4-2;
  D.yaw+=Math.sign(turn)*Math.min(Math.abs(turn),dt*3.8);
  D.yaw=(D.yaw+4)%4;
- if(next&&!D.waiting&&Math.abs(turn)<.1){
+ if(next&&!D.waiting&&Math.abs(turn)<.0001){
+   coreCurb();if(D.checking)return;
    let x=next.X-D.x,z=next.Z-D.z,d=Math.hypot(x,z),travel=dt*tripSpeed();
+   coreCurb(Math.min(d,travel));if(D.checking)return;
    if(d-travel<=Math.hypot(next.X-D.here.X,next.Z-D.here.Z)/2){
     const c=D.coins.find(c=>!c.taken&&((c.a===D.here&&c.b===next)||(c.b===D.here&&c.a===next)));
     if(c){c.taken=true;award('coin'+c.i,10)}
    }
-   if(d<=travel){D.here=next;D.x=next.X;D.z=next.Z;D.moving=false;next=null;
+   if(d<=travel){approved=null;D.here=next;D.x=next.X;D.z=next.Z;D.moving=false;next=null;
     if(journey.length)move();else{let arrived=!!dest;dest=null;if(D.arrivalDir!=null){D.dir=D.arrivalDir;D.arrivalDir=null}if(hold&&!arrived&&heading())move();else info()}
    }else{D.x+=travel*x/d;D.z+=travel*z/d}
  }
@@ -4165,6 +4265,7 @@ district.engine=(()=>{
   }
   for(const {obj,c} of coins){
    obj.visible=!c.taken&&Math.hypot(c.x-D.x,c.z-D.z)<46;
+   if(D.checking)obj.visible=false;
    if(obj.visible){const q=D.placeOnStreet(c.x,c.z,c.a.X===c.b.X?(Math.cos(a)<0?pi:0):(Math.sin(a)<0?-pi/2:pi/2));obj.position.set(q.x,1.32+.13*Math.sin(D.time*3+c.i),q.z);obj.rotation.y=D.time*2+c.i}
   }
  }
@@ -4518,7 +4619,7 @@ district.engine=(()=>{
   }
   visitors(r);
   for(let i=0;i<nextMarkers.length;i++){
-   let s=r.route[i]||(!i?r.chosen:null),m=nextMarkers[i];m.visible=!!s&&s.e.len>8&&Math.hypot(s.v.x-r.x,s.v.z-r.z)<68;
+   let s=r.route[i]||(!i?r.chosen:null),m=nextMarkers[i];m.visible=!D.checking&&!!s&&s.e.len>8&&Math.hypot(s.v.x-r.x,s.v.z-r.z)<68;
    if(m.visible){const w=(D.onFoot()?6.65*r.side:2.68)*(s.e.name==='Service lane'?.5:1);m.position.set(s.v.x+w*cos(s.ang),1.3,s.v.z+w*sin(s.ang));m.rotation.y=D.time*2}
   }
  }
@@ -4653,7 +4754,14 @@ district.engine=(()=>{
   walker.rotation.y=room?0:-a;
   walker.position.set(0,D.squat?-.46*sin(pi*D.squat/.74):!room&&!D.net?.116:0,room?1.7:0);
   for(let {m,sign} of strides)m.rotation.x=sign*(room?0:D.moving?.51*sin(D.time*10):0)+(D.squat?.7*sin(pi*D.squat/.74):0);
-  const fov=room?wide?53:70:wide?61:76;
+  if(D.checking){
+   player.visible=walker.visible=hoofShade.visible=false;
+   const az=a+D.look*1.24,h=walking?2.4:3.15;
+   const lead=D.look?1.91:.48;
+   camera.position.set(sin(a)*lead,h,-cos(a)*lead);
+   camera.lookAt(sin(a)*lead+sin(az)*11,h-(D.look?1.95:3.45),-cos(a)*lead-cos(az)*11)
+  }
+  const fov=D.checking?(wide?73:91):room?wide?53:70:wide?61:76;
   if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
  }
  return {start(){city();isMenu=false;world.visible=false;titleScene.visible=false;resetVisuals();stepCity(0);last=performance.now()},step:stepCity}
