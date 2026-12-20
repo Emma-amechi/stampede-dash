@@ -5,25 +5,49 @@ Built with GPT-6.3 Astra (Medium)
 
 [**Play Stampede Dash**](https://emma-amechi.github.io/stampede-dash/) · [Give to United Way of Calgary and Area](https://calgaryunitedway.org/donate/)
 
-## A day on the Stampede grounds
+## Enter Stampede Park
 
-Pick **Single Player** for an untimed visit. Walk with the joystick, WASD or arrow keys. Tap a visitor to chat, tap a booth, or select **Grounds** to travel directly to any of the 12 stops. Use **E** to visit the nearest stop and **M** for the directory. Choose **Finish → End visit** to save a personal score.
+<img src="Stampede-Park.png" width="300" alt="Entrance, park map, wallet and joystick on a phone">
 
-![A sunset stroll along the Stampede Dash midway](Stampede-Midway.png)
+Choose **Single Player** for an untimed visit or **Multiplayer** for a three-minute points challenge. Start at the south gate with 12 game credits. Drag the gold joystick or use WASD or the arrow keys. The blue dot tracks your position. Tap people nearby to chat.
+
+**Park map** opens 21 destinations. Tap a number or a name to watch your character walk there. A yellow line shows your route. Steer manually to take over. Follow the crossings between the midway, the Big Four and BMO Centre on one side, and Agriculture Trail and Community Park East on the other. Try the Skyride to cross the grounds from above.
+
+**Food & shops** filters the map. At a counter, choose Buy, then open your bag. Eat a snack for 25 seconds of faster walking or tap a visitor to share your first snack. Buy food from three different vendors in one visit to earn six extra credits. Visit Stampede Market to change your hat band. Credits, items and stamps reset each visit. Choose **Finish → End visit** to record the score.
+
+| Vendor | In-game purchase | Credits |
+| --- | --- | ---: |
+| The Poutine King | Amsterdam Cone Fries | 4 |
+| Cin City Donuts & Lemon Heaven Beverages | 24k Matcha Minis | 3 |
+| The Burger Joint | Area 51 Taco Burger | 5 |
+| The Little Donut Bakery | Brownie Cake Donuts | 3 |
+| KACHI KACHI WORLD | California Inari Sushi | 4 |
+| The Ag Grill | Bison Burger | 5 |
+| Stampede Market | Western hat band | 6 |
+
+Prices are invented for gameplay. There are no real orders or charges. Purchases never change the United Way pledge total. The game is independent of the listed vendors and the Calgary Stampede.
+
+![Shopping on the west side of the midway](Stampede-Midway.png)
+
+## Games and rides
 
 | Stop | What you can do |
 | --- | --- |
 | Mini donuts and Pancake grill | Serve orders and time your flips |
 | Balloon pop and Ring toss | Pop moving targets and land rings |
-| Barn buddies and Barrel racing | Match care requests and guide a rider around the barrels |
-| Music stage and Line dance | Repeat a melody or learn a dance pattern |
+| Agriculture Building and Nutrien Western Event Centre | Match care requests and guide a rider around the barrels |
+| Coca-Cola Stage and Big Four Roadhouse | Repeat a melody or learn a dance pattern |
 | Community tent | Help neighbours find support and learn about United Way |
 | Carousel and Superwheel | Take a moving 3D ride through the grounds or up above the park |
-| Grandstand | Drive a chuckwagon or light up the evening sky with fireworks |
+| GMC Stadium | Drive a chuckwagon or light up the evening sky with fireworks |
 
-Each new stop earns one stamp, 10 bonus points and a bonus ticket. Every successful round adds three points and one ticket per objective. The two Grandstand events share one stamp. Each ticket represents 25 cents of pretend pledges. Real donations happen only on the United Way website.
+Each of the 12 activity stops awards one stamp, 10 bonus points and a bonus ticket. Every successful round adds three points and one ticket per objective. The two GMC Stadium events share one stamp. Activities also replenish your game credits. Each ticket represents 25 cents of pretend pledges. Real donations happen only on the United Way website.
 
 This is an independent, fictional fair with original characters and a compact layout. Inspiration includes the Calgary Stampede’s [Midway](https://www.calgarystampede.com/stampede/attractions/midway), [music venues](https://www.calgarystampede.com/stampede/music) and [Evening Show](https://www.calgarystampede.com/stampede/shows/evening). Use the official event listings for directions, schedules and tickets.
+
+### Calgary references
+
+The 3D park compresses real places into a fictional layout. Our reference material includes the [2026 year-round park map](https://cdn.craft.cloud/284c7dbf-9389-4754-b7ea-50312329b835/assets/images/Year-Round-Map_Parking_Apr-23-2026.pdf), [new midway foods](https://www.calgarystampede.com/new-midway-food), [participating vendors](https://www.calgarystampede.com/midnight-twilight-offer-vendors), [The Ag Grill](https://www.calgarystampede.com/ag-grill), [Stampede Market](https://www.calgarystampede.com/stampede/attractions/market) and [Community Park East](https://venues.calgarystampede.com/event-spaces/community-park-east). The Elbow River Camp stop offers a short introduction and a link to the official guide.
 
 ## Multiplayer
 
