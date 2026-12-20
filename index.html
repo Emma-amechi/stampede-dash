@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stampede Dash · Astra Edition 5.4 · Calgary</title>
+<title>Stampede Dash · Astra Edition 5.5 · Calgary</title>
 <meta name="theme-color" content="#171731">
 <meta name="description" content="Gallop through Calgary, dodge traffic and ride for your team. Play for pretend points and support United Way of Calgary and Area with an optional real gift.">
 <meta name="author" content="Emmanuel Amaechi">
@@ -468,6 +468,15 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 #curb b{display:block;font-size:16px}
 @media(max-width:580px){#city #curb button{font-size:12px;padding:5px 7px}#city #curb{padding:9px 6px}#curb .sub{display:none}}
 @media(max-height:460px){#curb .sub{display:none}#city #curb{padding:5px;bottom:4px}}
+#raceMode{display:flex;gap:5px;background:#060f1c;border:1px solid #ffffff2b;border-radius:15px;padding:4px;margin:10px auto 5px}
+#raceMode button{flex:1;min-height:44px;cursor:pointer;border:0;background:transparent;color:#bfd2df;font:700 15px system-ui;border-radius:11px;padding:6px}
+#raceMode [aria-pressed=true]{color:#092537;background:linear-gradient(105deg,#56e2d6,#bbf5b4);box-shadow:0 1px 12px #41bcb533}
+#rushHint{color:#a6f2dc;line-height:1.4;font-weight:600}
+#hud #charge{margin-top:6px;border-top:1px solid #ffffff30;padding-top:5px;color:#a4ffed;font:700 12px system-ui}
+#charge i{display:block;background:#45637780;height:5px;border-radius:7px;overflow:hidden;margin-top:4px}
+#charge b{display:block;height:100%;background:linear-gradient(90deg,#49e8dc,#ffdf62);transform-origin:left}
+#hud #charge.active{color:#ffdc6f}
+#hud #charge.active b{background:#ffe16e}
 #city [hidden]{display:none!important}
 @media(max-width:760px){
  #city .mapGrid{display:block}#city #list{max-height:none;margin-top:8px}
@@ -551,7 +560,7 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 <canvas id="c" tabindex="-1" aria-label="Game view"></canvas>
 
 <div id="hud" hidden>
-  <div class="pill"><div class="big" id="raised">$0.00</div><div class="small" id="dist">0 m · Midway</div><div class="small" id="attempts">Attempt 1 of 3</div><div class="routeLine" aria-hidden="true"><i id="routeFill"></i></div></div>
+  <div class="pill"><div class="big" id="raised">$0.00</div><div class="small" id="dist">0 m · Midway</div><div class="small" id="attempts">Attempt 1 of 3</div><div class="routeLine" aria-hidden="true"><i id="routeFill"></i></div><div id="charge" hidden><span id="powerText"></span><i><b id="powerFill"></b></i></div></div>
   <div class="pill" id="goal"><div class="small" id="teamLbl">Team</div><div class="bar"><i id="goalBar"></i></div><div class="small" id="goalTxt"></div><div class="small streak" id="streak"></div></div>
 </div>
 
@@ -701,6 +710,8 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
     <p class="tag">Race across Calgary for your team. Coins earn pretend pledges. Real gifts support United Way of Calgary and Area.</p>
     <label class="small" id="nickLbl" for="nick">Rider name (shown to other players: use a first name or nickname)</label>
     <input id="nick" maxlength="20" placeholder="Anonymous rider" autocomplete="nickname">
+    <div id="raceMode" role="group" aria-label="Race mode"><button id="classic" aria-pressed="true">Classic</button><button id="raceRush" aria-pressed="false">✦ Aurora Rush</button></div>
+    <div class="small" id="rushHint" hidden>Follow the gold trail. Collect 20 coins to pull in coins from all three lanes for 6 seconds. Keep dodging!</div>
     <div class="small">Pick your team</div>
     <div class="teams" id="teams"></div>
     <div class="keys">
@@ -3397,11 +3408,88 @@ const TEMPS = { clear: -6, snow: -18, chinook: 11 };
 // ---------- state ----------
 let S = {};
 const AHEAD = 150, STEP = 3;
+let rushMode=location.hash==='#rush';
+function selectRace(on){
+ rushMode=on;$('classic').setAttribute('aria-pressed',String(!on));$('raceRush').setAttribute('aria-pressed',String(on));
+ $('rushHint').hidden=!on;$('play').textContent=on?'Ride Aurora Rush':'Ride!'
+}
+$('classic').onclick=()=>selectRace(false);$('raceRush').onclick=()=>selectRace(true);selectRace(rushMode);
+// Painted lane markers are instanced so their cost stays fixed across long runs.
+function paintLane(color,symbol){
+ const map=canvasTex(128,192,c=>{
+  c.lineJoin='round';c.lineCap='round';
+  for(const [ink,w] of [['#092036',25],[color,13]]){
+   c.lineWidth=w;c.strokeStyle=ink;c.beginPath();
+   for(const y of [58,130]){
+    if(symbol==='x'){c.moveTo(38,y-22);c.lineTo(90,y+22);c.moveTo(90,y-22);c.lineTo(38,y+22)}
+    else{const d=symbol==='down'?-1:1;c.moveTo(22,y+18*d);c.lineTo(64,y-18*d);c.lineTo(106,y+18*d)}
+   }c.stroke()
+  }
+ });
+ const batch=new T.InstancedMesh(panel,texMat(map,true,{transparent:true,depthWrite:false}),32);
+ batch.frustumCulled=false;batch.visible=false;world.add(batch);return batch
+}
+const lanePaint=[paintLane('#ffda4a','up'),paintLane('#5affe2','down'),paintLane('#ff694b','x')];
+const pullHalo=group(world);
+for(let i=0;i<3;i++){
+ const ring=new T.Mesh(new T.TorusGeometry(1,.027,6,56,pi*1.54),new T.MeshBasicMaterial({color:[0x64fcea,0xffdf74,0x82ddff][i],transparent:true,opacity:.85,depthWrite:false}));
+ pullHalo.add(ring)
+}
+pullHalo.visible=false;
+function rushArt(){
+ const active=S.rush&&!reel&&!S.dead;
+ for(const b of lanePaint){b.count=0;b.visible=false}
+ pullHalo.visible=active&&S.magnet>0;
+ if(!active)return;
+ if(pullHalo.visible){
+  pullHalo.position.set(S.x,S.y+.16,0);
+  pullHalo.children.forEach((ring,i)=>{
+   ring.rotation.set(-pi/2,0,i*2.09+(reduce.matches?0:S.t*2.8));
+   ring.position.y=.08*i;ring.scale.setScalar(1.02+i*.18)
+  })
+ }
+ unitDummy.rotation.set(-pi/2,0,0);unitDummy.scale.set(1.59,3.1,1);
+ for(const t of things){
+  const z=t.mesh.position.z+t.half+2.3;
+  if(t.type==='coin'||t.type==='star'||z< -54||z>2)continue;
+  const b=lanePaint[hurdle(t)?0:t.type==='roadwork'||t.type==='banner'?1:2];
+  unitDummy.position.set(t.mesh.position.x,.065,z);unitDummy.updateMatrix();b.setMatrixAt(b.count++,unitDummy.matrix)
+ }
+ unitDummy.rotation.set(0,0,0);
+ for(const b of lanePaint)if(b.count){b.visible=true;b.instanceMatrix.needsUpdate=true}
+}
+// Every obstacle row has a clear route at most one lane away from the previous one.
+function rushRow(z){
+ const n=S.row++,at=S.dist-z,city=zoneAt(at)==='downtown',bridge=city&&at%ZONE_LEN>=RIVER_FROM-10;
+ const last=S.path;
+ if(n>1&&n%4!==1)S.path=last===1?(Math.random()<.5?0:2):1;
+ const open=S.path;
+ if(n>0){
+  const types=bridge?['cones','barrier']:city?['taxi','bus','pickup','roadwork','barrier','car']:['bale','banner','barrels','cones'];
+  for(let l=0;l<3;l++)if(l!==open){
+   if(n<3&&l!==last&&l!==(n===1?0:2))continue;
+   const type=n===1?'bale':n===2?'banner':types[Math.floor(Math.random()*types.length)];
+   spawn(type,l,z)
+  }
+ }
+ for(let j=0;j<7;j++){
+  spawn('coin',open,z+5.4-1.8*j);
+  const t=things[things.length-1];t.mesh.position.y=.99+.26*Math.sin(j*pi/6)
+ }
+ if(n%5===4)spawn('star',open,z-7.7)
+}
 function reset() {
   for (const t of things) recycle(t); things.length = 0;
   for (const o of scen) world.remove(o); scen.length = 0;
   S = { attempt:1,shield:0,run: false, dead: false, t: 0, speed: 16, dist: 0, coins: 0, stars: 0, lane: 1, x: 0, y: 0, vy: 0, duck: 0, nextSpawn: -30, genD: -12, gi: 0, bnext: { '-1': 0, '1': 0 }, nextBig: -60, bigI: 0, zone: 'midway', zoneMix: 0, street: '', streak: 0, count: 0, slowmo: 0, shake: 0, kick: 0, deadSp: 0, weather: 'clear', snowMix: 0, chinookMix: 0, temp: TEMPS.clear, trainT: 3 };
+  Object.assign(S,{rush:rushMode,magnet:0,charge:0,row:0,path:1});
+  pullHalo.visible=false;for(const b of lanePaint)b.visible=false;
   resetVisuals();generate();
+  if(S.rush){
+   S.nextSpawn=-21;
+   while(S.nextSpawn>=-130){rushRow(S.nextSpawn);S.nextSpawn-=21}
+   player.position.set(0,0,0);horse.rotation.set(0,0,0);return
+  }
   for (let z = -60; z > -130; z -= 14) pattern(z);
   S.nextSpawn = -130;
   player.position.set(0, 0, 0); horse.rotation.set(0, 0, 0); 
@@ -3621,6 +3709,13 @@ $('mute').onclick = () => { initAudio(); setMute(!muted);if(S.run)canvas.focus()
 const raised = () => S.coins * PER_COIN + S.stars * 5 + Math.floor(S.dist / 100) * PER_100M;
 function updateHud() {
   const r = raised();
+  $('charge').hidden=!S.rush;
+  if(S.rush){
+   const active=S.magnet>0;
+   $('charge').classList.toggle('active',active);
+   $('powerText').textContent=active?'✦ Magnet · '+Math.ceil(S.magnet)+'s':'✦ Magnet · '+S.charge+'/20';
+   $('powerFill').style.transform='scaleX('+(active?S.magnet/6:S.charge/20)+')'
+  }
   $('raised').textContent = money(r);
   $('routeFill').style.transform='scaleX('+(S.dist%1000/1000)+')';
   $('attempts').textContent='Attempt '+S.attempt+' of 3'+(S.shield>0&&S.run?' · Protected '+Math.ceil(S.shield)+'s':'');
@@ -3887,7 +3982,7 @@ function openReel(e){
  if(!muted){initAudio();musicOn=true;seqStep=0;nextNote=0}
  resetVisuals();makeProps();propRoot.visible=true;
  for(const t of things)t.mesh.visible=false;
- for(const b of [coinBatch,coinGlow,farCoins])b.visible=false;
+ for(const b of [coinBatch,coinGlow,farCoins,pullHalo,...lanePaint])b.visible=false;
  last=performance.now();step(0)
 }
 function leaveReel(){
@@ -4056,7 +4151,7 @@ function follow(dt){
  const low=reduce.matches,ph=low?0:clamp(S.count/3);
  camX=mix(camX,S.x*.602,1-Math.exp(-dt*6));
  let pitch=clamp((1.25-camera.aspect)*.96,0,1),boost=low?0:(S.speed-16)*.39+S.kick*5;
- let lens=59+pitch*15+boost-7*ph;
+ let lens=59+pitch*15+boost-7*ph+(S.rush&&!low&&S.magnet>0?4:0);
  if(Math.abs(camera.fov-lens)>.043){
    camera.fov=S.count>2.89?lens:mix(camera.fov,lens,1-Math.exp(-dt*5));camera.updateProjectionMatrix()
  }
@@ -4107,9 +4202,13 @@ function advance(dt) {
 
  generate();updateTrain(dt,dz);
  if(S.dead)S.crashT+=dt;
-   if (run) { S.nextSpawn += dz; while (S.nextSpawn > -130) { S.nextSpawn -= Math.max(11, 15 - S.dist / 500); pattern(S.nextSpawn); } }
+   if(run&&S.rush){
+    S.magnet=Math.max(0,S.magnet-dt);
+    S.nextSpawn+=dz;
+    while(S.nextSpawn>=-130){rushRow(S.nextSpawn);S.nextSpawn-=Math.max(21,sp*.89)}
+   }else if (run) { S.nextSpawn += dz; while (S.nextSpawn > -130) { S.nextSpawn -= Math.max(11, 15 - S.dist / 500); pattern(S.nextSpawn); } }
   // player
-  S.x += (LANES[S.lane] - S.x) * Math.min(1, dt * (14 - S.snowMix * 6));
+  S.x += (LANES[S.lane] - S.x) * (S.rush?1-Math.exp(-dt*21):Math.min(1, dt * (14 - S.snowMix * 6)));
   if(run||S.dead){
     S.jumpBuffer=Math.max(0,(S.jumpBuffer||0)-dt);
     const wasAirborne=S.y>0;
@@ -4132,11 +4231,24 @@ function advance(dt) {
     if (t.type === 'coin') m.rotation.y += dt * 4;
     if (t.type === 'star') { m.rotation.y=.79*Math.sin(S.t*3);m.rotation.z=.17*Math.sin(S.t*4.8); m.position.y = t.baseY + 0.4 + Math.sin(S.t * 4) * 0.2; }
     const z = m.position.z;
+    if(S.run&&S.rush&&t.type==='coin'&&z<.8){
+      if(S.magnet>0&&z> -10)t.pulled=true;
+      if(t.pulled){
+       const p=clamp((z+10)/9.4);
+       m.position.x=mix(LANES[t.lane],S.x,p*p*(3-2*p));
+       m.position.y=mix(1,S.y+1.6,p)+.87*sin(p*pi)
+      }
+    }
     if (S.run && Math.abs(z) < t.half + 0.3 && Math.abs(m.position.x - S.x) < 1.1) {
       if (t.type === 'coin' || t.type === 'star') {
-        if (t.type === 'coin' && S.y > 2.2) continue;
+        if (t.type === 'coin' && !t.pulled && S.y > 2.2) continue;
         recycle(t); things.splice(i, 1);
-        if (t.type === 'coin') { S.coins++; S.streak++; SFX.coin(S.streak); burst(m.position, 8); if (S.streak % 25 === 0) toast(`${S.streak} coin streak!`); }
+        if (t.type === 'coin') {
+          if(S.rush&&S.magnet<=0&&!t.pulled&&++S.charge===20){
+            S.charge=0;S.magnet=6;SFX.star();S.kick=1;
+            burst(m.position,22,0x66ffe4);toast('Aurora magnet · 6s')
+          }
+          S.coins++; S.streak++; SFX.coin(S.streak); burst(m.position, 8); if (S.streak % 25 === 0) toast(`${S.streak} coin streak!`); }
         else { S.stars++; SFX.star(); burst(m.position, 24, starSpark); S.kick = 1; toast('Pledge match! +$5'); }
         continue;
       }
@@ -4156,7 +4268,7 @@ function advance(dt) {
     if (z > 12 + t.half) { recycle(t); things.splice(i, 1); }
   }
 
- follow(dt);updateObjects();weather(dt,dz);guide();
+ follow(dt);updateObjects();rushArt();weather(dt,dz);guide();
  if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.opacity=0}
  const hudChange=(S.dist|0)!==S.hudD||S.coins!==S.hudCoins||S.stars!==S.hudStars||S.streak!==S.hudStreak;
  if(S.run&&hudChange){S.hudD=S.dist|0;S.hudCoins=S.coins;S.hudStars=S.stars;S.hudStreak=S.streak;updateHud()}
@@ -4773,7 +4885,7 @@ if (window.SD_PUBLIC) {
   $('nick').hidden = true; $('nickLbl').hidden = true;
   for (const n of ['inboxBtn','statsBtn']) $(n).hidden=true;
 }
-$('loading').style.cssText='background:#091527;color:#ffd279;text-align:center;z-index:50;pointer-events:none'; if (saved.introDone) { $('start').hidden = false; $('play').focus(); } else showIntro('q1');
+$('loading').style.cssText='background:#091527;color:#ffd279;text-align:center;z-index:50;pointer-events:none'; if (saved.introDone||rushMode) { $('start').hidden = false; $('play').focus({preventScroll:true}); } else showIntro('q1');
 step(0);
 envLoader.onLoad=()=>{drawScene();$('loading')?.remove()};
 
