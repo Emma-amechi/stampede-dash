@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'sha256-PH9x6zueeR97eWSvRfPjRn8RCERHIqY6PRsufwLVn2M=' 'sha256-ugxstSlRfX4oba3NaNN/9SIKpjjkrCzX/LMWquWAkk0=' 'sha256-LcOopOUyS+Zx5zFXYds0haK0PF8jlCUWxfjEB4vLrYM='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://stampede-dash.goatcounter.com/count">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stampede Dash · Astra Edition 4.2 · Calgary</title>
 <meta name="theme-color" content="#171731">
@@ -491,7 +493,7 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 </style>
 <div id="city" hidden>
 <canvas id="flat" hidden></canvas>
-<div id="cityHeader"><div class="glass"><div class="eyebrow" id="cityLabel"></div><strong id="cityLoc"></strong><span class="sub" id="cityHint"></span><div id="perks"><button data-do="impact"><span id="totalPts">★ 0 pts</span>United Way quiz</button><a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener" aria-label="Donate to United Way of Calgary and Area">Donate ↗</a></div><div hidden id="serviceTag"><b id="serviceID"></b><span id="serviceTo"></span></div></div>
+<div id="cityHeader"><div class="glass"><div class="eyebrow" id="cityLabel"></div><strong id="cityLoc"></strong><span class="sub" id="cityHint"></span><div id="perks"><button data-do="impact"><span id="totalPts">★ 0 pts</span>United Way quiz</button><a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener noreferrer" aria-label="Donate to United Way of Calgary and Area">Donate ↗</a></div><div hidden id="serviceTag"><b id="serviceID"></b><span id="serviceTo"></span></div></div>
 <div id="corner"><button id="radar" data-do="map" aria-label="Open street map"><canvas id="mini" width="360" height="238"></canvas></button><button data-do="map">Map &amp; places</button></div></div>
 <span id="prize" aria-live="polite"></span><section id="impact" hidden><section class="glass" id="challenge" role="dialog" aria-label="United Way challenge"></section></section>
 <div id="cityFoot"><div id="dpad"><button class="gold" data-do="go" aria-label="Forward">↑</button><button data-do="left" aria-label="Turn left">↶</button><button data-do="back" aria-label="Turn around">↓</button><button data-do="right" aria-label="Turn right">↷</button></div><div id="context"></div></div>
@@ -502,11 +504,11 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 <div class="mapGrid">
 <div><canvas width="1040" height="650" id="bigMap"></canvas>
 <p class="sub">North is up. Tap a crossing to travel there, or choose a place below. The yellow dot is you. The red line is the 7 Avenue transit corridor. Dashed paths are game connections.</p>
-<div class="rowx"><button data-do="train" class="gold">Find a train</button><button data-do="help">How to play</button><button data-do="exit">Back to race menu</button><a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">Give to United Way ↗</a></div>
+<div class="rowx"><button data-do="train" class="gold">Find a train</button><button data-do="help">How to play</button><button data-do="exit">Back to race menu</button><a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener noreferrer">Give to United Way ↗</a></div>
 <h3>Spot a bus</h3>
 <div class="rowx"><button data-do="busView1">5 Ave · East</button><button data-do="busView2">6 Ave · West</button><button data-do="busView5">9 Ave · East</button></div>
 <p class="sub">Watch for 301 MAX Green, 304 MAX Yellow and 503 Express on 5 and 6 Avenue. Look for 307 MAX Purple at Centre Street on 9 Avenue. On 7 Avenue, Red Line trains run west to Tuscany or east to Somerset–Bridlewood. Blue Line trains run west to 69 Street or east to Saddletowne.</p>
-<p class="sub">Simulated service on selected blocks. Check <a href="https://www.calgarytransit.com/" target="_blank" rel="noopener">Calgary Transit ↗</a> for real trips.</p>
+<p class="sub">Simulated service on selected blocks. Check <a href="https://www.calgarytransit.com/" target="_blank" rel="noopener noreferrer">Calgary Transit ↗</a> for real trips.</p>
 <p class="sub">Simplified street grid for play. Block lengths, entrances, interiors and activities are artistic interpretations. Travel works both ways in the game. Check real routes, access and opening times before visiting.</p></div>
 <div><input id="findPlace" placeholder="Find coffee, offices, gyms…" aria-label="Find a place"><div id="list"></div></div>
 </div></div></section>
@@ -572,7 +574,7 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
         <div><b>14–16%</b><span>cost to raise funds, well below the 35% the Canada Revenue Agency accepts</span></div>
         <div><b>$50M+</b><span>this year's community goal</span></div>
       </div>
-      <p class="note">Programs include All In for Youth, Community Hubs and 211, which connects people to help. Source: <a href="https://calgaryunitedway.org/impact/" target="_blank" rel="noopener">calgaryunitedway.org</a></p>
+      <p class="note">Programs include All In for Youth, Community Hubs and 211, which connects people to help. Source: <a href="https://calgaryunitedway.org/impact/" target="_blank" rel="noopener noreferrer">calgaryunitedway.org</a></p>
       <div class="row"><button class="go" type="button" data-go="q2">Next</button></div>
     </section>
 
@@ -602,7 +604,7 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
         <li>Company matching can double or triple each employee's impact.</li>
         <li>Every dollar stays local, and fundraising costs are only 14–16%.</li>
       </ul>
-      <p class="note">Facts from United Way of Calgary and Area's <a href="https://calgaryunitedway.org/take-action/workplace-campaigns/" target="_blank" rel="noopener">workplace campaigns</a> page and 2026 workplace case for support. The calculator is simple arithmetic: people × gift × 26 pay periods.</p>
+      <p class="note">Facts from United Way of Calgary and Area's <a href="https://calgaryunitedway.org/take-action/workplace-campaigns/" target="_blank" rel="noopener noreferrer">workplace campaigns</a> page and 2026 workplace case for support. The calculator is simple arithmetic: people × gift × 26 pay periods.</p>
       <div class="row">
         <button class="go" type="button" data-go="contact">Talk to Emmanuel</button>
         <button class="ghost" type="button" data-go="ride">Maybe later, let me ride</button>
@@ -614,17 +616,17 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
       <p class="tag">Emmanuel Amaechi from United Way of Calgary and Area will get back to you about running a campaign at your workplace.</p>
       <form id="leadForm" novalidate>
         <div class="grid2">
-          <label>Your name<input id="lName" required autocomplete="name"></label>
-          <label>Workplace<input id="lOrg" required autocomplete="organization"></label>
-          <label>Your role<input id="lRole" autocomplete="organization-title"></label>
-          <label>Team size<input id="lSize" inputmode="numeric" placeholder="e.g. 120"></label>
-          <label>Email<input id="lEmail" type="email" required autocomplete="email"></label>
-          <label>Phone (optional)<input id="lPhone" type="tel" autocomplete="tel"></label>
+          <label>Your name<input id="lName" maxlength="90" required autocomplete="name"></label>
+          <label>Workplace<input id="lOrg" maxlength="120" required autocomplete="organization"></label>
+          <label>Your role<input id="lRole" maxlength="90" autocomplete="organization-title"></label>
+          <label>Team size<input id="lSize" maxlength="10" inputmode="numeric" placeholder="e.g. 120"></label>
+          <label>Email<input id="lEmail" maxlength="254" type="email" required autocomplete="email"></label>
+          <label>Phone (optional)<input id="lPhone" maxlength="40" type="tel" autocomplete="tel"></label>
         </div>
-        <label>Message<textarea id="lMsg" rows="3">Hi Emmanuel, I'd like to learn more about running a United Way workplace campaign at our company.</textarea></label>
+        <label>Message<textarea id="lMsg" maxlength="900" rows="3">Hi Emmanuel, I'd like to learn more about running a United Way workplace campaign at our company.</textarea></label>
         <label class="check consent"><input type="checkbox" id="lConsent" required> I agree that United Way of Calgary and Area may contact me about workplace campaigns using these details.</label>
         <p class="err" id="lErr" role="alert"></p>
-        <div class="row"><button class="go" type="submit">Send to Emmanuel</button><button class="ghost" type="button" data-go="ride">Skip</button></div>
+        <div class="row"><button class="go" type="submit">Prepare email</button><button class="ghost" type="button" data-go="ride">Skip</button></div>
       </form>
     </section>
 
@@ -632,7 +634,7 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
       <h2>Thank you!</h2>
       <p class="tag" id="thanksMsg"></p>
       <div class="row">
-        <a class="give" id="mailLink" href="#" target="_blank" rel="noopener">Send it by email</a>
+        <a class="give" id="mailLink" href="#" target="_blank" rel="noopener noreferrer">Send it by email</a>
         <button class="ghost" type="button" id="copyLead">Copy message</button>
       </div>
       <p class="note">Emmanuel's email: <b>emmanuel.amaechi@calgaryunitedway.org</b></p>
@@ -682,7 +684,7 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
       <p><b>Never collected:</b> payment details. Gifts are made on United Way's own donate page, not in this game. Your data isn't sold or used for ads.</p>
       <p>Other players only see your rider name, team and best score. To have your details removed, email <b>emmanuel.amaechi@calgaryunitedway.org</b>.</p></div>
     </details>
-    <p class="note">Pledges in the game are pretend points, not real money. To give for real, visit <a data-donate="other" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">United Way of Calgary and Area</a>. The game counts plays and button clicks to see how the campaign is doing.</p>
+    <p class="note">Pledges in the game are pretend points, not real money. To give for real, visit <a data-donate="other" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener noreferrer">United Way of Calgary and Area</a>. The game counts plays and button clicks to see how the campaign is doing.</p>
     <p class="note" style="color:#ffdf93">Created by Emmanuel Amaechi<br>Built with GPT-6.3 Astra (Medium)</p>
   </div>
 </div>
@@ -707,11 +709,11 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
     </div>
     <div class="small donhead">Give to United Way of Calgary and Area</div>
     <div class="row amounts">
-      <a class="give" data-donate="25" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">$25</a>
-      <a class="give" data-donate="50" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">$50</a>
-      <a class="give" data-donate="100" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">$100</a>
-      <a class="give" data-donate="365" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">$365</a>
-      <a class="give" data-donate="other" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">Other</a>
+      <a class="give" data-donate="25" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener noreferrer">$25</a>
+      <a class="give" data-donate="50" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener noreferrer">$50</a>
+      <a class="give" data-donate="100" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener noreferrer">$100</a>
+      <a class="give" data-donate="365" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener noreferrer">$365</a>
+      <a class="give" data-donate="other" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener noreferrer">Other</a>
     </div>
     <p class="note">Choose your final amount on United Way’s donation page. Playing never charges you.</p>
     <p class="note">Your ride score is separate from real donations.</p>
@@ -724,11 +726,11 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
   <button type="button" id="nextScene" title="Next scene" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18l14-9zM18 3h3v18h-3z"/></svg></button></div>
   <div id="filmProgress"><i></i></div>
 </div>
-<a id="giveDirect" data-donate="other" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 13 2 7.8 2 2.5 9 1 12 6 15 1 22 2.5 22 7.8 22 13 15 18 12 21Z"/></svg>Give to United Way</a>
+<a id="giveDirect" data-donate="other" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 13 2 7.8 2 2.5 9 1 12 6 15 1 22 2.5 22 7.8 22 13 15 18 12 21Z"/></svg>Give to United Way</a>
 <div id="tools">
 <button id="mute" aria-pressed="true" title="Sound on (M)" aria-label="Sound on (M)" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path class="on" d="M16 9q3 3 0 6M19 5q6 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
 <button id="gear" type="button" aria-label="Game settings" title="Game settings"><svg class="pauseIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M17 5v14" stroke-width="4" stroke-linecap="round"/></svg><svg class="sliders" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7m4 0h7M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button></div>
-<dialog id="settings" class="card" aria-labelledby="setTitle"><h2 id="setTitle">Game settings</h2><label for="quality">Graphics quality</label><select id="quality"><option value="auto">Auto</option><option value="high">High</option><option value="ultra">Ultra</option><option value="low">Low</option></select><p class="small">Low reduces shadows, resolution and particles. Auto adjusts to your device. Ultra adds finer shadows, full rider detail and up to 4K resolution on capable displays.</p><p class="small">Press M for sound and P to pause. Swipe or use the arrow keys to ride.</p><p><a style="color:#ffda79" target="_blank" rel="noopener" href="https://emma-amechi.github.io/stampede-dash/gallery.html">View the 4K gallery ↗</a></p><button class="go" id="closeSet">Back to game</button></dialog>
+<dialog id="settings" class="card" aria-labelledby="setTitle"><h2 id="setTitle">Game settings</h2><label for="quality">Graphics quality</label><select id="quality"><option value="auto">Auto</option><option value="high">High</option><option value="ultra">Ultra</option><option value="low">Low</option></select><p class="small">Low reduces shadows, resolution and particles. Auto adjusts to your device. Ultra adds finer shadows, full rider detail and up to 4K resolution on capable displays.</p><p class="small">Press M for sound and P to pause. Swipe or use the arrow keys to ride.</p><p><a style="color:#ffda79" target="_blank" rel="noopener noreferrer" href="https://emma-amechi.github.io/stampede-dash/gallery.html">View the 4K gallery ↗</a></p><button class="go" id="closeSet">Back to game</button></dialog>
 
 <!-- Embedded font notices
 Copyright 2016 The Alfa Slab One Project Authors (http://www.jmsole.cl | info@jmsole.cl), with Reserved Font Name "Alfa Slab".
@@ -1015,12 +1017,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
 <script>
-// PUBLIC BUILD: no sign-in. Counts visits and button clicks as anonymous totals with GoatCounter (no cookies, no personal data).
-// Use the host's signed-in path only when its capabilities are available.
-window.SD_PUBLIC = window.SD_PUBLIC ?? !window.claude?.use;
-// 1) Create a free site at https://www.goatcounter.com. 2) Put its code here (the part before .goatcounter.com).
-window.SD_GC_CODE = 'stampede-dash';
-if (window.SD_PUBLIC && window.SD_GC_CODE && location.protocol!=='file:') { const g = document.createElement('script'); g.async = true; g.src = 'https://gc.zgo.at/count.js'; g.dataset.goatcounter = 'https://' + window.SD_GC_CODE + '.goatcounter.com/count'; document.head.appendChild(g); }
+window.SD_PUBLIC = location.hostname.endsWith('.github.io') || window.SD_PUBLIC !== false || !window.claude?.use;
+// Count fixed events on the deployed site without loading third-party JavaScript.
+function countGameEvent(event){
+ if(!window.SD_PUBLIC||location.origin!=='https://emma-amechi.github.io'||
+    navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return;
+ if(event&&!/^(play|q1|q2|about|campaign|notLeader|rideFromIntro|calc|donate-(25|50|100|365|other))$/.test(event))return;
+ const page='/stampede-dash/astra-edition.html';
+ const query=event?'p=sd/'+event+'&e=true':'p='+page;
+ try{fetch('https://stampede-dash.goatcounter.com/count?'+query,{
+   method:'GET',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',
+   cache:'no-store',keepalive:true
+ }).catch(()=>{})}catch{}
+}
+countGameEvent('');
 </script>
 <script>
 /**
@@ -1037,9 +1047,44 @@ const $ = id => document.getElementById(id);
 const TEAMS = ['Finance', 'Operations', 'Sales', 'Engineering', 'People & Culture', 'Leadership'];
 const SEED = { 'Finance': 1840, 'Operations': 2310, 'Sales': 2955, 'Engineering': 1525, 'People & Culture': 2140, 'Leadership': 980 };
 const GOAL = 5000, PER_COIN = 0.25, PER_100M = 1, ZONE_LEN = 500;
-const store = {
-  get() { try { return JSON.parse(localStorage.getItem('sdash') || '{}'); } catch { return {}; } },
-  set(v) { try { if(window.SD_PUBLIC){const {team,muted,best,totals,introDone}=v; localStorage.setItem('sdash',JSON.stringify({team,muted,best,totals,introDone}))}else localStorage.setItem('sdash', JSON.stringify(v)); } catch {} }
+// Public pages share one browser save. Only accept known, bounded game fields.
+function cleanProgress(input){
+ const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+ const v=plain(input)?input:{};
+ const amount=x=>Number.isFinite(x)&&x>=0&&x<=1e12?Math.round(x*100)/100:0;
+ const count=(x,max=1e8)=>Number.isSafeInteger(x)&&x>=0&&x<=max?x:0;
+ const totals={};
+ if(plain(v.totals))for(const name of TEAMS)totals[name]=amount(v.totals[name]);
+ const out={team:TEAMS.includes(v.team)?v.team:TEAMS[0],muted:v.muted===true,
+   introDone:v.introDone===true,best:amount(v.best),totals,railBest:count(v.railBest),
+   escapeBest:count(v.escapeBest),badges:count(v.badges,255),service:count(v.service,255),
+   trails:count(v.trails,15),trail:count(v.trail,4)};
+ const p=v.passport;
+ if(plain(p)&&typeof p.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(p.date)){
+  out.passport={date:p.date,coins:count(p.coins,60),stars:count(p.stars,3),
+   metres:count(p.metres,400),rings:count(p.rings,3)};
+ }
+ if(!window.SD_PUBLIC&&typeof v.nick==='string')out.nick=v.nick.slice(0,20);
+ return out
+}
+const store={
+ get(){
+  try{const raw=localStorage.getItem('sdash');if(raw&&raw.length<=16384)return cleanProgress(JSON.parse(raw))}catch{}
+  return cleanProgress(null)
+ },
+ set(v){
+  try{
+   const data=cleanProgress(v),prev=this.get();
+   for(const k of ['railBest','escapeBest','best'])data[k]=Math.max(data[k],prev[k]);
+   for(const k of ['trails','service','badges'])data[k]|=prev[k];
+   // Other pages must not clear the runner's latest daily progress.
+   if(!false){data.passport=prev.passport;data.trail=prev.trail}
+   else if(prev.passport&&prev.passport.date===data.passport?.date){
+    for(const k of ['coins','stars','metres','rings'])data.passport[k]=Math.max(data.passport[k],prev.passport[k])
+   }
+   localStorage.setItem('sdash',JSON.stringify(data))
+  }catch{}
+ }
 };
 let saved = store.get()||{};if(window.SD_PUBLIC) delete saved.nick;
 saved.totals = saved.totals || {};
@@ -1100,7 +1145,11 @@ const D={active:false,engine:null,places,grid,stations,xx,X,Z,av,here:grid[24],d
 let journey=[],next=null,dest=null,auto=false,hold=false,flight=0,score=0,shots=0,pace=0,travelling=0,notice='',boost=0;
 const put=(id,t)=>{$(id).textContent=t};
 const btn=(id,label,cl='')=>'<button data-do="'+id+'" class="'+cl+'">'+label+'</button>';
-const link=(url,txt)=>'<a href="'+url+'" target="_blank" rel="noopener">'+txt+' ↗</a>';
+const link=(url,txt)=>{
+ const a=document.createElement('a');a.textContent=txt+' ↗';
+ try{const dest=new URL(url);if(dest.protocol==='https:'&&!dest.username&&!dest.password)a.href=dest.href}catch{}
+ a.rel='noopener noreferrer';a.target='_blank';return a.outerHTML
+};
 const maps=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.address+' Calgary Alberta');
 const missions=[
  ['A neighbour just moved in and wants to meet people and find local support. Where would you take them?','Community Hubs','All In for Youth',0,'Community Hubs bring neighbours together to meet, find services and work on local projects.','https://calgaryunitedway.org/impact/communities/community-hubs/'],
@@ -1409,7 +1458,7 @@ const renderer=(()=>{try{return new T.WebGLRenderer({canvas,antialias:true,alpha
       <a href="https://emma-amechi.github.io/stampede-dash/gallery.html" style="display:block;text-decoration:none;font:bold 16px system-ui;color:#ffda79;margin:15px auto"><img style="width:100%;display:block;border-radius:10px;margin-bottom:9px" src="https://emma-amechi.github.io/stampede-dash/Bridge-4K.jpg" alt="Stampede Dash on the Peace Bridge">View the 4K gallery →</a>
       <a class="cityLink" href="#downtown">Explore the 2D map</a> <button class="go" type="button">Try again</button>
       <p style="font:16px/1.4 system-ui;color:#fff7e4">You can still support Calgary without playing.</p>
-      <a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener" style="font:bold 17px system-ui;color:#ffda79;display:inline-block;padding:12px">Give to United Way ↗</a>
+      <a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener noreferrer" style="font:bold 17px system-ui;color:#ffda79;display:inline-block;padding:12px">Give to United Way ↗</a>
     </section>`;
     panel.querySelector('button').onclick=()=>location.reload();
     return null
@@ -3097,8 +3146,8 @@ $('brag').onclick = async () => {
 
 // ---------- intro: United Way + workplace campaign ----------
 const LEAD_TO = 'emmanuel.amaechi@calgaryunitedway.org';
-// Anonymous event counting for the public build only (GoatCounter: no cookies, no personal data). No-op elsewhere.
-function ping(name) { if(!window.SD_PUBLIC)return; try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: 'sd/' + name, title: name, event: true }); } catch {} }
+// Only fixed event names are eligible for counting.
+function ping(name){countGameEvent(name)}
 function showIntro(step = 'q1') {
   $('start').hidden = true; $('over').hidden = true; $('intro').hidden = false;
   goStep(step);
@@ -3127,17 +3176,17 @@ function calc() {
 for (const id of ['cPeople', 'cGift', 'cMatch']) $(id).addEventListener('input', () => { calc(); if (!calc.used) { calc.used = true; mark('calc'); } });
 calc();
 function leadText() {
-  const v = id => $(id).value.trim();
+  const v = id => $(id).value.trim().slice(0,$(id).maxLength);
   return `${v('lMsg')}\n\nName: ${v('lName')}\nWorkplace: ${v('lOrg')}\nRole: ${v('lRole')}\nTeam size: ${v('lSize')}\nEmail: ${v('lEmail')}\nPhone: ${v('lPhone')}\n\n(Sent from Stampede Dash)`;
 }
 $('leadForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const v = id => $(id).value.trim();
-  if (!v('lName') || !v('lOrg') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('lEmail'))) { $('lErr').textContent = 'Please add your name, workplace and a valid email.'; return; }
+  const v = id => $(id).value.trim().slice(0,$(id).maxLength);
+  if (!v('lName') || !v('lOrg') || !$('lEmail').validity.valid || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('lEmail'))) { $('lErr').textContent = 'Please add your name, workplace and a valid email.'; return; }
   if (!$('lConsent').checked) { $('lErr').textContent = 'Please tick the box so we know you are happy to be contacted.'; return; }
   $('lErr').textContent = '';
-  ping('lead');if(isShared()) logEv(d=>{d.steps.lead=(d.steps.lead||0)+1});lastLead=leadText();
-  const subject = `Workplace campaign: ${v('lOrg')}`;
+  if(isShared()) logEv(d=>{d.steps.lead=(d.steps.lead||0)+1});lastLead=leadText();
+  const subject = 'Workplace campaign enquiry';
   $('mailLink').href = `mailto:${LEAD_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(leadText())}`;
   // Form contents are handed to the visitor's email app only.
   $('thanksMsg').textContent = `One last step: tap "Send it by email" to send your message to Emmanuel from your own email app. If that doesn't open, copy the message and email it to the address below.`;
@@ -3145,6 +3194,10 @@ $('leadForm').addEventListener('submit', async e => {
   goStep('thanks');
 });
 let lastLead = '';
+addEventListener('pagehide',()=>{
+ lastLead='';$('mailLink').removeAttribute('href');$('leadForm').reset();
+ if(curStep==='thanks'||curStep==='contact')goStep('campaign')
+});
 
 $('copyLead').onclick = async () => {
   try { await navigator.clipboard.writeText(`To: ${LEAD_TO}\n\n${lastLead}`); $('copyLead').textContent = 'Copied!'; } catch { $('copyLead').textContent = 'Copy blocked'; }
@@ -3861,7 +3914,7 @@ district.engine=(()=>{
 
 reset(); renderTeams(); renderBoards(); setMute(muted);
 if (window.SD_PUBLIC) {
-  $('privBody').innerHTML = `<p><b>No account, no sign-in.</b> The game counts visits and button clicks as anonymous totals, such as how many people played and how many clicked each Donate amount. These totals can't be traced to you: no names, emails, cookies or IP addresses are stored.</p><p><b>On your device only:</b> your team choice, best score and whether you've seen the intro stay in your own browser.</p><p><b>If you send the "Talk to Emmanuel" form,</b> it opens your own email app with the message already written. Nothing is saved by the game. United Way receives only what you choose to send.</p><p><b>Never collected:</b> payment details. Gifts are made on United Way's own donate page.</p>`;
+  $('privBody').textContent='No account is required. Your team, scores, progress and game preferences stay in this browser. Challenge links include a course number and distance. On the hosted game, GoatCounter receives basic page and button counts unless a supported privacy signal is enabled. The city can request weather for a fixed Calgary location from Open-Meteo. Providers receive normal connection information such as your IP address. The contact form prepares a draft for your email app. You choose whether to send it. Payment details belong on United Way’s donation site and are never entered here.';
   $('nick').hidden = true; $('nickLbl').hidden = true;
   for (const n of ['inboxBtn','statsBtn']) $(n).hidden=true;
 }

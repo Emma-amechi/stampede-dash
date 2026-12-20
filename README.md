@@ -126,6 +126,20 @@ The playable race is the self-contained [index.html](index.html) at the reposito
 
 The public team standings use demo starting amounts and scores saved in the current browser. They do not represent live donations. The calculator models 26 pay periods and an optional dollar-for-dollar employer match. The contact form requires consent and prepares an email to Emmanuel. The player chooses whether to send it.
 
-Hosted public pages use the existing GoatCounter site code in SD_GC_CODE. Opening a local file skips the analytics script. Set the code to an empty string to disable hosted counting. The existing sd/ events cover intro choices, calculator use, contact preparation, play and Donate clicks. A contact event records preparation of an email, not delivery. Donate clicks are not receipts. Use United Way’s own reporting for confirmed donations.
+On the hosted game, the browser sends limited page and button counts to GoatCounter. The counter skips local files and respects Global Privacy Control and Do Not Track when the browser exposes those signals. It omits credentials and referrers. It sends no contact details, course numbers, scores or challenge targets. A donation click cannot confirm a payment. The city can request weather for a fixed Calgary location from Open-Meteo. Service providers still receive normal network information, including IP addresses.
+
+## Security and privacy
+
+- Play through [the HTTPS site](https://emma-amechi.github.io/stampede-dash/). Check that the donation page is on [calgaryunitedway.org](https://calgaryunitedway.org/donate/) before providing payment information. The game has no payment form.
+- The campaign form prepares a draft in memory after consent. You choose whether to open your email app and send it. Avoid entering sensitive information. The recipient and subject are fixed.
+- Local scores, unlocks, team totals and shared challenge targets are for friendly competition. Do not use them to award prizes, issue tax receipts or record actual gifts. The browser validates saved data but the player controls their own device.
+- The public game uses a hash-based Content Security Policy for scripts. It blocks embedded frames, plug-ins, form submissions and unlisted scripts. Inline styling remains enabled for the game interface. Each page uses a no-referrer policy and isolates new external tabs.
+- The page policy cannot control which sites frame this game. For deployments with control of HTTP headers, configure a suitable CSP frame-ancestors policy after checking any approved showcase embeds. For example, use frame-ancestors 'none' for a standalone site. Check HTTPS enforcement, hosting permissions and account security separately.
+
+### Maintaining the browser policy
+
+Run `python3 security_check.py` from the repository root before publishing. It checks script hashes, the expected policy, static donation links, new-tab protections and public mode in the main games. Review source changes before using `python3 security_check.py --refresh` to trust updated script contents. Review the resulting diff, then rerun the check and smoke-test all four pages. The check does not establish the integrity of the hosting account or replace an independent review.
+
+The archived Astra entry defaults to public mode. Its older private integration requires an explicit host opt-in outside GitHub Pages. Keep the legacy export separate from the current game.
 
 Before promoting a campaign, verify the current campaign figures, consent and privacy wording, contact address and destination links with the campaign team. Check the hosted game signed out on target devices.
