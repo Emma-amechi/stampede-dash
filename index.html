@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'sha256-xCqiggCjQGnKbLFZ0xdTaOCwdLD167kv1yRGRV2691E=' 'sha256-ugxstSlRfX4oba3NaNN/9SIKpjjkrCzX/LMWquWAkk0=' 'sha256-HZSp7mFAZbhGv4yqk5vX6iGKTJZ82r2kcR+MWmuyoB0='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://stampede-dash.goatcounter.com/count https://api.open-meteo.com/v1/forecast https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/race">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'sha256-xCqiggCjQGnKbLFZ0xdTaOCwdLD167kv1yRGRV2691E=' 'sha256-ugxstSlRfX4oba3NaNN/9SIKpjjkrCzX/LMWquWAkk0=' 'sha256-dS1VCXd7WyWxBDjAdEHgYSmOQZfd/1efqtUZyitXjcs='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://stampede-dash.goatcounter.com/count https://api.open-meteo.com/v1/forecast https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/race">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stampede Dash · Stampede Grounds</title>
@@ -976,8 +976,12 @@ body.riding #cue{z-index:3;left:50%;bottom:max(105px,calc(env(safe-area-inset-bo
 <button id="mute" aria-pressed="true" title="Sound on (M)" aria-label="Sound on (M)" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path class="on" d="M16 9q3 3 0 6M19 5q6 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
 <button id="gear" type="button" aria-label="Game settings" title="Game settings"><svg class="pauseIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M17 5v14" stroke-width="4" stroke-linecap="round"/></svg><svg class="sliders" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7m4 0h7M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button></div>
 <section id="park" hidden>
+<div id="gateCard">
+<small>CALGARY &nbsp; ★ &nbsp; SOUTH GATE</small><h2>Stampede Park</h2>
+<p id="gateLine">Howdy! Pick up your free game ticket here.</p>
+<button id="passBtn">Get my ticket</button></div>
 <div id="pTop"><button id="pMap">☰ Park map</button><div><b id="pScore"></b><small id="pRank"></small></div><button id="pHome">Finish</button></div>
-<div id="pNav"><button id="pWallet">★ 12 · Bag 0</button><button id="shops">Food &amp; shops</button></div>
+<div id="pNav"><button id="ridesNow">Rides</button><button id="pWallet">★ 12 · Bag 0</button><button id="shops">Food &amp; shops</button></div>
 <canvas id="miniPark" width="210" height="226" aria-label="Open Stampede Park map"></canvas>
 <div id="pArea"></div>
 <div id="pPad"><i></i></div>
@@ -1015,6 +1019,7 @@ body.inPark :is(#tools,#gear,#giveDirect,#hud,#cue,#turnSign,#boardBtn,#toast,#b
 #pGame{position:static;display:block;width:100%;height:auto;aspect-ratio:12/7;border-radius:14px;touch-action:none;cursor:pointer;pointer-events:auto}
 @media(max-height:500px){#pCard{width:min(94vw,700px);padding:10px}#pCard:has(#pGame:not([hidden])){display:grid;grid-template-columns:40% 58%;column-gap:2%}#pGame{grid-column:2;grid-row:1/5;align-self:center}#pCard h2{font-size:25px}#pText{font-size:13px}#pPad{width:80px}}
 @media(max-width:420px){#park #pMap{padding:9px;font-size:13px}#pTop>div{padding:7px}#pTop b{font-size:20px}#pRank{font-size:10px}}
+
 </style>
 <style>
 #pNav{position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 54px);right:3%;display:grid;gap:5px}
@@ -1034,6 +1039,18 @@ body.inPark :is(#tools,#gear,#giveDirect,#hud,#cue,#turnSign,#boardBtn,#toast,#b
 #park #pActions button:disabled{opacity:.52}
 @media(max-width:760px){#pArea{bottom:4px;font:700 11px system-ui;padding:4px 9px}#pInfo{font-size:12px}#park #pEnter{font-size:15px}}
 @media(max-height:510px){#pArea{display:none}#miniPark{width:64px}#park #pNav button{min-height:32px}#mapPark{width:235px}}
+
+#park:not(.arriving) #gateCard,#park.arriving :is(#pTop,#pNav,#pDock,#pArea,#pPad,#miniPark){display:none!important}
+#gateCard{position:absolute;bottom:max(4%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(91vw,388px);padding:15px 12px 17px;background:#271933f5;text-align:center;border:2px solid #ffdc80;border-radius:21px;box-shadow:0 6px 0 #591936;color:#fff2d9}
+#gateCard small{color:#ffc869;letter-spacing:2px;font:900 12px system-ui}
+#gateCard h2{margin:4px 0;font-size:30px}
+#gateLine{margin:5px auto 11px;font:650 14px/1.4 system-ui}
+#gateCard.pass #gateLine{background:#fff1c9;color:#441227;border-radius:8px;padding:10px;border-bottom:3px dashed #f68758}
+#park #passBtn{background:linear-gradient(#ffe993,#ffad34);min-width:75%;font-size:18px}
+#park #ridesNow{background:#b41d40;color:white}
+#park #pPad{touch-action:none;-webkit-touch-callout:none}
+#park #pPad.running{background:#166f69ae;border-color:#67ffe1}
+@media(max-height:550px){#gateCard{padding:6px;width:310px}#gateCard h2{display:none}#gateLine{margin:3px auto}#pNav{grid-template-columns:repeat(3,auto)}}
 </style>
 <dialog id="raceBox" aria-labelledby="raceHeading">
 <header><strong>★ &nbsp; STAMPEDE DASH</strong><button id="raceClose" aria-label="Leave race hub">Close</button></header>
@@ -5958,7 +5975,9 @@ for(const [lane,side,zz,name,item,no,price,art,desc] of stores){
 }
 coords.push([22,1,-49],[22,-1,1]);
 stops.push({name:'Elbow River Camp',kind:'camp',i:stops.length});
-stops.push({name:'Skyride',kind:'sky',i:stops.length});
+stops.push({name:'WestJet Skyride',kind:'sky',i:stops.length});
+coords.push([-22,1,-9],[22,1,-39]);
+stops.push({i:21,name:'Prairie swings',kind:'swings'},{i:22,name:'Sky drop',kind:'drop'});
 stops.forEach((o,i)=>{const [lane,side,zz]=coords[i];Object.assign(o,{lane,side,x:lane+side*3.5,z:zz,bx:lane+side*7.55})});
 let taste=new Set(),sharedFood=0,viewAngle=0;
 let wallet=12,bag=[],eaten=0,boost=0,route=[],target=null,filter='All',band=null,chosenBand=-1,marker,fly=[],huts=[],first=true;
@@ -6043,9 +6062,15 @@ map.onclick=e=>{
 }
 function nearest(a,v){return a.reduce((b,n)=>Math.abs(n-v)<Math.abs(b-v)?n:b)}
 function go(o){
- close();target=o;first=false;route=[];
+ close();yaw=0;target=o;first=false;route=[];
  const lane=nearest(lanes,x),cross=nearest(crossings,z);
- if(Math.abs(lane-x)>4.5)route.push([x,cross],[o.lane,cross]);
+ if(Math.abs(lane-x)>4.5){
+  // Walk through the closest open plaza before rejoining a signed route.
+  const clear=(a,b,c,d)=>!stops.some(p=>p.bx>Math.min(a,c)-3.4&&p.bx<Math.max(a,c)+3.4&&p.z>Math.min(b,d)-3.4&&p.z<Math.max(b,d)+3.4);
+  const exit=crossings.slice().sort((a,b)=>Math.abs(a-z)-Math.abs(b-z)).find(k=>clear(x,z,x,k));
+  if(exit!=null)route.push([x,exit],[o.lane,exit]);
+  else{const exits=lanes.filter(l=>clear(x,z,l,z)),l=exits.length?nearest(exits,x):lane;route.push([l,z],[l,cross],[o.lane,cross])}
+ }
  else if(lane!==o.lane){
   const best=crossings.slice().sort((a,b)=>Math.abs(a-z)+Math.abs(a-o.z)-Math.abs(b-z)-Math.abs(b-o.z))[0];
   route.push([lane,z],[lane,best],[o.lane,best])
@@ -6060,34 +6085,55 @@ function arrive(){
   mode='camp';panel('COMMUNITY PARK EAST','Elbow River Camp','During Stampede, 26 tipis form a circle here. Treaty 7 families from the Siksika, Piikani, Kainai, Tsuut’ina and Stoney Nakoda Nations share traditions, art and dance. Visit the official guide to plan a respectful visit.');
   const a=document.createElement('a');a.href='https://www.calgarystampede.com/stampede/attractions/elbow-river-camp';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Official guide';at('pActions').append(a);button('Keep walking',close);return
  }
+ if(['swings','drop'].includes(dest.kind)){
+  mode='boarding';panel('RIDE PASS   /   MIDWAY',dest.name,dest.kind==='swings'?'Take a flying chair over the west midway.':'Climb above the barns, then drop back to earth. You can step off any time.');
+  button('Hop aboard',()=>{close();ride={o:dest,start:t,duration:10};player.visible=false;at('pEnter').textContent='Step off';at('pEnter').onclick=close});return
+ }
  if(dest.kind==='sky'){
-  mode='sky';panel('SOUTH TERMINAL','Skyride','Glide above the midway to the north end of the park.');
+  mode='sky';panel('SOUTH TERMINAL','WestJet Skyride','Glide above the midway to the north end of the park.');
   button('Board Skyride',()=>{close();ride={o:dest,start:t,duration:12};player.visible=false;at('pEnter').textContent='Step off';at('pEnter').onclick=close});return
  }
  talk(dest)
 }
+let yaw=0,drag=null,admission=0,pressedAt=null,running=false,stepPhase=0;
+function entrance(stage){
+ admission=stage;at('park').classList.toggle('arriving',!!stage);
+ const card=at('gateCard'),btn=at('passBtn');
+ card.classList.toggle('pass',stage===2);
+ at('gateLine').textContent=stage===1?'Howdy! Pick up your free game ticket here.':stage===2?'DAY PASS  •  Admit one  •  ★ 12 game credits':'Welcome in! Drag the stick or use the arrow keys. Hold to run.';
+ btn.textContent=stage===1?'Get my ticket':stage===2?'Scan & enter':'Skip walk';
+ btn.onclick=()=>{tone(stage===1?590:880,.15,'triangle');if(stage===3){z=1.9;entrance(0)}else if(stage)entrance(stage+1)}
+}
+at('ridesNow').onclick=()=>{
+ close();mode='rides';panel('STAMPEDE PARK   /   RIDE PASS','Pick a ride','Your game pass includes every ride. Choose one to walk to the boarding point.');
+ for(const i of [20,10,9,21,22])button(stops[i].name+'  ·  '+(['Aerial crossing','Giant wheel','Merry-go-round','Flying chairs','Drop tower'][[20,10,9,21,22].indexOf(i)]),()=>go(stops[i]),'pList');
+ button('See the map',directory)
+};
 function walk(dt,dx,dz){
+ if(dx||dz)pressedAt??=performance.now();else pressedAt=null;
+ running=pressedAt!==null&&performance.now()-pressedAt>=460;
+ pad.classList.toggle('running',running);
  if(dx||dz){target=null;route=[];first=false}
- const velocity=target?11:boost>t?10:6.8;
+ const velocity=target?9:(running?8.2:3.1)*(boost>t?1.3:1);
  if(route.length){
   const [a,b]=route[0],d=Math.hypot(a-x,b-z);
   if(d<=velocity*dt){x=a;z=b;route.shift();if(!route.length)arrive();return [0,0]}
   dx=(a-x)/d;dz=(b-z)/d
  }
  const k=velocity*dt/Math.max(1,Math.hypot(dx,dz));
- const allowed=(a,b)=>Math.abs(a-nearest(lanes,a))<=4.5||Math.abs(b-nearest(crossings,b))<=1.9;
+ const allowed=(a,b)=>Math.abs(a-nearest(lanes,a))<=4.5||Math.abs(b-nearest(crossings,b))<=2.25||!stops.some(o=>Math.abs(a-o.bx)<4.3&&Math.abs(b-o.z)<4.15)&&Math.hypot(a-10,b+40)>4.7&&Math.abs(a)<26;
  const u=clamp(x+dx*k,-26.5,26.5),v=clamp(z+dz*k,-55,8);
- if(allowed(u,z))x=u;if(allowed(x,v))z=v;
+ if(target||allowed(u,z))x=u;if(target||allowed(x,v))z=v;
  return [dx,dz]
 }
 function navigation(){
  let best=Infinity;for(const o of stops){const d=Math.hypot(o.x-x,o.z-z);if(d<best){near=o;best=d}}
  if(target)near=target;
  const o=near;
- at('pArea').textContent=place()+(boost>t?' · ⚡ '+Math.ceil(boost-t)+'s':'');
- at('pInfo').textContent=target?'Walking to '+o.name:first?'Drag the stick or use arrow keys':best<2.5?o.name:'Nearby · '+o.name;
- at('pEnter').textContent=target?'Stop walking':first?'Find food & shops':o.price?'Shop · ★'+o.price:o.kind==='camp'?'Visit camp':o.kind==='sky'?'Ride Skyride':'Visit '+o.name;
- at('pEnter').onclick=()=>{if(target){target=null;route=[]}else if(first)directory('Food & shops');else go(o)};
+ at('pArea').textContent=place()+(running?' · Running':'')+(boost>t?' · ⚡ '+Math.ceil(boost-t)+'s':'');
+ at('pInfo').textContent=target?'Walking to '+o.name:first?'Drag to look · Hold stick to run':best<2.5?o.name:'Nearby · '+o.name;
+ at('pEnter').textContent=target?'Stop walking':first?'Explore rides':o.price?'Shop · ★'+o.price:o.kind==='camp'?'Visit camp':o.kind==='sky'?'Ride Skyride':'Visit '+o.name;
+ at('pEnter').onclick=()=>{if(target){target=null;route=[]}else if(first)at('ridesNow').click();else go(o)};
  drawPlan(mini)
 }
 at('pWallet').onclick=inventory;mini.onclick=()=>directory();
@@ -6095,9 +6141,9 @@ at('pWallet').onclick=inventory;mini.onclick=()=>directory();
 const root=new T.Scene(),cam=new T.PerspectiveCamera(57,1,.1,220),props=group(root),people=[],held=new Set(),seen=new Set();
 let active=false,built=false,x=0,z=6,t=0,ax=0,az=0,near=null,event=null,ride=null,partyEnd=0,fx=[],fire=0,mode='',lastBeat=0;
 const game=$('pGame'),c=game.getContext('2d'),sky=$('sparks'),f=sky.getContext('2d'),colors=['#ff5869','#ffd057','#4de2ce','#ba88ff'];
-let wheel,round,avatar,guide,avatarShade;
-function visitor(parent,x,z,i,job){
- const g=group(parent,x,0,z),trunk=group(g),skin=[0xe69b60,0x995633,0xffc58a,0x613525,0xc57e51][i%5],shirt=[red,0x12ab9c,0xffab1c,0x1575a9,0xb84d96,0xf15636,0xffe5ad][i%7],hat=[0xefb15e,0xffefcf,0x6d3731][i%3];
+let swings,lift,arch,wheel,round,avatar,guide,avatarShade;
+function visitor(parent,x,z,i,job,role=''){
+ const g=group(parent,x,0,z),trunk=group(g),skin=[0xe69b60,0x995633,0xffc58a,0x613525,0xc57e51][i%5],shirt=role?(role==='POLICE'?0x162847:0xc7ee39):[red,0x12ab9c,0xffab1c,0x1575a9,0xb84d96,0xf15636,0xffe5ad][i%7],hat=[0xefb15e,0xffefcf,0x6d3731][i%3];
  const boots=[];for(const s of [-1,1]){
   const leg=group(g,s*.12,.68,0);boots.push(leg);
   cyl(leg,0x253456,0,-.29,0,.116,.092,.61);box(leg,boot,0,-.59,.04,.19,.2,.32);bake(leg);
@@ -6107,11 +6153,18 @@ function visitor(parent,x,z,i,job){
  ball(trunk,skin,0,1.5,0,.264,.31,.26);ball(trunk,hair,0,1.58,-.085,.275,.29,.21);
  for(const s of [-1,1])ball(trunk,ink,s*.091,1.51,.241,.023,.037,.02);
  ball(trunk,skin,0,1.44,.262,.045,.035,.035);curve(trunk,hair,[[-.056,1.385,.232],[0,1.37,.24],[.056,1.385,.232]],.01,5);
+ if(role){
+  cyl(trunk,ink,0,1.747,0,.238,.28,.19);box(trunk,ink,0,1.69,.225,.43,.032,.31);
+  box(trunk,gold,0,1.746,.267,.087,.078,.02);box(trunk,ink,.22,1.2,.15,.1,.17,.11);
+  cyl(trunk,white,0,.87,0,.251,.249,.047);
+  for(const side of [-1,1])sign(g,role,0,1.072,side*.282,.51,.164,'#102439','#ffffff',side<0?pi:0);
+  starShape(trunk,gold,-.12,1.22,.246,.067)
+ }else if(job||i%4!==1){
  cyl(trunk,hat,0,1.744,0,.425,.43,.054,16);cyl(trunk,hat,0,1.847,0,.214,.279,.217,14);cyl(trunk,red,0,1.8,0,.272,.277,.065);
- if(i%3===0)ball(trunk,hair,0,1.32,-.23,.16,.31,.115);
+ }else ball(trunk,hair,0,1.72,0,.284,.168,.276);if(!role&&i%3===0)ball(trunk,hair,0,1.32,-.23,.16,.31,.115);
  bake(trunk);shadow(g,0,0,1.35,1,.72,.027);
  g.scale.setScalar(job?1:.74+.23*(i%4)/3);
- people.push({g,trunk,boots,i,x,z,job});return g
+ people.push({g,trunk,boots,i,x,z,job,role});return g
 }
 function build(){
  built=true;root.fog=new T.Fog(0xffbc94,23,108);
@@ -6130,12 +6183,6 @@ function build(){
  const stadium=arena();stadium.position.set(-45,0,-9);root.add(stadium);
  band=cyl(faceRig,new T.MeshLambertMaterial({color:0xe44052}),0,.325,.009,.424,.451,.101,32);band.scale.z*=.94;band.rotation.x=.08;band.visible=false;
  const grass=0x498c64;
- for(const lane of lanes){
-
-  for(const side of [-1,1])for(let j=0;j<3;j++){
-   const zz=-4-j*20;box(st,0xf3bb78,lane+side*4.67,.016,zz,.37,.022,15.5)
-  }
- }
  for(const zz of crossings){
   box(st,0xd19a6c,0,.012,zz,54,.007,4);
   for(const u of [-11,11])for(let k=-4;k<=4;k++)box(st,0xf3b481,u+k*.89,.022,zz,.44,.008,3.1);
@@ -6146,8 +6193,8 @@ function build(){
   curve(st,ink,line,.024,24)
  }
  for(const u of [-1,1]){box(st,0x9b2339,u*5,2.5,3.6,.42,5,.42);for(let j=0;j<10;j++)ball(st,gold,u*5,.35+.46*j,3.85,.096,.096,.096,true)}
- box(st,0x711d2b,0,4.52,3.61,10,.59,.28);
- sign(st,'STAMPEDE PARK',0,4.52,3.85,4.6,.94,'#921f33','#fff2b9');
+ const lintel=box(root,0x711d2b,0,4.52,3.61,10,.59,.28);
+ arch=group(root);arch.add(lintel);sign(arch,'STAMPEDE PARK',0,4.52,3.85,7.65,1.15,'#921f33','#fff2b9');
  for(let j=0;j<19;j++)ball(st,gold,(j-9)*.52,5.08,3.86,.076,.076,.076,true);
  for(const [xx,zz,label,hue] of [[-21,-61,'BMO CENTRE',0x95544b],[-33,-28,'BIG FOUR',0x965546],[32,-22,'AGRICULTURE',0x923234]]){
   const b=group(st,xx,0,zz);if(zz!==-61)b.rotation.y=-Math.sign(xx)*pi/2;
@@ -6184,6 +6231,25 @@ function build(){
 
  for(const o of stops){
   const s=o.side,g=group(st,o.bx,0,o.z);g.rotation.y=-s*1.04;
+  if(o.kind==='swings'||o.kind==='drop'){
+   const high=o.kind==='drop',h=high?20:8;
+   cyl(g,teal,0,.21,0,3.12,3.41,.42,32);
+   cyl(g,red,0,h/2,0,.39,.69,h,16);
+   for(let j=1;j<h;j++)cyl(g,j%2?gold:vanilla,0,j,0,.68-j*.013,.69-j*.013,.2);
+   sign(g,o.name.toUpperCase(),0,h+.83,0,5,1.29,'#831741');
+   const top=group(root,o.bx,0,o.z);
+   if(high)lift=top;else swings=top;
+   cyl(top,red,0,high?0:7.63,0,high?2.5:.62,high?2.5:3.17,high?.35:1.3,24);
+   for(let i=0;i<12;i++){
+    const a=i*tau/12,b=group(top);b.rotation.y=a;
+    const color=[teal,red,0xffbe32,0x734cc4][i%4];
+    if(!high)for(const k of [-1,1])rod(b,ink,[k*.28,7,2.76],[k*.37,2.72,3.8],.034);
+    const seat=group(b,0,high?.3:2.68,high?2.13:3.8);
+    box(seat,color,0,.33,-.34,.9,.85,.15);box(seat,color,0,0,0,.9,.18,.8);
+    box(seat,gold,0,.39,.36,.88,.072,.07);ball(b,white,0,high?-.1:7,high?2.52:3.16,.122)
+   }
+   bake(top);continue
+  }
   if(o.price){
    const bg=['#8c1d32','#0c7877','#534097','#cb4832'][o.i%4];
    box(g,bg,0,1.69,-.5,5.8,3.37,1.68);box(g,ink,0,1.87,.36,5.12,1.97,.06);box(g,bg,0,.51,1.64,5.59,1.02,.84);
@@ -6230,10 +6296,35 @@ function build(){
   }
   for(let k=0;k<3;k++){let q=2.85+k*.22;rod(b,vanilla,[2.6,1,2],[q,3.9+.3*(k%2),2],.013);ball(b,[red,cyan,0xffb732][k],q,3.9+.3*(k%2),2,.224,.32,.22)}
  }
+ // Admission windows, striped awnings and gate scanners.
+ for(const side of [-1,1]){
+  const q=group(st,side*2.48,0,9.3);
+  box(q,0x951731,0,.51,0,2.77,1.02,1.75);box(q,vanilla,0,1.04,.73,2.91,.11,.55);
+  for(const k of [-1,1])box(q,red,k*1.24,1.62,.64,.12,2.1,.12);
+  for(let k=-4;k<=4;k++)box(q,k%2?red:vanilla,k*.34,2.4,.08,.343,.23,2.38).rotation.x=.15;
+  sign(q,side===1?'PASSES':'TICKETS',0,2.73,1.02,2.64,.76,'#a51738');
+  for(let k=-4;k<=4;k++)ball(q,gold,k*.32,2.15,1.27,.055);
+  box(st,ink,side*.98,.49,4.3,.28,.98,.48);box(st,0x33ffbb,side*.98,1,4.3,.31,.08,.49);
+ }
  // Bake the booth structures separately from the animated hosts.
  for(const p of people)root.attach(p.g);
  bake(st);for(const p of people)if(p.job)p.g.rotation.y=-stops[p.i].side*.97;
  for(let j=0;j<28;j++)visitor(root,(j%2?1:-1)*(1.45+j%3*.78),6-(j*17)%59,j+12,false);
+ for(const side of [-1,1]){
+  visitor(root,side*2.48,9.47,52+side,false);people.at(-1).fixed=true;
+  visitor(root,side*1.53,5.75,93+side,false,side===1?'SECURITY':'POLICE');people.at(-1).fixed=true;
+  for(let k=0;k<4;k++){visitor(root,side*(2.53+.19*(k%2)),10.92+k*.94,64+k+side*5,false).rotation.y=pi;people.at(-1).fixed=true}
+ }
+ for(let j=0;j<40;j++){
+  visitor(root,0,0,101+j,false,j%10===0?(j%20?'POLICE':'SECURITY'):'');
+  people.at(-1).crossing=j
+ }
+ for(const lane of lanes)for(let j=0;j<10;j++){
+  visitor(root,lane+(j%2?1:-1)*(.65+(j%4)*.63),-22,155+j+lane,false,j===3?'POLICE':j===8?'SECURITY':'');people.at(-1).roam=true
+ }
+ for(const o of stops.filter(o=>o.price))for(let j=0;j<3;j++){
+  visitor(root,o.x-o.side*(.25+j*.49),o.z+1.05+j*.71,181+o.i+j,false).rotation.y=o.side*2.35;people.at(-1).fixed=true
+ }
  avatarShade=shadow(root,0,0,1.9,1.3,.8,.032);
  guide=group(root);ring(guide,gold,0,0,0,.84,.048).rotation.x=pi/2;starShape(guide,gold,0,2.45,0,.24);
 }
@@ -6242,7 +6333,7 @@ function start(deadline=0){
  initAudio();ping('play');if(!built)build();active=true;partyEnd=deadline;musicOn=false;
  $('railPanel').hidden=true;$('start').hidden=$('over').hidden=$('hud').hidden=true;document.body.classList.remove('results');document.body.classList.add('inPark');
  $('park').hidden=false;root.add(player);player.scale.setScalar(.92);player.rotation.set(0,0,0);horse.rotation.set(0,0,0);
- x=0;z=7.6;initVisit();seen.clear();S.dist=S.coins=S.stars=0;S.run=false;S.dead=false;mode='';near=null;S.zone='midway';held.clear();ax=az=0;fire=0;
+ yaw=0;drag=null;x=0;z=deadline?1.9:13.4;initVisit();pressedAt=null;running=false;entrance(deadline?0:1);seen.clear();S.dist=S.coins=S.stars=0;S.run=false;S.dead=false;mode='';near=stops[0];S.zone='midway';held.clear();ax=az=0;fire=0;
  $('pRank').textContent='';$('pInfo').textContent='Walk with the stick or arrows · Grounds opens the map';
  $('pEnter').textContent='Explore the midway';$('pEnter').onclick=directory;
  $('pBack').onclick=close; $('pMap').onclick=directory;$('pHome').onclick=()=>summary(false);
@@ -6294,6 +6385,11 @@ const gossip=[
 ];
 let chatting=null;
 function meetGuest(p){
+ if(p.role){
+  chatting=p;mode='chat';p.g.rotation.y=Math.atan2(x-p.g.position.x,z-p.g.position.z);
+  panel(p.role+'  /  STAMPEDE PARK','Need directions?',p.role==='POLICE'?'“Meeting friends? Try the big wheel at the end of the midway. I can mark it for you.”':'“The Skyride takes you across the grounds. I can show you where to board.”');
+  button('Show me the way',()=>go(stops[p.role==='POLICE'?10:20]));button('Park map',directory);return
+ }
  const [name,line,yes,i,reply]=gossip[p.i%gossip.length];chatting=p;mode='chat';
  p.g.rotation.y=Math.atan2(x-p.g.position.x,z-p.g.position.z);
  panel('ON THE MIDWAY',name,'“'+line+'”');
@@ -6303,11 +6399,24 @@ function meetGuest(p){
 }
 const picker=new T.Raycaster();
 canvas.addEventListener('pointerdown',e=>{
- if(!active||mode||ride)return;
+ if(!active||mode||ride||admission)return;
+ e.stopImmediatePropagation();canvas.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,u:e.clientX,v:e.clientY,yaw,moved:false}
+},true);
+canvas.addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId||mode||ride)return;
+ if(Math.hypot(e.clientX-drag.u,e.clientY-drag.v)>8)drag.moved=true;
+ if(drag.moved)yaw=drag.yaw+(e.clientX-drag.u)*4/innerWidth
+},true);
+canvas.addEventListener('pointercancel',()=>{drag=null},true);
+canvas.addEventListener('pointerup',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const moved=drag.moved;drag=null;if(moved)return;
+ if(!active||mode||ride||admission)return;
  e.stopImmediatePropagation();
  const r=canvas.getBoundingClientRect();
  picker.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},cam);
- const guest=people.filter(p=>!p.job&&Math.abs(p.g.position.z-z)<14).map(p=>[p,picker.ray.distanceToPoint(p.g.position.clone().add(new V(0,1,0)))]).sort((a,b)=>a[1]-b[1])[0];
+ const guest=people.filter(p=>p.g.visible&&!p.job&&Math.abs(p.g.position.z-z)<14).map(p=>[p,picker.ray.distanceToPoint(p.g.position.clone().add(new V(0,1,0)))]).sort((a,b)=>a[1]-b[1])[0];
  if(guest&&guest[1]<.78){meetGuest(guest[0]);return}
  let closest=1e3,stop;
  for(const o of stops){const d=picker.ray.distanceToPoint(new V(o.bx,2,o.z));if(d<2.6&&d<closest){closest=d;stop=o}}
@@ -6318,12 +6427,13 @@ const pad=$('pPad');
 function steer(e){const r=pad.getBoundingClientRect(),u=(e.clientX-r.left-r.width/2)*3/r.width,v=(e.clientY-r.top-r.height/2)*3/r.height,l=Math.max(1,Math.hypot(u,v));ax=u/l;az=v/l;pad.firstElementChild.style.transform='translate('+ax*62+'%,'+az*62+'%)'}
 pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);steer(e)};
 pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))steer(e)};
-pad.onlostpointercapture=()=>{ax=az=0;pad.firstElementChild.style.transform=''};
+pad.onlostpointercapture=()=>{pressedAt=null;ax=az=0;pad.firstElementChild.style.transform=''};
 addEventListener('blur',()=>{held.clear();ax=az=0});
 for(const type of ['keydown','keyup'])addEventListener(type,e=>{
  if(!active||$('raceBox').open)return;
  e.stopImmediatePropagation();let k=e.key.toLowerCase();
- if(type==='keyup'){held.delete(k);return}
+ if(admission){if(type==='keydown'&&!e.repeat&&['enter',' '].includes(k)){e.preventDefault();at('passBtn').click()}return}
+ if(type==='keyup'){held.delete(k);if(!held.size)pressedAt=null;return}
  if(k==='escape'&&mode!=='finished'){mode||ride?close():directory();return}
  if(mode||ride){if(event&&['flip','ring','wagon'].includes(event.k)&&k===' '&&!e.repeat){e.preventDefault();hit(360,210)}return}
  if(k==='m'){directory();return}
@@ -6343,20 +6453,38 @@ function framePark(dt){
  if(!mode&&!ride){
   const key=(a,b)=>Number(held.has(a)||held.has(b));
   let dx=ax+key('d','arrowright')-key('a','arrowleft'),dz=az+key('s','arrowdown')-key('w','arrowup'),l=Math.max(1,Math.hypot(dx,dz));
-  [dx,dz]=walk(dt,dx,dz);
+  if(admission){
+   dx=0;dz=0;
+   if(admission===3){z=Math.max(1.9,z-dt*4.8);dz=-1;if(z<=1.9)entrance(0)}
+  }else [dx,dz]=walk(dt,dx*cos(yaw)+dz*sin(yaw),dz*cos(yaw)-dx*sin(yaw));
   if(dx||dz)player.rotation.y=Math.atan2(-dx,-dz);
   chatPose(hero,0,t,false);
-  if(dx||dz){const a=sin(t*12);body.position.y+=.085*Math.abs(a);for(const j of joints){j.arm.rotation.x=-a*j.side*.74;j.thigh.rotation.x=a*j.side*.86;j.shin.rotation.x=-.6*Math.max(0,cos(t*12)*j.side)}}
+  if(dx||dz){stepPhase+=dt*(running||target?13:7);const a=sin(stepPhase);body.position.y+=.085*Math.abs(a);for(const j of joints){j.arm.rotation.x=-a*j.side*.74;j.thigh.rotation.x=a*j.side*.86;j.shin.rotation.x=-.6*Math.max(0,cos(stepPhase)*j.side)}}
   navigation()
  }
  player.position.set(x,0,z);avatarShade.position.set(x,.03,z);
- guide.position.set(near.x,.07,near.z);guide.children[1].position.y=2.47+.11*sin(t*3);guide.children[1].rotation.y=t;
+ guide.visible=!admission&&!ride;avatarShade.visible=!ride;guide.position.set(near.x,.07,near.z);guide.children[1].position.y=2.47+.11*sin(t*3);guide.children[1].rotation.y=t;
  for(const p of people){
-  if(p===chatting)continue;if(!p.job&&p.i%6===0&&Math.abs(p.x)<10){p.g.position.z=-29+(p.i%4)*.74;p.g.rotation.y=.3*sin(t*3+p.i);p.trunk.position.y=.13*Math.abs(sin(t*4));p.trunk.rotation.z=.2*sin(t*4);p.boots.forEach((b,i)=>b.rotation.x=.65*Math.max(0,sin(t*4+i*pi)))}else if(!p.job){let a=t*(.32+p.i%4*.054)+p.i;
+  if(p===chatting)continue;
+  if(p.crossing!==undefined||p.roam){
+   const j=p.crossing??p.i,a=t*(.048+(j%5)*.006)+j*2.399;
+   if(p.roam){p.g.position.set(p.x+.39*sin(2*a),0,-24+27*cos(a));p.g.rotation.y=Math.atan2(.78*cos(2*a),-27*sin(a))}
+   else{p.g.position.set(24*sin(a),0,crossings[j%4]+1.16*cos(3*a));p.g.rotation.y=Math.atan2(24*cos(a),-3.48*sin(3*a))}
+   p.boots.forEach((b,i)=>b.rotation.x=(i?1:-1)*sin(t*6+j)*.48);p.trunk.position.y=.046*Math.abs(cos(t*6+j))
+  }else if(p.fixed){p.trunk.rotation.z=.04*sin(t*2+p.i)}
+  else if(!p.job&&p.i%6===0&&Math.abs(p.x)<10){p.g.position.z=-29+(p.i%4)*.74;p.g.rotation.y=.3*sin(t*3+p.i);p.trunk.position.y=.13*Math.abs(sin(t*4));p.trunk.rotation.z=.2*sin(t*4);p.boots.forEach((b,i)=>b.rotation.x=.65*Math.max(0,sin(t*4+i*pi)))}else if(!p.job){let a=t*(.32+p.i%4*.054)+p.i;
    p.g.position.z=p.z+3.7*sin(a);p.g.position.x=p.x+.38*cos(a);p.g.rotation.y=Math.atan2(-.38*sin(a),3.7*cos(a));
    p.boots.forEach((b,i)=>b.rotation.x=(i?1:-1)*sin(t*6+p.i)*.52);p.trunk.position.y=.046*Math.abs(cos(t*6+p.i))
   }else p.trunk.rotation.z=.07*sin(t*2+p.i)
  }
+ for(const p of people){
+  const a=p.g.position.x-x,b=p.g.position.z-z;
+  p.g.visible=!!ride||((b*cos(yaw)+a*sin(yaw)<-.65||b*cos(yaw)+a*sin(yaw)>6||Math.abs(a*cos(yaw)-b*sin(yaw))>.76)&&Math.hypot(a,b)<36);
+ }
+ const dropY=u=>1.24+16*(u<.57?.5-.5*cos(pi*u/.57):u<.67?1:u<.91?1-((u-.67)/.24)**2:.047*Math.abs(sin((u-.91)*pi/.09)));
+ swings.rotation.y=ride?.o.kind==='swings'?(t-ride.start)*tau/10:t*.55;
+ lift.position.y=dropY(ride?.o.kind==='drop'?clamp((t-ride.start)/10):t%10/10);
+ arch.visible=z>3&&!ride;
  const rot=t*.22;wheel.getObjectByName('wheel').rotation.z=rot;
  for(let k of [0,1]){let seats=wheel.getObjectByName('cabins'+k);for(let j=0;j<16;j++){let u=tau*j/16+rot;seats.setMatrixAt(j,cabMat.makeTranslation(9.01*cos(u),10.5+9.01*sin(u),0))}seats.instanceMatrix.needsUpdate=true}
  round.rotation.y=t*.52;cam.aspect=w/h;cam.fov=w<h?65:55;cam.updateProjectionMatrix();
@@ -6369,17 +6497,36 @@ function framePark(dt){
  cam.position.set(x+clamp((centre-x)*.16,-.51,.51)*(1-cross)-sin(viewAngle)*radius,3.42+cross*4.2,z+cos(viewAngle)*radius);
  cam.lookAt(x+viewAngle*3.55,1.56+.36*Math.abs(viewAngle),z-2.1*(1-Math.abs(viewAngle))+cross*1.65);
  sky.style.pointerEvents='none';skyUniform.k.value=.2;skyUniform.time.value=t;
+ if(yaw&&!ride){
+  const back=gap>3?2.4:4.85;
+  cam.position.set(x+back*sin(yaw),gap>3?4.6:2.95,z+back*cos(yaw));
+  cam.lookAt(x-2*sin(yaw),1.43,z-2*cos(yaw))
+ }
+ if(admission){cam.position.set(0,2.66,z+(w<h?8.65:5.1));cam.lookAt(0,2.24,z-3)}
  if(ride){
   const u=clamp((t-ride.start)/ride.duration),a=u*tau,kind=ride.o.kind;
-  if(kind==='sky'){cam.position.set(16.45,6.71,5-57*u);cam.lookAt(4,1,-12-48*u);if(u>=1){close();x=22;z=-54;return}}
+  if(kind==='sky'){cam.position.set(16.36,3.2+5.1*sin(pi*u)**.52,5-57*u);cam.lookAt(7,1,-11-51*u);if(u>=1){close();x=22;z=-54;return}}
   if(kind==='ride'){cam.position.set(-3+8*sin(a),3+8*(1-cos(a)),-54);cam.lookAt(0,2,-21);skyUniform.k.value=.12}
-  if(kind==='spin'){cam.position.set(10+3*cos(a),2.13+.26*sin(4*a),-40+3*sin(a));cam.lookAt(10+9*cos(a+.6),1.8,-40+9*sin(a+.6))}
+  if(kind==='spin'){const angle=round.rotation.y;cam.position.set(10+3.26*sin(angle),2.93+.14*sin(4*a),-40+3.26*cos(angle));cam.lookAt(10+3.65*sin(angle+.89),1.92,-40+3.65*cos(angle+.89))}
+  if(kind==='swings'){const d=swings.rotation.y;cam.position.set(-14.45+3.8*sin(d),3.81+.15*sin(3*d),-9+3.8*cos(d));cam.lookAt(-14.45+7*sin(d+.95),1.67,-9+7*cos(d+.95))}
+  if(kind==='drop'){cam.position.set(27.36,lift.position.y+1.51,-39);cam.lookAt(12,1,-35)}
+  if(['drop','swings'].includes(kind)&&u>=1){close();return}
   if(kind==='show'){cam.position.set(0,1.8,-34);cam.lookAt(-1,9,-60);sky.style.pointerEvents='auto';skyUniform.k.value=.02;if(t>fire){fire=t+.49;burstAt(w*(.14+Math.random()*.72),h*(.17+Math.random()*.34))}}
   $('pInfo').textContent=ride.o.name+' · '+Math.ceil((1-u)*ride.duration)+'s';
   if(u>=1){sky.style.pointerEvents='none';award(ride.o,3)}
  }
  if(sky.width!==w||sky.height!==h){sky.width=w;sky.height=h}
- f.clearRect(0,0,w,h);for(const p of fx){p.x+=dt*p.u;p.y+=dt*p.v;p.v+=dt*121;p.life-=dt;f.globalAlpha=clamp(p.life);f.fillStyle=p.color;f.fillRect(p.x,p.y,4,5)}fx=fx.filter(p=>p.life>0);
+ f.clearRect(0,0,w,h);
+ if(ride&&['ride','sky','drop','swings'].includes(ride.o.kind)){
+  f.save();const rim=ride.o.kind==='sky'?'#007c83':'#b3233b';
+  for(const side of [0,1]){
+   f.fillStyle=rim;f.fillRect(side*(w-14),0,14,h);
+   f.fillStyle='#ffdd96';f.fillRect(4+side*(w-14),0,3,h)
+  }
+  f.fillStyle=rim;f.fillRect(0,h*.787,w,16);f.fillStyle='#ffdda1';f.fillRect(0,h*.787,w,3);
+  f.restore()
+ }
+for(const p of fx){p.x+=dt*p.u;p.y+=dt*p.v;p.v+=dt*121;p.life-=dt;f.globalAlpha=clamp(p.life);f.fillStyle=p.color;f.fillRect(p.x,p.y,4,5)}fx=fx.filter(p=>p.life>0);
  if(event?.k==='wagon'&&t-event.begin>=10.8){const o=event.o;event=null;mode='talk';panel('GRANDSTAND','Photo finish','The blue wagon got there first. Tap when the white marker reaches mint.');button('Race again',()=>play(o));button('Midway',directory)}
  if(event)drawGame();
  if(!mode||t-lastBeat>.22){renderer.render(root,cam);lastBeat=t}

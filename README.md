@@ -7,11 +7,11 @@ Built with GPT-6.3 Astra (Medium)
 
 ## Enter Stampede Park
 
-<img src="Stampede-Park.png" width="300" alt="Entrance, park map, wallet and joystick on a phone">
+<img src="Stampede-Park.png" width="300" alt="South gate and ticket booths on a phone">
 
-Choose **Single Player** for an untimed visit or **Multiplayer** for a three-minute points challenge. Start at the south gate with 12 game credits. Drag the gold joystick or use WASD or the arrow keys. The blue dot tracks your position. Tap people nearby to chat.
+Choose **Single Player** for an untimed visit or **Multiplayer** for a three-minute points challenge. In solo mode, choose **Get my ticket → Scan & enter**. Walk through the south gate with 12 game credits. Timed multiplayer starts just inside with the same credits. Use the gold joystick, WASD or arrow keys to walk. Hold a direction for half a second to run. Drag across the scene to turn the camera. The blue dot tracks your position. Tap people nearby to chat.
 
-**Park map** opens 21 destinations. Tap a number or a name to watch your character walk there. A yellow line shows your route. Steer manually to take over. Follow the crossings between the midway, the Big Four and BMO Centre on one side, and Agriculture Trail and Community Park East on the other. Try the Skyride to cross the grounds from above.
+**Park map** opens 23 destinations. Tap a number or a name to watch your character walk there. A yellow line shows your route. Steer manually to take over. Follow the crossings between the midway, the Big Four and BMO Centre on one side, and Agriculture Trail and Community Park East on the other. Tap a uniformed police officer or security worker for directions. **Rides** opens five boarding routes.
 
 **Food & shops** filters the map. At a counter, choose Buy, then open your bag. Eat a snack for 25 seconds of faster walking or tap a visitor to share your first snack. Buy food from three different vendors in one visit to earn six extra credits. Visit Stampede Market to change your hat band. Credits, items and stamps reset each visit. Choose **Finish → End visit** to record the score.
 
@@ -38,6 +38,8 @@ Prices are invented for gameplay. There are no real orders or charges. Purchases
 | Agriculture Building and Nutrien Western Event Centre | Match care requests and guide a rider around the barrels |
 | Coca-Cola Stage and Big Four Roadhouse | Repeat a melody or learn a dance pattern |
 | Community tent | Help neighbours find support and learn about United Way |
+| WestJet Skyride | Cross the grounds in an aerial chair |
+| Prairie swings and Sky drop | Try two fictional rides above the midway and barns |
 | Carousel and Superwheel | Take a moving 3D ride through the grounds or up above the park |
 | GMC Stadium | Drive a chuckwagon or light up the evening sky with fireworks |
 
