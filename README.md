@@ -43,6 +43,10 @@ Choose **Visit United Way** and take the elevator to 4. Maya, a fictional recept
 
 [Start a night drive](https://emma-amechi.github.io/stampede-dash/city.html#nightdrive) or select **Travel → Car** or **Taxi**. Hold ↑ to drive and use ← or → while moving to steer. On a phone, hold forward with one finger and steer with the other. Release the steering control to return to the centre. Turn at stops as usual.
 
+At downtown traffic lights you can move only on **green**. **Yellow** stops travel before **red**, and a countdown shows when your direction turns green again. A queued trip resumes when the signal turns green and the way is clear. These are simulated signals. The wider road map has no traffic lights.
+
+Cars and taxis brake automatically for road vehicles in their path on both maps. If you steer into a busy lane, release the steering control to let the car return to the centre. Automatic braking preserves your points.
+
 Hitting a building ends the exploration run. Choose **Restart now** or wait three seconds to restart in the same vehicle at 6 Ave SW and 1 St SW. The reset clears points, route, collectibles, quiz and tour progress. It leaves donations and the separate race untouched.
 
 ### Finding your way
