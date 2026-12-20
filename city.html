@@ -500,7 +500,7 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 @media(max-width:760px){#roadsPanel #roadsList{max-height:none}#city #roadsPanel button{min-height:36px}#city #cityLabel{font-size:9px}#city #cityClock{font-size:11px}}
 @media(max-height:450px){#city #cityClock{min-height:17px;font-size:10px}#city #corner .visitBtn{font-size:10px}}
 </style>
-<div id="city" hidden>
+<div id="city" hidden><div id="seam" style="position:absolute;inset:0;background:#142738;opacity:0;pointer-events:none;z-index:1"></div>
 <section id="roadsPanel" hidden>
 <div class="glass">
 <div class="rowx"><button data-do="closeRoads">Close ✕</button><button data-do="core" class="mint">Downtown core</button><button data-do="visitUW">Visit United Way</button></div>
@@ -508,7 +508,7 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 <div class="mapGrid"><div>
 <canvas id="fullNet" width="1250" height="850"></canvas>
 <p id="roadDetail"></p><div class="rowx" id="tripButtons"></div>
-<p class="sub">Tap any street or select a name. Gold shows your route. Routes allow travel in both directions. This is a game map with simplified junctions, not live directions.</p>
+<p class="sub">Tap a street or search by name. The yellow dot marks your starting junction. Choose To core to travel back. Gold shows your route. Routes allow travel in both directions. This is a game map with simplified junctions, not live directions.</p>
 <div class="rowx"><button data-do="officeRoad">11 Ave · United Way</button><button data-do="eastCoffee">Tim Hortons · 345 6 Ave SE</button></div>
 <p class="sub">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL · <a href="streets.json" download>Road data</a></p>
 </div><div><input id="roadSearch" type="search" placeholder="Find a street or avenue" aria-label="Search roads"><div id="roadsList"></div></div></div>
@@ -1253,7 +1253,7 @@ function lifeAction(k){
   show('directory','Street outreach','<p>A volunteer checks in with a neighbour resting on the sidewalk. People dealing with housing insecurity or substance use can face barriers to support. A person’s appearance can’t tell us their story.</p><p>In Calgary, 211 helps people find local community services.</p>'+link('https://calgaryunitedway.org/about-us/contact/','Learn about 211'));return true
  }
  if(k==='school'){
-  D.auto=false;D.weekday=true;D.hour=8;D.clock='08:00';D.weather='Dry';localTime();if(D.net)backCore();travel(grid[14],true);D.dir=D.yaw=1;D.schoolView=true;info();return true
+  D.auto=false;D.weekday=true;D.hour=8;D.clock='08:00';D.weather='Dry';localTime();if(D.net)land(closeCore(R.x,R.z));travel(grid[14],true);D.dir=D.yaw=1;D.schoolView=true;info();return true
  }
  if(k==='endSchool'){D.schoolView=false;info();return true}
  if(k==='clock'){
@@ -1324,11 +1324,12 @@ function lineNet(c,mini=false){
  }
  g.strokeStyle='#ffc052';g.lineWidth=mini?5:6;g.beginPath();for(const s of mini?R.route:preview)trace(s.e);g.stroke();
  function dot(x,z,r,col){g.beginPath();g.fillStyle=col;g.arc(X(x),Y(z),r,0,Math.PI*2);g.fill()}
+ if(!mini&&origin)dot(origin.x,origin.z,12,'#ffda68');
  if(!mini&&target){dot(target.x,target.z,15,'#ee4d48');dot(target.x,target.z,6,'#fff')}
  if(D.net){dot(R.x,R.z,10,'#ffda68');g.save();g.translate(X(R.x),Y(R.z));g.rotate(R.a);g.fillStyle='#ffda68';g.beginPath();g.moveTo(-7,-11);g.lineTo(0,-23);g.lineTo(7,-11);g.fill();g.restore()}
 }
 function chooseStreet(e,node){
- selected=e;target=node||e.a;origin=D.net?(R.route[0]?.v||R.here):homeEdge.a;
+ selected=e;target=node||e.a;origin=originPin();
  let plan=routeTo(origin,target);routeOK=!!plan;preview=plan||[];
  $('roadDetail').textContent=e.name+' · '+(!routeOK?'Separate segment. Use fast travel.':preview.length?Math.round(preview.reduce((a,s)=>a+s.e.len,0)/scale)+' m along game roads':'At this junction');
  $('tripButtons').innerHTML=(routeOK?btn('followRoad','Follow route','gold'):'')+btn('jumpRoad','Start here','mint')+link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.name+' Calgary Alberta'),'Google Maps');
@@ -1345,24 +1346,24 @@ function roadsList(){
 $('roadSearch').oninput=roadsList;
 function roadsPanel(){
  atlas.hidden=true;rp.hidden=false;hold=false;rp.scrollTop=0;$('roadSearch').value='';roadsList();
- chooseStreet(D.net?(R.route[0]?.e||R.chosen.e):homeEdge)
+ chooseStreet(D.net?(R.route[0]?.e||R.chosen.e):originPin().out[0].e,originPin())
 }
 function chooseTurn(s){
  R.chosen=s;R.heading=s.ang
 }
 function roadInfo(){
  if(!D.net||D.room)return;
- put('cityLabel','Greater Downtown · '+modeName());
  const e=R.route[0]?.e||R.chosen.e;
  put('cityLabel','Greater Downtown · '+modeName());put('cityLoc',e.name);
- put('cityHint',R.route.length?'Travelling · '+R.route.length+' segments':'← → Choose road · ↑ Go');
+ put('cityHint',R.route.length?(returning!==null?'To '+locate(grid[returning]):'To '+R.route[R.route.length-1].e.name)+' · '+Math.ceil((R.route.reduce((a,s)=>a+s.e.len,0)-Math.hypot(R.x-R.here.x,R.z-R.here.z))/scale)+' m':crossings.has(R.here.i)?locate(grid[crossings.get(R.here.i)]):'← → Choose road · ↑ Go');
  $('serviceTag').hidden=true;$('corner').hidden=false;$('cityFoot').hidden=false;
  ui.querySelector('[data-do=go]').disabled=false;
- $('context').innerHTML=(R.route.length?btn('stop','Stop at next point'):btn('mode','Travel · '+modeName(),'gold'))+'<div class="rowx">'+btn('roads','Streets','mint')+btn('core','Core')+'</div>';
+ $('context').innerHTML=(R.route.length?btn('stop','Stop at next point'):btn('mode','Travel · '+modeName(),'gold'))+'<div class="rowx">'+btn('roads','Streets','mint')+btn('core',crossings.has(R.here.i)?'Enter core':'To core')+'</div>';
  if(!R.route.length&&Math.hypot(R.x-officeEdge.a.x,R.z-officeEdge.a.z)<36)$('context').insertAdjacentHTML('afterbegin',btn('visitUW','Enter United Way','gold'));
  if(!R.route.length&&Math.hypot(R.x-eastEdge.a.x,R.z-eastEdge.a.z)<30)$('context').insertAdjacentHTML('afterbegin',btn('eastEnter','Tim Hortons','gold'))
 }
 function beginRoad(follow){
+ returning=null;manual=false;stopAfter=false;hold=false;fadeStreet();
  rp.hidden=true;atlas.hidden=true;if(D.room)leave();
  const carry=follow&&D.net?R.route.slice(0,1):[];
  D.net=true;history.replaceState(null,'','#streets');$('credit').hidden=false;D.moving=false;
@@ -1372,10 +1373,55 @@ function beginRoad(follow){
  if(!carry.length)R.a=R.heading;
  roadInfo()
 }
-function backCore(){history.replaceState(null,'','#downtown');rp.hidden=true;atlas.hidden=true;D.net=false;R.route=[];if(D.room)leave();D.moving=!!next;info()}
+// Matching junctions in the two coordinate systems, in row-major core order.
+const [junctions,outward]=[[737, 736, 726, 722, 497, 1014, 940, 1456, 712, 738, 1474, 727, 1089, 715, 1090, 1382, 611, 858, 1498, 1094, 1093, 1219, 719, 1216, 683, 682, 1053, 1826, 1361, 1095, 2803, 2136, 714, 1200, 1084, 1054, 1057, 509, 1193, 881, 974, 713, 1730, 1835, 1203, 1058, 1476, 1469, 2293, 979, 2973, 1410, 1838, 1927], {"0:0": 2738, "0:3": 744, "1:0": 2993, "2:0": 1726, "3:0": 3233, "4:0": 496, "5:0": 1015, "6:0": 4197, "7:0": 613, "8:0": 711, "8:1": 3765, "9:3": 1082, "17:1": 3770, "18:3": 1828, "26:1": 1002, "27:3": 2742, "36:3": 2445, "45:3": 1101, "47:2": 734, "51:2": 1712, "53:1": 2449, "53:2": 1700}];
+const pins=junctions.map(i=>R.nodes[i]);
+const crossings=new Map(junctions.map((i,k)=>[i,k]));
+const entrances=new Set(Object.keys(outward).map(key=>outward[key]+':'+junctions[+key.split(':')[0]]));
+let returning=null,manual=false,stopAfter=false;
+const closeCore=(x,z)=>pins.reduce((best,n,i)=>Math.hypot(n.x-x,n.z-z)<Math.hypot(pins[best].x-x,pins[best].z-z)?i:best,0);
+function originPin(){
+ if(D.net)return R.route[0]?.v||R.here;
+ let best=0,dist=Infinity;
+ grid.forEach((n,i)=>{const d=Math.hypot(n.X-D.x,n.Z-D.z);if(d<dist){dist=d;best=i}});
+ return pins[best]
+}
+function exitStep(){
+ const i=grid.indexOf(D.here),k=outward[i+':'+D.dir];
+ return k===undefined?null:pins[i].out.find(s=>s.v.i===k)
+}
+function fadeStreet(){
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('seam').animate([{opacity:.95},{opacity:0}],{duration:360});
+}
+function leaveGrid(s){
+ returning=null;manual=true;stopAfter=false;R.route=[s];R.here=s.u;R.x=s.u.x;R.z=s.u.z;
+ R.a=D.yaw*Math.PI/2;chooseTurn(s);next=dest=null;journey=[];D.net=true;D.moving=true;
+ history.replaceState(null,'','#streets');$('credit').hidden=false;fadeStreet();roadInfo()
+}
+function land(i){
+ const heading=Math.round(R.a*2/Math.PI);
+ D.dir=D.yaw=(heading%4+4)%4;D.net=false;R.route=[];returning=null;manual=false;D.arrivalDir=null;
+ next=dest=null;journey=[];D.here=grid[i];D.x=D.here.X;D.z=D.here.Z;
+ D.moving=false;notice='Downtown core';history.replaceState(null,'','#downtown');fadeStreet();info()
+}
+function backCore(){
+ rp.hidden=atlas.hidden=true;
+ if(D.room)leave();
+ if(!D.net){history.replaceState(null,'','#downtown');info();return}
+ const u=originPin(),i=closeCore(u.x,u.z);
+ if(!R.route.length&&crossings.has(u.i)){land(crossings.get(u.i));return}
+ const way=routeTo(u,pins[i]);
+ if(!way){
+  show('directory','Separate road section','<p>No connected route to the core from here.</p>'+btn('toCoreNow','Fast travel to '+locate(grid[i]),'gold'));return
+ }
+ R.route=R.route.slice(0,1).concat(way);returning=i;manual=false;stopAfter=false;hold=false;
+ if(R.route.length){chooseTurn(R.route[0]);roadInfo()}else land(i)
+}
+R.pins=pins;R.outward=outward;
 function roadAction(k){
  if(k==='roads'){roadsPanel();return true}
  if(k==='closeRoads'){rp.hidden=true;if(!D.net)history.replaceState(null,'','#downtown');return true}
+ if(k==='toCoreNow'){leave();land(closeCore(R.x,R.z));return true}
  if(k==='core'){backCore();return true}
  if(k.startsWith('street')){chooseStreet(named(roadNames[+k.slice(6)]));rp.scrollTop=0;return true}
  if(k==='officeRoad'||k==='eastCoffee'){chooseStreet(k==='officeRoad'?officeEdge:eastEdge);rp.scrollTop=0;return true}
@@ -1383,11 +1429,11 @@ function roadAction(k){
  if(!D.net||D.room)return false;
  if(k==='eastEnter'){setMode('Walk');show('cafe','Tim Hortons · 345 6 Ave SE','<p>Take a virtual coffee break.</p>'+btn('drink1','Latte','gold'));return true}
  if(k==='map'){roadsPanel();return true}
- if(k==='stop'){R.route.length=Math.min(R.route.length,1);hold=false;roadInfo();return true}
+ if(k==='stop'){returning=null;manual=false;stopAfter=true;R.route.length=Math.min(R.route.length,1);hold=false;roadInfo();return true}
  if(!['left','right','back','go'].includes(k))return false;
  if(R.route.length)return true;
  const options=R.here.out.slice().sort((a,b)=>a.ang-b.ang),i=options.indexOf(R.chosen);
- if(k==='go')R.route=[R.chosen];
+ if(k==='go'){manual=true;returning=null;stopAfter=false;R.route=[R.chosen]}
  else if(k==='back')chooseTurn(options.sort((a,b)=>Math.abs(norm(b.ang-R.a))-Math.abs(norm(a.ang-R.a)))[0]);
  else chooseTurn(options[(i+(k==='left'?-1:1)+options.length)%options.length]);
  roadInfo();return true
@@ -1399,9 +1445,11 @@ function updateRoad(dt){
  if(l>speed){R.x+=dx/l*speed;R.z+=dz/l*speed;return}
  R.here=step.v;R.x=R.here.x;R.z=R.here.z;R.route.shift();
  if(step.e.len>8)award('street'+step.e.id,10);
+ if(!R.route.length&&returning!==null){land(returning);return}
+ if(manual&&entrances.has(step.u.i+':'+step.v.i)){const held=hold;land(crossings.get(step.v.i));if(held&&heading())move();return}
  const choices=R.here.out.filter(t=>t.v!==step.u).sort((a,b)=>Math.abs(norm(a.ang-step.ang))-Math.abs(norm(b.ang-step.ang)));
  chooseTurn(R.route[0]||choices[0]||R.here.out[0]);
- if(!R.route.length&&hold&&choices.length)R.route=[R.chosen];
+ if(!R.route.length&&!stopAfter&&manual&&choices.length&&(hold||choices.length===1&&step.e.name===choices[0].e.name&&!crossings.has(step.v.i)))R.route=[R.chosen];
  if(!R.route.length){D.moving=false;hold=false}
  roadInfo()
 }
@@ -1414,22 +1462,23 @@ function info(){
  put('cityLoc',D.visit?'United Way · '+(D.level===1?'Lobby':'Floor '+D.level):D.room?p?.name||'Downtown':locate(D.here));
  put('cityHint',D.schoolView?'School pickup · Simulated':D.visit?'Virtual tour · 919 11 Ave SW':D.room?'Fictional activity · No purchases':next?'Toward '+locate(next):notice||p?.address||(D.here.z===3?'7 Avenue transit corridor':D.here.z===4?'8 Avenue · Stephen Avenue':'Turn with ← → and go with ↑'));
  if(D.room)return;
- let n=heading(),content='';
+ let n=heading(),exit=exitStep(),content='';
  if(next)content='<div class="sub">'+(dest?'Route to '+locate(dest):'Moving '+dirs[D.dir].toLowerCase())+'</div>'+btn('stop','Stop at next point');
  else{
   if(p)content+=btn('enter',(D.walk?'Enter ':'Visit ')+p.name,'gold');
-  else content+='<div class="sub">'+(n?'↑ '+locate(n):'Turn to follow the street')+'</div>';
+  else content+='<div class="sub">'+(n?'↑ '+locate(n):exit?'↑ Continue on '+exit.e.name:'Turn to follow the street')+'</div>';
   if(Math.hypot(D.x-211,D.z-82)<33)content+=btn('outreach','Meet outreach');
   content+='<div class="rowx">'+btn('mode','Travel · '+modeName())+btn('map','Places','mint')+'</div>';
  }
  $('context').innerHTML=content;
  if(D.schoolView)$('context').innerHTML=btn('endSchool','Leave school pickup','gold');
- ui.querySelector('[data-do=go]').disabled=!next&&!n;
+ ui.querySelector('[data-do=go]').disabled=!next&&!n&&!exit;
 }
 function move(){
  D.schoolView=false;
  if(D.net){roadAction("go");return}
  if(next||D.room)return;
+ if(!journey.length&&!heading()&&exitStep()){leaveGrid(exitStep());return}
  next=journey.shift()||heading();if(!next){notice='Turn to face a connected street';info();return}
  notice='';D.dir=D.here.links.indexOf(next);D.moving=true;info()
 }
@@ -1594,7 +1643,7 @@ function action(k){
   travelling=1.9;D.floor=k==='lift1'?12:20;show('lift','Going up','<p id="floor">Lobby</p>');return
  }
  switch(k){
- case 'help':atlas.hidden=true;show('directory','Explore Calgary','<p>Turn left or right, then go forward to the next stop. Hold forward for continuous travel. Down turns you around. Use WASD or arrow keys, E to enter, H to dismount and M for the map.</p><p>Select any destination for a guided ride or fast travel. Your horse waits outside.</p>'+btn('map','Open map','gold'));break;
+ case 'help':atlas.hidden=true;show('directory','Explore Calgary','<p>Turn left or right, then go forward to the next stop. Hold forward for continuous travel. Down turns you around. Keep going at a marked edge to join the wider street map. Use WASD or arrow keys, E to enter, H to dismount and M for the map.</p><p>Select any destination for a guided ride or fast travel. Your horse waits outside.</p>'+btn('map','Open map','gold'));break;
  case 'map':map();break;
  case 'closeMap':atlas.hidden=true;break;
  case 'exit':location.assign('./');break;
@@ -1673,7 +1722,7 @@ function update(dt){
     if(c){c.taken=true;award('coin'+c.i,10)}
    }
    if(d<=travel){D.here=next;D.x=next.X;D.z=next.Z;D.moving=false;next=null;
-    if(journey.length)move();else{let arrived=!!dest;dest=null;if(D.arrivalDir!=null){D.dir=D.arrivalDir;D.arrivalDir=null}if(hold&&!arrived&&heading())move();else info()}
+    if(journey.length)move();else{let arrived=!!dest;dest=null;if(D.arrivalDir!=null){D.dir=D.arrivalDir;D.arrivalDir=null}if(hold&&!arrived&&(heading()||exitStep()))move();else info()}
    }else{D.x+=travel*x/d;D.z+=travel*z/d}
  }
 }
@@ -2427,7 +2476,7 @@ function distantMidway(idx){
 const metalRail=0x48435b;
 // Articulated passers-by share two dynamic instance buffers. Keep the train,
  // barriers, traffic crossings and the rider path unobstructed.
-const crowdMat=new T.MeshLambertMaterial(),walkers=new T.InstancedMesh(smallOrb,crowdMat,560);
+const crowdMat=new T.MeshLambertMaterial(),walkers=new T.InstancedMesh(smallOrb,crowdMat,880);
 walkers.instanceMatrix.setUsage(T.DynamicDrawUsage);walkers.frustumCulled=false;world.add(walkers);
 const shapePart=new T.Object3D(),tonePart=new T.Color();
 function passersBy(){
@@ -2438,7 +2487,7 @@ function passersBy(){
    shapePart.updateMatrix();walkers.setMatrixAt(slot,shapePart.matrix);walkers.setColorAt(slot++,tonePart.set(c))
  }
  const D=district,free=D.active;
- for(let i=0;i<(free?90:28)&&slot<546;i++){
+ for(let i=0;i<(free?90:28)&&slot<854;i++){
    const side=i%2?1:-1,t=S.t*(1.05+.061*(i%6)),u=(i*43)%11;
    let dir=(i%7)<3?-1:1,x,z,city;
    if(free){
@@ -2462,16 +2511,22 @@ function passersBy(){
    put(x,y+.575*H,z,.211,.097,.178,i%3?0xb93520:0x23324d);
    put(x,y+.758*H,z,.147,.198,.148,tone);
    put(x,y+.86*H,z-dir*.041,.162,.139,.155,0x2b1722);
-   if(i%3!==1){
+   if(i%5===1){
     put(x,y+.87*H,z,.303,.028,.29,i%2?0xb47645:0xefe0bc);
     put(x,y+.954*H,z,.18,.115,.18,i%2?0xb47645:0xefe0bc)
    }
    for(let s of [-1,1]){
-     const a=.54*s*sin(phase);
-     put(x+s*.107,y-.337*H,z+.335*sin(a),.096,.423*H,.10,0x172139,-a);
-     put(x+s*.107,floor+.062+.089*Math.max(0,s*cos(phase)),z+.666*sin(a)+dir*.057,.099,.073,.158,0x181321);
-     put(x+s*.254,y+.263*H,z-.14*sin(a),.085,.269*H,.09,coat,a);
-     put(x+s*.254,y+.026*H,z-.309*sin(a)+dir*.066,.075,.11,.076,tone)
+     const lift=Math.max(0,s*cos(phase)),a=dir*(.46*s*sin(phase)+.27*lift),b=a-dir*(.17+.79*lift);
+     const thigh=.355*H,px=x+s*.108,ky=y-thigh*cos(a),kz=z+thigh*sin(a),fy=ky-thigh*cos(b),fz=kz+thigh*sin(b);
+     const pants=i%4?0x172139:0x384b61;
+     put(px,(y+ky)/2,(z+kz)/2,.099,.226*H,.105,pants,-a);
+     put(px,(ky+fy)/2,(kz+fz)/2,.08,.22*H,.086,pants,-b);
+     put(px,fy,fz+dir*.048,.093,.075,.158,i%3?0x181321:0xcecec7);
+     const arm=-.33*dir*s*sin(phase),fore=arm+.34*dir;
+     const elbow=z+.28*sin(arm),wrist=elbow+.245*sin(fore);
+     put(x+s*.238,y+.361*H,(z+elbow)/2,.084,.184*H,.092,coat,-arm);
+     put(x+s*.243,y+.128*H,(elbow+wrist)/2,.071,.158*H,.077,coat,-fore);
+     put(x+s*.245,y+.016*H,wrist,.065,.089,.068,tone)
    }
  }
  walkers.count=slot;walkers.visible=slot>0;
@@ -2873,6 +2928,9 @@ function vehicle(kind,tint,route={id:304,label:'MAX Yellow',to:'Woodpark',colour
  }
  if(!bus&&!truck){
   for(const sign of [-1,1]){
+    for(let z of [-.29,.79])box(g,0xc4cccf,sign*(w+.017),.96,z,.056,.045,.236);
+    for(let z of [-1.02,.011,1.07])box(g,0x253142,sign*(w+.009),.842,z,.026,.484,.014);
+    box(g,0x20273b,sign*w,.419,0,.061,.08,2.046);
     // Trunk shut lines, segmented tail lamps and lower bumper reflectors.
     box(g,0x292538,sign*.411,.939,len+.014,.014,.36,.016);
     box(g,0x991e31,sign*.666,.941,len+.075,.336,.039,.015);
@@ -2919,7 +2977,22 @@ function vehicle(kind,tint,route={id:304,label:'MAX Yellow',to:'Woodpark',colour
    for(let s of [-1,1]){
     sign(g,route.id+' '+route.to.toUpperCase(),0,2.55,s*(len+.08),2.32,.453,'#121721','#ffcc50',s<0?pi:0);
     sign(g,route.id+' '+route.label,s*(w+.054),1.38,0,5.35,.71,route.colour,route.ink,s*pi/2);
-    sign(g,route.to.toUpperCase(),s*(w+.054),2.49,-2.67,3.56,.48,'#121721','#ffcc50',s*pi/2);
+    if(!route.school)sign(g,route.to.toUpperCase(),s*(w+.054),2.49,-2.67,3.56,.48,'#121721','#ffcc50',s*pi/2);
+   }
+   box(g,0x0f1b2b,0,1.04,-5.052,1.19,.543,.054);
+   for(let j=0;j<5;j++)box(g,0x8295a5,0,.851+j*.092,-5.083,1.12,.03,.014);
+   box(g,0x122331,0,2.045,-5.033,.054,.577,.042);
+   box(g,0x1d2635,0,1.728,-5.04,2.48,.079,.045);
+   for(let s of [-1,1]){
+    rod(g,ink,[.26*s,1.79,-5.071],[1.05*s,1.911,-5.071],.018);
+    box(g,ink,s*1.253,1.809,0,.043,.083,9.93);
+    box(g,ink,s*1.253,.809,0,.043,.084,9.93);
+    rod(g,ink,[1.177*s,2.67,-4.97],[1.471*s,2.56,-5.23],.039);
+    box(g,ink,1.46*s,2.36,-5.23,.167,.52,.162);
+    box(g,0x2c3747,s*.936,.94,-5.068,.477,.3,.112);
+    box(g,0xffe7b6,s*.888,.94,-5.13,.272,.157,.02);
+    box(g,0xf38929,s*1.102,.94,-5.13,.096,.157,.02);
+    for(let j=0;j<3;j++)box(g,j||!route.school?0xffb140:0x9c1026,s*(1.07-j*.191),2.908,-5.029,.135,.084,.064)
    }
    for(let x of [-1,1])box(g,'!#ff322d',x,2.925,len+.046,.18,.082,.056)
  }else{
@@ -3901,7 +3974,7 @@ function frame(now){
 district.engine=(()=>{
  const D=district;
  let town,blocks,rooms,road,walker,ballMesh,activeRoom='';
- const strides=[],tileSets=[],builtRooms=new Map();
+ let torso,pace=0,phaseWalk=0;const tileSets=[],builtRooms=new Map();
  const lamp='!#ffdf97',steel=0x203443,brass=0xc99a60;
  const fleet=[],rail=[],coins=[];
  const heads=[];
@@ -4065,24 +4138,42 @@ district.engine=(()=>{
    for(let s of [-1,1])box(g,lamp,s*1.61,1.88,-7.72,.062,3.52,.067);
    sticker(g,cafeMats[p.i%3],0,1.9,-7.86,3.12,3.45);
    sign(g,String(p.i+1).padStart(2,'0'),1.6,3.21,-6.91,1.11,.96,'#085f5c');
+   const trim=p.name.startsWith('Tim')?0xa41d30:[0x11675c,0x273f56,0x6e3941][p.i%3];
+   box(g,trim,0,3.83,-7.295,4.56,.129,1.47).rotation.x=.17;
+   box(g,trim,0,3.596,-6.58,4.56,.24,.072);
+   box(g,0xfadfa8,0,3.506,-6.535,4.56,.033,.03);
+   for(let s of [-1,1]){
+    box(g,0x182f38,s*.82,.207,-7.71,1.55,.129,.195);
+    box(g,0x2a3943,s*.043,1.91,-7.764,.08,3.4,.09);
+    rod(g,0xd6b776,[s*.179,1,-7.62],[s*.179,1.59,-7.62],.028);
+    let x=s*2.19;
+    cyl(g,0x35414a,x,.451,-7.37,.412,.295,.576,8);
+    cyl(g,0x988571,x,.716,-7.37,.427,.428,.075,8);
+    for(let j=0;j<9;j++){
+     const a=j*2.4,h=.21+.09*cos(a);
+     ball(g,[0x304f35,0x557237,0x789442][j%3],x+.249*sin(a),.79+h*.45,-7.37+.249*cos(a),.149,h,.137,true).rotation.z=-.66*sin(a);
+     ball(g,j%2?0xffb14c:0xca4354,x+.276*sin(a),.83+h,-7.37+.269*cos(a),.074,.069,.077,true)
+    }
+   }
    bake(g);g.userData.corner=true
   }
   populate();publicLife();
   // A light articulated street outfit with independent hips and shoulders.
-  walker=group(scene);let coat=group(walker,0,.98,0);
+  walker=group(scene);let coat=group(walker,0,.98,0);torso=coat;
   ball(coat,teal,0,.12,0,.294,.415,.216);ball(coat,scarlet,0,.425,0,.281,.098,.244);
   ball(coat,0xa65a34,0,.669,0,.25,.281,.249);
   ball(coat,hair,0,.745,.104,.261,.263,.195);
   cyl(coat,vanilla,0,.878,0,.454,.45,.044,28);cyl(coat,vanilla,0,.978,0,.224,.313,.21,22);
   cyl(coat,scarlet,0,.936,0,.294,.306,.055,22);
   for(let s of [-1,1])ball(coat,ink,.097*s,.68,-.218,.033,.05,.027);
-  starShape(coat,gold,0,.097,.224,.151);bake(coat,true);
-  for(let s of [-1,1])for(let leg of [true,false]){
-    let m=group(walker,(leg?.14:.308)*s,leg?.88:1.28,0);
-    cyl(m,leg?denim:teal,0,leg?-.36:-.24,0,leg?.133:.101,leg?.09:.083,leg?.76:.5);
-    if(leg)ball(m,boot,0,-.776,-.048,.128,.104,.182);else ball(m,0xc57b46,0,-.511,0,.093,.104,.094);
-    bake(m,true);strides.push({m,sign:s*(leg?1:-1)})
+  for(let s of [-1,1]){
+   rod(coat,boot,[.151*s,.399,.108],[.195*s,-.03,.166],.026);
+   box(coat,gold,.178*s,.126,.191,.057,.05,.03)
   }
+  box(coat,0x804127,0,.034,.2,.362,.35,.138);
+  box(coat,0xae6138,0,.105,.269,.38,.174,.04);
+  starShape(coat,gold,0,.081,.301,.092);bake(coat,true);
+  rig(walker,false,true,denim,teal,0xb56e49)
  }
  function exhibit(g,type){
   const n=Number(type.slice(2)),top=n<3;
@@ -4261,7 +4352,7 @@ district.engine=(()=>{
    let v=(D.time*1.3+e.id*2)%(2*e.len),d=v<e.len?1:-1;
    v=Math.min(v,2*e.len-v);
    h.position.set(e.a.x+dx*v+dz*6.24,.04+.038*Math.sin(D.time*8+i),e.a.z+dz*v-dx*6.24);
-   h.rotation.y=Math.atan2(dx*d,dz*d);h.visible=D.rush||i%(D.dark?4:2)===0
+   stride(h,D.time*4.95+i);h.rotation.y=Math.atan2(dx*d,dz*d);h.visible=D.rush||i%(D.dark?4:2)===0
   }
  }
  function expanded(){
@@ -4330,15 +4421,55 @@ district.engine=(()=>{
  let personal,taxiRide,police,schoolBus,shower,helpers;
  const pupils=[];
  function people(g,x,z,tint,child=false){
-  let h=group(g,x,.12,z);
+  const h=group(g,x,.12,z),skin=[0x924c33,0xefba8c,0xc78656,0x784531][tint%4],cloth=child?0x273864:0x263344;
   if(child)h.scale.setScalar(.69);
-  for(let s of [-1,1]){
-   cyl(h,ink,s*.114,.398,0,.082,.077,.74);ball(h,ink,s*.115,.082,.071,.098,.074,.173);
-   rod(h,tint,[s*.203,1.2,0],[s*.286,.8,.053],.081)
+  cyl(h,tint,0,1.05,0,.232,.204,.59).scale.z*=.73;
+  ball(h,tint,0,1.29,0,.254,.11,.168);
+  cyl(h,skin,0,1.4,0,.082,.081,.2);
+  ball(h,skin,0,1.56,0,.156,.193,.16);
+  ball(h,ink,0,1.666,-.036,.168,.115,.166);
+  ball(h,ink,0,1.56,-.107,.15,.158,.088);
+  if(tint%2)ball(h,ink,0,1.65,-.217,.085,.1,.097);
+  for(let s of [-1,1])ball(h,ink,.061*s,1.56,.143,.016,.02,.012);
+  box(h,0xc1c5cb,0,1.06,.161,.012,.54,.013);
+  cyl(h,child?0xffed91:0x39425a,0,1.381,0,.131,.166,.083);
+  if(child){
+   box(h,0x294577,0,1.065,-.209,.34,.41,.164);
+   box(h,0xe78b27,0,.997,-.294,.266,.147,.059);
+   for(let s of [-1,1])rod(h,0x294577,[s*.124,1.38,.098],[s*.158,.928,.122],.026)
   }
-  ball(h,tint,0,1,0,.262,.387,.18);ball(h,0xb16241,0,1.53,0,.189,.235,.19);ball(h,ink,0,1.67,-.038,.203,.135,.19);
-  if(child)box(h,0x294577,0,1,-.21,.32,.43,.17);
-  bake(h);return h
+  bake(h);rig(h,child,false,cloth,tint,skin);return h
+ }
+ function rig(h,child,hero,cloth,tint,skin){
+  const parts=[];
+  for(let s of [-1,1])for(let leg of [true,false]){
+   const l=leg?(hero?.393:.35):.296,c=leg?cloth:tint,r=hero?(leg?.122:.096):leg?.089:.074;
+   let m=group(h,(leg?(hero?.136:.111):(hero?.288:.234))*s,leg?2*l+.1:1.286,0);
+   ball(m,c,0,0,0,r,r,r);cyl(m,c,0,-l/2,0,r,r*.81,l);
+   bake(m,hero);
+   let k=group(m,0,-l,0);
+   ball(k,c,0,0,0,r*.83,r*.83,r*.83);
+   cyl(k,c,0,-l*.45,0,r*.81,r*.67,l*.9);
+   if(leg){
+    cyl(k,boot,0,-l*.82,0,r*.84,r*.82,l*.39);
+    ball(k,boot,0,-l-.012,hero?-.042:.046,r,.082,.159);
+    box(k,ink,0,-l-.078,hero?-.038:.046,r*1.86,.034,.282)
+   }else{
+    cyl(k,child?gold:ink,0,-l*.83,0,r*.74,r*.74,.049);
+    ball(k,skin,0,-l-.049,0,r*.74,.092,r*.76)
+   }
+   bake(k,hero);parts.push({m,k,leg,s,l})
+  }
+  h.userData.parts=parts
+ }
+ function stride(h,t,v=1,hero=false,crouch=0){
+  const dir=hero?1:-1;
+  for(let {m,k,leg,s} of h.userData.parts){
+   let swing=s*sin(t)*v,lift=Math.max(0,s*cos(t))*v;
+   k.rotation.x=dir*(leg?(.12*v+.72*lift+1.18*crouch):(-.21-.19*v-.17*swing));
+   m.rotation.x=dir*(leg?.45*swing-.32*lift-.6*crouch:-.32*swing+.064);
+   if(!leg)m.rotation.z=.089*s
+  }
  }
  function publicLife(){
   personal=vehicle('car',0);taxiRide=vehicle('taxi',0);scene.add(personal,taxiRide);
@@ -4360,7 +4491,7 @@ district.engine=(()=>{
   box(schoolBus,ink,1.31,1.44,-3.44,.1,2.55,1.39);
   for(let i=0;i<3;i++)box(schoolBus,0xc5b482,1.74-.18*i,.15+.16*i,-3.44,.42,.095,1.21);
   for(let i=0;i<4;i++){const kid=people(schoolBus,3,0,[0x3a9874,0xd34e3a,0xeead34,0x7452b1][i],true);kid.rotation.y=-pi/2;pupils.push(kid)}
-  people(schoolBus,2.49,-5.03,0xeaae36);
+  people(schoolBus,2.82,-4.45,0xeaae36).rotation.y=-.58;
   helpers=group(town,211,0,82.7);const person=people(helpers,0,0,0x794775);
   person.rotation.z=pi/2;person.position.set(.73,.38,0);
   ball(helpers,0x24657c,.26,.43,0,.73,.26,.37);
@@ -4378,8 +4509,8 @@ district.engine=(()=>{
   schoolBus.visible=D.school&&Math.hypot(D.x-267,D.z-42)<85;
   if(schoolBus.visible)for(let i=0;i<pupils.length;i++){
    const t=(D.time+i*3)%16,k=pupils[i];k.visible=t<11;
-   const u=Math.max(0,(t-7)/4);k.position.set(2.83-1.74*u,.16+.5*Math.max(0,u*2-1),-3.44+Math.max(0,7-t)*.61);
-   k.rotation.y=t<7?pi:-pi/2
+   const u=Math.max(0,(t-7)/4);k.position.set(2.45-1.36*u,.16+.5*Math.max(0,u*2-1),-3.44+Math.max(0,7-t)*.61);
+   k.rotation.y=pi+pi*.5*Math.min(1,Math.max(0,(t-6.69)/.62));stride(k,t*4.9,1-.4*u);k.position.y+=.021*Math.abs(cos(t*4.9))
   }
   helpers.visible=Math.hypot(D.x-211,D.z-82)<60;
   const snow=D.weather==='Snow';
@@ -4444,7 +4575,7 @@ district.engine=(()=>{
    camera.lookAt(shift*.62,room==='court'?(wide?1.48:.62):wide?1.83:.42,-2.8)
   }
   if(!room&&!D.net&&D.schoolView){
-   camera.position.set(wide?36.8:39.6,2.32,7.23);camera.lookAt(29.1,1.24,5.54)
+   camera.position.set(wide?36.7:39.7,2.32,6.94);camera.lookAt(29.1,1.47,4.85)
   }
   if(D.visit){
    const lift=room==='uwLift'||room==='uwLobby';
@@ -4455,7 +4586,12 @@ district.engine=(()=>{
   animateLife(room,a);
   walker.rotation.y=room?0:-a;
   walker.position.set(0,D.squat?-.46*sin(pi*D.squat/.74):0,room?1.7:0);
-  for(let {m,sign} of strides)m.rotation.x=sign*(room?0:D.moving?.51*sin(D.time*10):0)+(D.squat?.7*sin(pi*D.squat/.74):0);
+  pace+=((!room&&D.moving?1:0)-pace)*(1-Math.exp(-dt*11));
+  phaseWalk+=dt*(5+pace*3.6);
+  stride(walker,phaseWalk,pace,true,D.squat?sin(pi*D.squat/.74):0);
+  torso.position.y=.98+.036*pace*Math.abs(cos(phaseWalk))+.006*sin(D.time*3);
+  torso.rotation.y=.126*cos(phaseWalk)*pace;torso.rotation.x=-.106*pace;
+  torso.rotation.z=.044*sin(phaseWalk)*pace;
   const fov=room?wide?53:70:wide?61:76;
   if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
  }

@@ -15,6 +15,14 @@ Built with GPT-6.3 Astra (Medium)
 
 [**Open the street map**](https://emma-amechi.github.io/stampede-dash/city.html#streets) · [**Take the United Way tour**](https://emma-amechi.github.io/stampede-dash/city.html#unitedway)
 
+![Morning school pickup in the Calgary simulation](Streetlife.jpg)
+
+### What lines up on the map
+
+The smaller street scene compresses distances. Its 54 junctions link to distinct points on the larger map. We matched 48 by both road names and approximated the other six using one named road and distance. Expect a brief change in scale and scenery as you cross. The location list below identifies destinations by address. Storefronts, accessible doors and interiors are artistic interpretations.
+
+For a quick tour, select **Map & places → School pickup**, then leave the stop and select **Travel → Walk**. The morning preview continues until you change the clock setting.
+
 ### Visiting United Way
 
 Choose **Visit United Way** and take the elevator to 4. Maya, a fictional receptionist, introduces six stops across floors 4 and 3. Complete the tour for 100 game points. The reception desk, guide, activities and interiors are imagined. The office address is [Suite 410, 919 11 Avenue SW](https://calgaryunitedway.org/about-us/contact/). The tour covers the [Community Impact Fund](https://calgaryunitedway.org/our-work/community-impact-fund/), [Community Hubs](https://calgaryunitedway.org/impact/communities/community-hubs/), [All In for Youth](https://calgaryunitedway.org/impact/kids/all-in-for-youth/), [workplace campaigns](https://calgaryunitedway.org/take-action/workplace-campaigns/), [volunteering](https://calgaryunitedway.org/take-action/volunteer/) and 211. The quiz and optional donation link remain available.
@@ -23,7 +31,7 @@ Choose **Visit United Way** and take the elevator to 4. Maya, a fictional recept
 
 ### Finding your way
 
-In **Map & places**, open **Greater Downtown**. Tap the map or search for a road. Use **Follow route** for an automatic trip, or **Start here** to jump to the selected section. Left and right cycle through outgoing links at a junction. Forward travels along the selected link. Return to **Core** for the detailed street scenes, traffic lights, transit routes and building activities. Core and Greater Downtown keep separate positions. They share points and travel choices.
+In **Map & places**, open **Greater Downtown**. Tap the map or search for a road. Use **Follow route** for an automatic trip, or **Start here** to jump to the selected section. Left and right cycle through outgoing links at a junction. Forward travels along the selected link. Return to the core for the detailed street scenes, traffic lights, transit routes and building activities. At 22 exits the forward arrow takes you onto the wider street network. Follow the same road back into the core, or choose **To core** for a route to a nearby junction. Your points and travel mode carry over. The yellow dot on the route planner marks your starting junction.
 
 The extended map has 5,662 segments between 4,941 points, including bends, service lanes and streets beyond the downtown boundary. The 191 labels include generic categories such as Service lane. Some groups of roads are disconnected and require fast travel. Both directions are allowed for gameplay. Buildings are procedural, and the network does not reproduce every entrance, lane, turn restriction, grade separation or closure. It is unsuitable for navigation. The [City’s Greater Downtown Plan](https://www.calgary.ca/content/dam/www/pda/pd/documents/downtown-strategy/calgary-greater-downtown-plan.pdf) and Google Maps informed coverage checks.
 
