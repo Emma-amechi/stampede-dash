@@ -5,6 +5,16 @@ Built with GPT-6.3 Astra (Medium)
 
 [**Play Stampede Dash**](https://emma-amechi.github.io/stampede-dash/) · [Give to United Way of Calgary and Area](https://calgaryunitedway.org/donate/)
 
+## Race friends
+
+[Open a race](https://emma-amechi.github.io/stampede-dash/?race=1) or [host on a projector](https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/board). On a phone, select **Race friends**, pick a team and create a room. Invite 1–9 more players by QR, link or six-digit PIN. A projector host can start a race without taking a runner slot. **Watch** follows a room without racing. Keep the tab open. Reloading loses your place and host controls.
+
+All players get the same course and a shared five-second countdown. Phones run their own simulations and exchange standings about once per second. Everyone gets three attempts within three minutes. The last distance received before the cutoff counts, with coins breaking ties. Identical results share a rank. A disconnected runner keeps the last reported score. The projector shows individual and combined team distances. Race standings are for fun, independent of pretend pledges and donations.
+
+**Rankings** shows the top ten personal runs today, over seven Calgary calendar days, or all time in this browser. The history starts with this update and retains up to 400 entries including the top ten. The room board is temporary. There is no global leaderboard. If the race service cannot be reached from GitHub, [open the race service directly](https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/?race=1) and enter the same PIN. Local records stay on their original site.
+
+Online races use an external service. Anyone with the PIN can view the room’s generated aliases, teams, distances and coin counts. A random token authorizes each player or host for the life of the tab. Room access expires after 30 minutes. New room creation removes expired records in batches. The service limits implausible scores and locks finished runs, but cannot independently verify gameplay. Use only for friendly competition.
+
 ## Calgary Rail Run · On foot
 
 ![Stampede Dash at sunset with Calgary Tower and the midway](Calgary-Start.jpg)
@@ -33,7 +43,7 @@ Turquoise rings float above the coin path. Jump through one just before you reac
 
 ### Challenge a friend
 
-After the third attempt, **Copy challenge** prepares a link with the course number and your distance. Send it yourself to invite someone to beat your run on the same obstacle layout. The link does not include your team or contact information. The distance is an informal target, with no server verification. **Home** returns to fresh courses. Scores and passport stamps are local to each browser.
+After the third attempt, **Copy challenge** prepares a link with the course number and your distance. Send it yourself to invite someone to beat your run on the same obstacle layout. The link does not include your team or contact information. The distance is an informal target, with no server verification. **Home** returns to fresh courses. Solo scores and passport stamps are local to each browser.
 
 ### Land on the roof
 
@@ -124,7 +134,7 @@ The playable race is the self-contained [index.html](index.html) at the reposito
 
 ## Campaign setup
 
-The public team standings use demo starting amounts and scores saved in the current browser. They do not represent live donations. The calculator models 26 pay periods and an optional dollar-for-dollar employer match. The contact form requires consent and prepares an email to Emmanuel. The player chooses whether to send it.
+The solo campaign team standings use demo starting amounts and scores saved in the current browser. They do not represent live donations. The calculator models 26 pay periods and an optional dollar-for-dollar employer match. The contact form requires consent and prepares an email to Emmanuel. The player chooses whether to send it.
 
 On the hosted game, the browser sends limited page and button counts to GoatCounter. The counter skips local files and respects Global Privacy Control and Do Not Track when the browser exposes those signals. It omits credentials and referrers. It sends no contact details, course numbers, scores or challenge targets. A donation click cannot confirm a payment. The city can request weather for a fixed Calgary location from Open-Meteo. Service providers still receive normal network information, including IP addresses.
 
@@ -143,3 +153,14 @@ Run `python3 security_check.py` from the repository root before publishing. It c
 The archived Astra entry defaults to public mode. Its older private integration requires an explicit host opt-in outside GitHub Pages. Keep the legacy export separate from the current game.
 
 Before promoting a campaign, verify the current campaign figures, consent and privacy wording, contact address and destination links with the campaign team. Check the hosted game signed out on target devices.
+
+
+### QR code attribution
+
+The runner bundles the QRCode for JavaScript implementation from qrcode-terminal, copyright (c) 2009 Kazuhiko Arase, distributed under the MIT License.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

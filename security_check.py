@@ -23,6 +23,8 @@ def policy(html, page):
     connections = ['https://stampede-dash.goatcounter.com/count'] if game else []
     if 'https://api.open-meteo.com/v1/forecast' in html:
         connections.append('https://api.open-meteo.com/v1/forecast')
+    if page == 'index.html':
+        connections.append('https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/race')
     rules = [
         "default-src 'none'", "base-uri 'none'", "object-src 'none'",
         "frame-src 'none'", "worker-src 'none'", "form-action 'none'",
