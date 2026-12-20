@@ -3,7 +3,34 @@
 **Created by Emmanuel Amaechi**  
 Built with GPT-6.3 Astra (Medium)
 
-[**Explore downtown Calgary**](https://emma-amechi.github.io/stampede-dash/city.html#downtown) · [**Race for United Way**](https://emma-amechi.github.io/stampede-dash/)
+[**Play Stampede Dash**](https://emma-amechi.github.io/stampede-dash/) · [Give to United Way of Calgary and Area](https://calgaryunitedway.org/donate/)
+
+## Calgary Rail Run
+
+![Stampede Dash at sunset with Calgary Tower and the midway](Calgary-Start.jpg)
+
+Tap **Play** to start galloping. Follow the gold coins through the midway and downtown, passing Red and Blue Line trains on a fictional three-track course. Each new stretch gets faster until the horse reaches top speed. The game takes inspiration from Calgary landmarks and transit. Never enter real rail tracks.
+
+![A cowboy hat, three tracks and an approaching CTrain on the midway](Rail-Run.jpg)
+
+| Move | Phone | Keyboard |
+| --- | --- | --- |
+| Change one track | Swipe left or right | ← or →, A or D |
+| Jump a low obstacle | Tap or swipe up | ↑, W or Space |
+| Duck under a banner or land early | Swipe down | ↓ or S |
+| Pause | Tap pause | P or Escape |
+
+Switch tracks to dodge a train. A hit pushes you back six metres. You get three attempts per run. Continue after the first two crashes with your coins, stars and three seconds of protection. Play again after the third to start from zero. Collect 20 coins to activate a six-second magnet.
+
+### Ride for United Way
+
+Open **Team & United Way** on the title screen to choose a team or learn about the campaign.
+
+Playing is free. Your score is a pretend pledge. The game awards $0.25 per coin, $5 per star and $1 per full 100 metres. No ride triggers a payment. Donations are optional and completed on United Way’s site, where you choose the final amount. The game cannot confirm completed gifts.
+
+## Separate city exploration
+
+[Explore downtown Calgary](https://emma-amechi.github.io/stampede-dash/city.html#downtown)
 
 ![Morning ride on 6 Avenue SW at 1 Street SW](Sixth-Avenue.jpg)
 
@@ -16,10 +43,6 @@ Each link sets a travel mode, time and weather for the opening scene. Tap the cl
 The latest exploration build adds curved car and pickup bodies, reflective windows, segmented tail lights, street furniture, new tower details and weather-dependent lighting. The rider has new saddlebags and tack. Maya blinks and waves during the United Way tour.
 
 <p><img src="Rain-walk.jpg" width="260" alt="A pedestrian and a sunset reflected on wet pavement"> <img src="Night-drive.jpg" width="260" alt="A night drive on 6 Avenue"></p>
-
-## Calgary 6.1
-
-[Play the Calgary chase](https://emma-amechi.github.io/stampede-dash/). The single Play button starts the race. Choose the separate exploration link above for the street map, simulated transport and United Way tour. From exploration, open Map & places and choose Back to race menu to return.
 
 ## Greater Downtown · Exploration mode
 
@@ -64,133 +87,9 @@ Road data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyrigh
 - **Map & places → School pickup** previews an animated school bus stop. Core traffic includes simulated police vehicles and coordinated signals. School pickups, patrols and outreach are fictional scenes with no live tracking. Meet outreach near 6 Avenue and 2 Street SW to learn about community support.
 - Look for Tim Hortons at [202 6 Avenue SW](https://locations.timhortons.ca/en/ab/calgary/-100-202-6th-ave-sw-bow-valley-bottom/), 444 5 Avenue SW, [324 7 Avenue SW](https://locations.timhortons.ca/en/ab/calgary/dome-tower-324-7-ave-sw/), [401 9 Avenue SW](https://locations.timhortons.ca/en/ab/calgary/401-9th-ave-sw/) and [345 6 Avenue SE](https://locations.timhortons.ca/en/ab/calgary/345-6th-ave-se/). The last is in the extended map. The other four are in Core. Storefronts represent approximate blocks, including businesses inside buildings.
 
-## Astra Edition 4.2 · Transit spotting
+## Running the game
 
-Choose **Map & places → Spot a bus** and pick an avenue. The camera turns toward approaching buses. Look for the nearby route and destination under the score, or read the signs on the vehicles.
-
-| Playable stretch | Services and destinations |
-| --- | --- |
-| 5 Avenue eastbound | 301 MAX Green to North Pointe, 304 MAX Yellow to City Centre, 503 Symons Valley Express to Sage Hill |
-| 6 Avenue westbound | 301 MAX Green and 503 to City Centre, 304 MAX Yellow to Woodpark |
-| 9 Avenue eastbound at Centre Street | 307 MAX Purple to East Hills |
-| 7 Avenue westbound | 201 Red Line to Tuscany and 202 Blue Line to 69 Street |
-| 7 Avenue eastbound | 201 Red Line to Somerset–Bridlewood and 202 Blue Line to Saddletowne |
-
-The game models selected straight sections of these routes. Vehicles appear and leave at the limits of their sections. Timing, spacing and lanes are simulated. The race remains an arcade course. For real trips, check [Calgary Transit](https://www.calgarytransit.com/).
-
-Route references include [MAX Green](https://www.calgarytransit.com/content/dam/transit/files/pocketschedule/MG_MAX_Green_Aug31_2026.pdf), [MAX Yellow](https://www.calgarytransit.com/content/dam/transit/rider-information/max/304_MAX%20Yellow_Jan_2024.pdf), [MAX Purple](https://www.calgarytransit.com/content/dam/transit/rider-information/max/307_MAX%20Purple_Mar_2025.pdf), [503](https://www.calgarytransit.com/content/dam/transit/service-updates/service-changes/route-change-winter-2026/503_Dec_2026.pdf) and the [CTrain map](https://www.calgarytransit.com/content/dam/transit/service-updates/service-changes/route-change-winter-2026/Red%20Line_Dec_2026.pdf).
-
-## Astra Edition 4.1 · United Way challenge
-
-Ride alongside taxis, buses, cars and pickups. Choose **Map & places → Find a train** to head to 7 Avenue. Traffic is scenery, so a passing vehicle never ends your exploration.
-
-Pick up gold coins on foot or horseback. Each new street segment earns 10 points and entering each new destination adds 25. Fast travel skips street coins. Tap **United Way quiz** to try four scenarios and earn 50 points per correct answer. Replaying a question lets you review the program without scoring twice. Your Downtown points reset when you reload or leave the mode.
-
-The questions draw on [Community Hubs](https://calgaryunitedway.org/impact/communities/community-hubs/), [All In for Youth](https://calgaryunitedway.org/impact/kids/all-in-for-youth/), [Healthy Aging Alberta](https://calgaryunitedway.org/healthy-aging-alberta/) and [Planet Youth Calgary](https://www.planetyouthcalgary.ca/about).
-
-**Donate** opens [United Way of Calgary and Area](https://calgaryunitedway.org/donate/) in a separate tab. You can give at any score or keep playing for free. No points are exchanged for money and no payment information enters the game.
-
-## Astra Edition 4.0 · Downtown
-
-Start at 6 Avenue SW and 1 Street SW, facing west. Head west past Tim Hortons to reach Brookfield Place. Dismount and take the game elevator to Office 12 for a street quiz or the career desk. Outside, continue west to Deville Coffee for a virtual latte. Search for “basketball” on the map to try five free throws.
-
-| Action | Keyboard | Touch |
-| --- | --- | --- |
-| Move to the next point or hold to keep going | W or ↑ | ↑ |
-| Turn left or right | A or D | Curved arrows |
-| Turn around | S or ↓ | ↓ |
-| Ride or walk | H | Travel |
-| Visit a stop | E | Enter |
-| Pick a route or fast travel | M | Map & places |
-| Take a shot | Space | Shoot |
-
-The playable grid has 54 junctions between 4 and 9 Avenue, from 7 Street SW to 1 Street SE. Choose any of 21 stops in the directory, or select a junction on the large map. Follow streets traces a route through the game. WebGL enables 3D, with a map view available on devices without WebGL.
-
-### Geography and activities
-
-The [City of Calgary downtown map](https://www.calgary.ca/content/dam/www/transportation/tp/documents/strategy/parking-limit-boundaries-reinvestment-maps-opt.pdf#page=8) and Google Maps helped check the street layout. Each stop has a source and a Google Maps link for checking the real destination. The game compresses blocks and simplifies connections. Entrances, traffic rules, transit access and pedestrian routes differ from real life. Use current local directions when visiting Calgary.
-
-Buildings, floor numbers, workouts, basketball courts, coffee and office activities are imagined for play. A listing implies no affiliation or endorsement. The career desk links to [SECURE](https://join.secure.ca/jobs) and [Suncor](https://www.suncor.com/en-CA/careers). Check current openings and locations there. The optional cover note stays in the game until you leave the desk. Review and send applications yourself on the employer’s site.
-
-<details>
-<summary>Downtown places and address references</summary>
-
-- [Brookfield Place](https://secure.ca/facility/calgary) · 225 6 Ave SW
-- [Deville Coffee](https://www.devillecoffee.ca/calgary-cafes) · Level 1 · 225 6 Ave SW
-- [Suncor Energy Centre](https://www.suncor.com/en-ca/who-we-are/locations/head-office) · 150 6 Ave SW
-- [The Bow](https://hrreit.ca/bowweb/bowindex.html) · 500 Centre St SE
-- [Bow Valley Square](https://bowvalleysquare.com/contact/) · 205 5 Ave SW
-- [Monogram Coffee](https://www.visitcalgary.com/eat-and-drink/cafes-and-bakeries/monogram-fifth-avenue-place) · 420 2 St SW
-- [GYMVMT Downtown](https://gymvmt.com/clubs/downtown-calgary/) · Unit 252 · 414 3 St SW
-- [Caffe Levant](https://caffelevantyyc.ca/visit) · 550 6 Ave SW
-- [Deville Coffee · Sixth Avenue](https://www.devillecoffee.ca/calgary-cafes) · 600 6 Ave SW
-- [Kings Fitness Downtown](https://kingsfitness.ca/downtown/) · 717 6 Ave SW
-- [Phil & Sebastian](https://philsebastian.com/pages/locations) · +15 level · 225 7 Ave SW
-- [CORE Shopping Centre](https://coreshopping.ca/pages/core-getting-here/) · 324 8 Ave SW
-- [Devonian Gardens](https://www.calgary.ca/parks/devonian-gardens.html) · Inside the CORE · 8 Ave SW
-- [Fairmont Palliser](https://www.fairmont.com/en/hotels/calgary/fairmont-palliser.html) · 133 9 Ave SW
-- [Calgary Tower](https://www.calgarytower.com/contact-faq) · 101 9 Ave SW
-- [Deville Coffee · SKY Café](https://www.devillecoffee.ca/calgary-cafes) · Unit 100 · 685 Centre St SW
-- [Deville Coffee · Fifth Avenue](https://www.devillecoffee.ca/calgary-cafes) · 333 5 Ave SW
-
-</details>
-
-## The race
-
-![Stampede Dash in Calgary](thumb.jpg)
-
-Ride through Calgary’s midway, dodge traffic on 6 Ave SW and cross the Peace Bridge. Choose a workplace team, collect coins and stars, or select **Watch the ride** for a five-scene preview.
-
-**[Give to United Way of Calgary and Area](https://calgaryunitedway.org/donate/)**
-
-Playing is free. Your score is a pretend pledge. The game awards $0.25 per coin, $5 per star and $1 per full 100 metres. No ride triggers a payment. Donations are optional and completed on United Way’s site, where you choose the final amount. The game cannot confirm completed gifts.
-
-## Astra Edition 3.0
-
-[**See the 4K gallery**](https://emma-amechi.github.io/stampede-dash/gallery.html) · [Compare downtown in 2.4 and 3.0](Downtown-comparison.jpg)
-
-The midway opens under a Calgary sunset with a lit entrance arch and strings of carnival lights. Downtown, warm shop windows and passing pedestrians reflect in the road. Follow the red arches of the Peace Bridge back toward the fair.
-
-The gallery contains three 3840 × 2160 frames captured directly from the real-time Three.js preview on Ultra. The skyline is an original AI-generated background. Office glass and café interiors use generated textures on 3D buildings. The horse, rider, traffic, pedestrians and course geometry render in real time. This is a stylized interpretation of Calgary.
-
-Use **Settings → Graphics quality → Ultra** for the maximum rendering resolution on capable displays. Auto lowers detail when the device struggles. Low skips the extra reflection camera and dynamic shadows. The gallery also works without WebGL.
-
-## How a ride works
-
-Watch the pony reach forward before landing and kick up snow as its hooves touch down. A gold line under the score traces each kilometre. When only one adjacent lane is open past a vehicle or barrel stack, the game points you toward it.
-
-Each ride has three attempts. After the first two crashes, continue at the same distance with your coins, stars and pretend pledges. Each restart includes a countdown and three seconds of protection. After the third crash, your score is recorded once. Start a new ride at zero while keeping your team total and personal best.
-
-- Brake lights, headlights and wet pavement have softer reflections. Snow leaves approaching vehicles and lane markings easier to see.
-- Jump cues, immediate swipe recognition, a wider clearance window and buffered jumps help riders clear low obstacles. Vehicles and barrel stacks still require a lane change.
-- The opening screen links directly to United Way. The results screen breaks down your score and offers five donation shortcuts.
-- The game pauses when you switch apps. Auto adjusts to device performance. High and Ultra keep the rider at full detail. Ultra increases the shadow map to 2048 × 2048 and allows up to 4K rendering. Low favours speed. The browser remembers your selection.
-
-## Controls
-
-| Action | Keyboard | Touch |
-| --- | --- | --- |
-| Change lane | Left and right arrows or A and D | Swipe left or right |
-| Jump a bale, cones or barricade | Up arrow, W or Space | Tap or swipe up |
-| Duck a banner or overhead sign | Down arrow or S | Swipe down |
-| Pause and resume | P | Pause button |
-| Toggle sound | M | Speaker button |
-
-## Earlier Astra release notes
-
-The following build notes apply to the archived Astra source only. Keep the current index.html for the 6.1 chase and city.html for exploration. Do not regenerate either from the archived source.
-
-### Run and publish
-
-Open [index.html](index.html) in a browser with WebGL support. Three.js r128 and the fonts are embedded. No package installation or build step is required to play. For GitHub Pages, serve the repository root from the main branch. Keep gallery.html, the three 4K JPEGs, thumb.jpg and .nojekyll alongside the game for the full hosted site. The game itself embeds its rendering assets.
-
-The source for this release is [astra-edition.html](astra-edition.html). Run the following command after editing the source to regenerate the public entry point.
-
-```sh
-python3 make-public.py astra-edition.html index.html
-```
-
-The public page explicitly selects public mode. Only use the signed-in variant with a compatible host providing the user and database APIs. The signed-in version supports a shared leaderboard, owner statistics and a legacy inbox. New contact messages use the visitor’s own email application in both versions.
+The playable race is the self-contained [index.html](index.html) at the repository root. Open it in a WebGL browser or serve the repository as a static site. The city simulation has its own entry point in [city.html](city.html). Older release files and build scripts predate Rail Run.
 
 ## Campaign setup
 
