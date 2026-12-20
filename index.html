@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stampede Dash · Calgary Unleashed 6.0 · Calgary</title>
+<title>Stampede Dash · Calgary 6.1 · Calgary</title>
 <meta name="theme-color" content="#171731">
 <meta name="description" content="Gallop through Calgary, dodge traffic and ride for your team. Play for pretend points and support United Way of Calgary and Area with an optional real gift.">
 <meta name="author" content="Emmanuel Amaechi">
@@ -541,17 +541,54 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 #city #credit{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);font-size:10px;background:#041523dc;min-height:14px;padding:1px;white-space:nowrap}
 @media(max-width:760px){#roadsPanel #roadsList{max-height:none}#city #roadsPanel button{min-height:36px}#city #cityLabel{font-size:9px}#city #cityClock{font-size:11px}}
 @media(max-height:450px){#city #cityClock{min-height:17px;font-size:10px}#city #corner .visitBtn{font-size:10px}}
+#start.ov{padding:64px 4vw 28px;background:linear-gradient(90deg,#061225dd,transparent 65%);align-items:flex-start}
+#start>.card{margin:auto 0;width:min(435px,45vw);padding:18px 24px;border-radius:26px;text-align:center;background:linear-gradient(150deg,#11243af5,#081327f5);border:1px solid #fff3ce55;box-shadow:0 14px 46px #02091850}
+#start .crest{display:block;width:95%;margin:auto}
+#start .crest svg{display:block;width:100%}
+#start .lead61{font:600 16px/1.45 system-ui;color:#fff3d9;margin:10px auto 16px;text-wrap:balance}
+#start #play{display:block;width:100%;font:32px West;letter-spacing:2px;min-height:62px;background:linear-gradient(#ffdf72,#ffac32);border:2px solid #fff2b1;color:#2a1720;border-radius:16px;box-shadow:0 4px #b54d12;margin-bottom:17px}
+#start .hint61,#start .note{font:14px/1.45 system-ui;color:#d5dfed}
+#start #best6{font:700 14px system-ui;color:#95eddc;margin:13px auto}
+#start details,#start .row{padding:0;margin:0;border:0;border-top:1px solid #deebff26;background:none;border-radius:0}
+#start summary,#start #learn{display:block;cursor:pointer;color:#fff3cf;text-align:center;padding:12px 0;min-height:44px;font:600 14px/20px system-ui;list-style:none;border:0;box-shadow:none;background:none}
+#start summary:before{color:#80e9d9;font-size:17px}
+#start .note{font-size:12px;margin:4px auto}
+#start .note a{color:#ffd56d}
+#start #learn{width:100%}
+#start #coat6{min-height:44px}
+#magLine{height:4px;background:#ffffff35;border-radius:3px;overflow:hidden;margin-top:4px}
+#magFill{display:block;width:100%;height:100%;background:#ffc452;transform-origin:left}
+#chase #mag61{margin-top:4px;color:#ffdc81}
+#final61 table{font-size:13px;color:white}
+#final61 .amounts{display:flex;flex-wrap:wrap;gap:4px}
+#city #final61 .amounts a{font-size:13px;padding:6px;flex:auto}
+@media(max-width:760px){#chase #turnCue{top:118px}}
+@media(max-height:490px){#chase #turnCue{top:6px}}
+@media(max-aspect-ratio:865/1000){
+ #start.ov{padding:0 12px 22px;background:linear-gradient(0deg,#061728bb,transparent 65%)}
+ #start>.card{margin:48vh auto 0;width:min(450px,100%);padding:12px 18px}
+ #start .crest{width:min(64%,235px);margin:-30px auto 0}
+ #start .lead61{font-size:14px;margin:6px 0 10px}
+ #start #play{min-height:52px}
+}
+@media(min-aspect-ratio:865/1000) and (max-height:730px){
+ #start.ov{padding-top:55px}
+ #start .crest{width:min(74%,36vh)}
+ #start>.card{padding:12px 20px}
+ #start .lead61{font-size:14px;margin:5px auto 10px}
+ #start #play{min-height:50px;font-size:26px}
+}
 </style>
 <div id="city" hidden>
-<section id="chase" hidden aria-label="Stampede Escape">
-<div class="top"><div class="dash"><small>STAMPEDE ESCAPE</small><strong id="miles"></strong><span id="pot"></span></div>
+<section id="chase" hidden aria-label="Stampede Dash">
+<div class="top"><div class="dash"><small>STAMPEDE DASH</small><strong id="miles"></strong><span id="pot"></span><small id="mag61"></small><div id="magLine"><i id="magFill"></i></div></div>
 <div class="tools"><button id="sound6" aria-label="Toggle sound">Sound</button><button id="pause6" aria-label="Pause">Ⅱ</button></div></div>
 <div id="turnCue" class="dash"><b id="dir6"></b><small id="where6"></small></div>
 <div class="middle" id="flash6" role="status"></div>
 <div class="foot"><div class="pad"><button data-run="-1" aria-label="Left">←</button><button data-run="1" aria-label="Right">→</button></div>
 <div class="dash" id="task"><small id="job6"></small><span id="pace6"></span></div>
 <div class="pad"><button data-run="2" aria-label="Jump">↑</button><button data-run="3" aria-label="Duck">↓</button></div></div>
-<div id="breakBox" hidden><div class="dash"><small>CALGARY UNLEASHED</small><h2 id="pauseTitle"></h2><p id="recap"></p><button class="gold" id="continue6">Resume</button><button id="menu6">Main menu</button><button id="explore6">Explore Calgary</button><button id="office6">United Way</button></div></div>
+<div id="breakBox" hidden><div class="dash"><small>CALGARY UNLEASHED</small><h2 id="pauseTitle"></h2><p id="recap"></p><button class="gold" id="continue6">Resume</button><button id="menu6">Main menu</button><div id="final61" hidden></div></div></div>
 </section>
 <section id="roadsPanel" hidden>
 <div class="glass">
@@ -602,34 +639,7 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 <div id="toast" role="status"></div><div id="cue" hidden></div>
 <div class="ov" id="retryRide" hidden><div class="card" role="dialog" aria-labelledby="retryTitle"><h2 id="retryTitle">Back in the saddle!</h2><p id="retryInfo"></p><p>Keep your distance, coins and stars. You’ll get three seconds of protection after the countdown.</p><button class="go" id="resumeRide">Continue ride</button></div></div>
 
-<div class="ov" id="intro" aria-label="Stampede Dash introduction" hidden><div class="crest" role="img" aria-label="Stampede Dash, Astra Edition, Calgary, Alberta">
-<svg viewBox="0 0 680 333" aria-hidden="true">
-<defs>
-<linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset=".56" stop-color="#fff3c2"/><stop offset="1" stop-color="#ffce85"/></linearGradient>
-<linearGradient id="butter" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff89a"/><stop offset=".44" stop-color="#ffda39"/><stop offset=".47" stop-color="#ffc12d"/><stop offset="1" stop-color="#ff8c12"/></linearGradient>
-<path id="badgeStar" d="M0-19 5-6 19-6 8 3 11 17 0 9 -11 17 -8 3 -19-6 -5-6Z"/>
-<g id="brand" font-family="Slab" text-anchor="middle">
-<text x="340" y="107" font-size="107" textLength="606" lengthAdjust="spacingAndGlyphs">STAMPEDE</text>
-<text x="341" y="256" font-size="165" textLength="456" lengthAdjust="spacingAndGlyphs" class="bottom">DASH</text>
-</g>
-<path id="wing" d="M10 152H116L109 175H45L10 152M31 187H104L100 203H60ZM63 213H97L92 228Z"/>
-</defs>
-<g transform="rotate(-5 340 145) translate(26 0) skewX(-8)" stroke-linejoin="round">
-<g stroke="#261634" stroke-width="10" paint-order="stroke" fill="#ffba29"><use href="#wing"/><use href="#wing" transform="translate(675) scale(-1 1)"/></g>
-<g fill="#190f31" stroke="#190f31"><use href="#brand" stroke-width="26" y="15"/><use href="#brand" stroke-width="26"/></g>
-<use href="#brand" stroke="#ffb749" stroke-width="18" y="8"/>
-<use href="#brand" stroke="#7b2226" stroke-width="16" y="7"/>
-<use href="#brand" stroke="#521727" stroke-width="15"/>
-<use href="#brand" stroke="#b53621" stroke-width="5" y="5"/>
-<g fill="url(#cream)"><use href="#brand"/></g>
-<text font-family="Slab" text-anchor="middle" x="341" y="256" font-size="165" textLength="456" lengthAdjust="spacingAndGlyphs" fill="url(#butter)">DASH</text>
-<g fill="#fffaaa"><path d="M115 44l4 14 13 4-13 3-4 15-3-15-14-3 14-4Z"/><path d="M545 129l3 15 14 3-14 4-3 15-4-15-14-4 14-3Z"/></g>
-</g>
-<g transform="translate(340 305)" fill="#ffd260" stroke="#27142d" stroke-width="5" paint-order="stroke">
-<use href="#badgeStar" x="-154" transform="scale(.83)"/><use href="#badgeStar" x="154" transform="scale(.83)"/>
-<path d="M-231 0L-150 -2V2ZM231 0L150 -2V2Z"/>
-<text y="9" fill="#fff4d8" text-anchor="middle" font-family="West" font-size="26" letter-spacing="4" textLength="208" lengthAdjust="spacingAndGlyphs">ASTRA EDITION</text>
-</g></svg></div>
+<div class="ov" id="intro" aria-label="Stampede Dash introduction" hidden>
 
 
   <div class="card wide">
@@ -717,7 +727,7 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
       <p class="note">Emmanuel's email: <b>emmanuel.amaechi@calgaryunitedway.org</b></p>
       <div class="row"><button class="go" type="button" data-go="ride">Now let's ride!</button></div>
     </section>
-    <p class="skip"><button class="trailer" type="button"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1.8Q3 .6 4.2 1.2L14 7Q15.6 8 14 9L4.2 14.8Q3 15.4 3 14.2Z"/></svg>Watch the ride</button><button class="link" type="button" data-go="ride">Race</button><a class="cityLink" href="#downtown">Explore downtown</a></p>
+    <p class="skip"><button class="link" type="button" data-go="ride">Back to game</button></p>
   </div>
 </div>
 
@@ -741,32 +751,54 @@ body.inCity :is(#intro,#start,#tools,#giveDirect,#loading,#toast,#cue){display:n
 
 <div class="ov" id="start" hidden>
   <div class="card">
-    <h1>Stampede Dash</h1>
-    <p class="tag">Race across Calgary for your team. Coins earn pretend pledges. Real gifts support United Way of Calgary and Area.</p>
+<div class="crest" role="img" aria-label="Stampede Dash, Calgary, Alberta">
+<svg viewBox="0 0 680 333" aria-hidden="true">
+<defs>
+<linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset=".56" stop-color="#fff3c2"/><stop offset="1" stop-color="#ffce85"/></linearGradient>
+<linearGradient id="butter" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff89a"/><stop offset=".44" stop-color="#ffda39"/><stop offset=".47" stop-color="#ffc12d"/><stop offset="1" stop-color="#ff8c12"/></linearGradient>
+<path id="badgeStar" d="M0-19 5-6 19-6 8 3 11 17 0 9 -11 17 -8 3 -19-6 -5-6Z"/>
+<g id="brand" font-family="Slab" text-anchor="middle">
+<text x="340" y="107" font-size="107" textLength="606" lengthAdjust="spacingAndGlyphs">STAMPEDE</text>
+<text x="341" y="256" font-size="165" textLength="456" lengthAdjust="spacingAndGlyphs" class="bottom">DASH</text>
+</g>
+<path id="wing" d="M10 152H116L109 175H45L10 152M31 187H104L100 203H60ZM63 213H97L92 228Z"/>
+</defs>
+<g transform="rotate(-5 340 145) translate(26 0) skewX(-8)" stroke-linejoin="round">
+<g stroke="#261634" stroke-width="10" paint-order="stroke" fill="#ffba29"><use href="#wing"/><use href="#wing" transform="translate(675) scale(-1 1)"/></g>
+<g fill="#190f31" stroke="#190f31"><use href="#brand" stroke-width="26" y="15"/><use href="#brand" stroke-width="26"/></g>
+<use href="#brand" stroke="#ffb749" stroke-width="18" y="8"/>
+<use href="#brand" stroke="#7b2226" stroke-width="16" y="7"/>
+<use href="#brand" stroke="#521727" stroke-width="15"/>
+<use href="#brand" stroke="#b53621" stroke-width="5" y="5"/>
+<g fill="url(#cream)"><use href="#brand"/></g>
+<text font-family="Slab" text-anchor="middle" x="341" y="256" font-size="165" textLength="456" lengthAdjust="spacingAndGlyphs" fill="url(#butter)">DASH</text>
+<g fill="#fffaaa"><path d="M115 44l4 14 13 4-13 3-4 15-3-15-14-3 14-4Z"/><path d="M545 129l3 15 14 3-14 4-3 15-4-15-14-4 14-3Z"/></g>
+</g>
+<g transform="translate(340 305)" fill="#ffd260" stroke="#27142d" stroke-width="5" paint-order="stroke">
+<use href="#badgeStar" x="-154" transform="scale(.83)"/><use href="#badgeStar" x="154" transform="scale(.83)"/>
+<path d="M-231 0L-150 -2V2ZM231 0L150 -2V2Z"/>
+<text y="9" fill="#fff4d8" text-anchor="middle" font-family="West" font-size="26" letter-spacing="4" textLength="144" lengthAdjust="spacingAndGlyphs">CALGARY</text>
+</g></svg></div>
+    <p class="lead61">Outrun the herd. Follow the coins and deliver supplies across downtown Calgary.</p>
+    <button class="go" id="play">Play</button>
+    <div class="hint61">Use ← → or swipe to steer. Follow the gold arrow.<br>Jump ↑ &nbsp; · &nbsp; Duck ↓ &nbsp; · &nbsp; Pause P</div>
+    <div id="best6"></div>
+    <details id="setup61"><summary id="loadout">Team and horse</summary>
     <label class="small" id="nickLbl" for="nick">Rider name (shown to other players: use a first name or nickname)</label>
     <input id="nick" maxlength="20" placeholder="Anonymous rider" autocomplete="nickname">
-    <div id="raceMode" role="group" aria-label="Race mode"><button id="classic" aria-pressed="true">Classic</button><button id="raceRush" aria-pressed="false">✦ Aurora Rush</button><button id="raceEscape" aria-pressed="false">Stampede Escape</button></div>
-    <div id="escapeHint" hidden>Outrun the herd on a closed Downtown course. Follow the gold trail to collect community supplies. Use ← → to change lanes, then match the turn arrow when it turns gold. Swipe or use ↑ to jump and ↓ to duck.
-    <div id="best6"></div><label>Horse <select id="coat6"><option value="0">Chestnut</option><option value="1">Midnight</option><option value="2">Palomino</option></select></label></div>
-    <div class="small" id="rushHint" hidden>Follow the gold trail. Collect 20 coins to pull in coins from all three lanes for 6 seconds. Keep dodging!</div>
+    <div id="escapeHint"><label>Horse <select id="coat6"><option value="0">Chestnut</option><option value="1">Midnight</option><option value="2">Palomino</option></select></label></div>
     <div class="small">Pick your team</div>
     <div class="teams" id="teams"></div>
-    <div class="keys">
-      <div><b>← →</b>Dodge traffic</div>
-      <div><b>↑ / Space</b>Jump barriers</div>
-      <div><b>↓</b>Duck banners</div>
-    </div>
-    <div class="small">Three attempts per ride. Swipe to steer, jump or duck. Tap to jump.</div>
-    <div class="row"><button class="go" id="play">Ride!</button><button class="trailer" type="button"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1.8Q3 .6 4.2 1.2L14 7Q15.6 8 14 9L4.2 14.8Q3 15.4 3 14.2Z"/></svg>Watch the ride</button></div>
-    <div style="text-align:center;margin:9px auto"><a class="cityLink" href="#downtown">Explore downtown</a></div><details class="standings"><summary>Team standings</summary><table id="board2"></table><p class="note" id="boardNote2"></p></details>
-    <div class="row"><button class="ghost" type="button" id="learn">Workplace leader? Learn about campaigns</button><button class="ghost" type="button" id="inboxBtn" hidden>Leads inbox</button><button class="ghost" type="button" id="statsBtn" hidden>Campaign stats</button></div>
-    <details class="privacy"><summary>Your privacy: what this game saves</summary><div id="privBody">
+    </details>
+    <details class="standings"><summary>Team standings</summary><table id="board2"></table><p class="note" id="boardNote2"></p></details>
+    <div class="row"><button class="ghost" type="button" id="learn">About United Way and workplace giving</button><button class="ghost" type="button" id="inboxBtn" hidden>Leads inbox</button><button class="ghost" type="button" id="statsBtn" hidden>Campaign stats</button></div>
+    <details class="privacy"><summary>Privacy and saved progress</summary><div id="privBody">
       <p><b>Saved:</b> your rider name and team (shown on the leaderboard), your scores and number of plays, and which buttons you click in the game, including the Donate buttons and the amount you pick. If you use the "Talk to Emmanuel" form, the message opens in your own email app. The game does not save the form details.</p>
       <p><b>Never collected:</b> payment details. Gifts are made on United Way's own donate page, not in this game. Your data isn't sold or used for ads.</p>
       <p>Other players only see your rider name, team and best score. To have your details removed, email <b>emmanuel.amaechi@calgaryunitedway.org</b>.</p></div>
     </details>
     <p class="note">Pledges in the game are pretend points, not real money. To give for real, visit <a data-donate="other" href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener">United Way of Calgary and Area</a>. The game counts plays and button clicks to see how the campaign is doing.</p>
-    <p class="note" style="color:#ffdf93">Created by Emmanuel Amaechi<br>Built with GPT-6.3 Astra (Medium)</p>
+    <p class="note" style="color:#ffdf93">Created by Emmanuel Amaechi</p>
   </div>
 </div>
 
@@ -2016,7 +2048,7 @@ function start(){
  requestAnimationFrame(frame)
 }
 D.start=start;D.update=update;D.open=map;
-document.addEventListener('click',e=>{if(e.target.closest('.cityLink')){e.preventDefault();start()}});
+
 return D
 })();
 
@@ -2030,7 +2062,7 @@ const renderer=(()=>{try{return new T.WebGLRenderer({canvas,antialias:true,alpha
       <h1 style="font-size:clamp(30px,8vw,48px);margin:12px 0">Stampede Dash</h1>
       <p style="font:17px/1.45 system-ui;color:#fff7e4">This browser couldn’t start 3D graphics. Try opening the game directly in Safari or Chrome with WebGL and graphics acceleration enabled.</p>
       <a href="https://emma-amechi.github.io/stampede-dash/gallery.html" style="display:block;text-decoration:none;font:bold 16px system-ui;color:#ffda79;margin:15px auto"><img style="width:100%;display:block;border-radius:10px;margin-bottom:9px" src="https://emma-amechi.github.io/stampede-dash/Bridge-4K.jpg" alt="Stampede Dash on the Peace Bridge">View the 4K gallery →</a>
-      <a class="cityLink" href="#downtown">Explore the 2D map</a> <button class="go" type="button">Try again</button>
+      <button class="go" type="button">Try again</button>
       <p style="font:16px/1.4 system-ui;color:#fff7e4">You can still support Calgary without playing.</p>
       <a href="https://calgaryunitedway.org/donate/" target="_blank" rel="noopener" style="font:bold 17px system-ui;color:#ffda79;display:inline-block;padding:12px">Give to United Way ↗</a>
     </section>`;
@@ -2480,11 +2512,12 @@ function titleView(dt){
  const size=mobile?Math.min(.682,a*1.31,Math.max(.418,(innerHeight-376)/673)):Math.min(1.17,a*.775);
  camera.fov=44;camera.position.set(0,1.65,6.65);camera.lookAt(0,1.72,0);camera.updateProjectionMatrix();
  player.position.set(mobile?.094:1.274*a,mobile?.17:0,0);player.rotation.y=1.979+.105*v;player.scale.setScalar(size);
- if(mobile){const floor=.861+Math.max(0,813-innerHeight)*.0019;player.position.y=floor;rail.position.y=floor;promenade.offset.y=0;titleScene.getObjectByName('promenade').position.y=floor-.01}
+ if(mobile&&!$('start').hidden){const floor=1.98;player.scale.setScalar(Math.min(.58,a*1.05));player.position.set(0,floor,0);rail.position.y=floor;titleScene.getObjectByName('promenade').position.y=floor-.01}
+ else if(mobile){const floor=.861+Math.max(0,813-innerHeight)*.0019;player.position.y=floor;rail.position.y=floor;promenade.offset.y=0;titleScene.getObjectByName('promenade').position.y=floor-.01}
  else{rail.position.y=0;titleScene.getObjectByName('promenade').position.y=0}
  skyline.position.set((a-1.73)*2.76+v*2.36,-2.68+.19*cos(t*.243),-2.7+1.45*cos(t*.204));
  if(mobile)skyline.position.set(-10.68+v*1.13,-5.8,-6.4);
- if(mobile&&$('intro').dataset.mode==='q2'){
+ if(mobile&&!$('intro').hidden&&$('intro').dataset.mode==='q2'){
    const scale=clamp((innerHeight-410)/675,.31,.52);
    player.scale.setScalar(Math.min(size,scale));let ground=1.33+Math.max(0,770-innerHeight)*.0033;
    player.position.y=rail.position.y=ground;titleScene.getObjectByName('promenade').position.y=ground-.01
@@ -3491,20 +3524,21 @@ const TEMPS = { clear: -6, snow: -18, chinook: 11 };
 // ---------- state ----------
 let S = {};
 const AHEAD = 150, STEP = 3;
-let escapeMode=false,rushMode=false;
-function selectRace(on){
- escapeMode=on==='escape';on=on===true;
- $('raceEscape').setAttribute('aria-pressed',String(escapeMode));$('escapeHint').hidden=!escapeMode;
+const escapeMode=true,rushMode=false;
+function setupRide(){
+ const label=()=>$('loadout').textContent=team+' · '+$('coat6').selectedOptions[0].textContent;
+ $('coat6').onchange=label;$('teams').addEventListener('click',label);
  const wins=saved.badges||0;
  $('best6').textContent='Best '+(saved.escapeBest||0)+' m · '+[1,2,4].filter(b=>wins&b).length+'/3 delivery badges';
  for(let i=1;i<=2;i++){
   const o=$('coat6').options[i];o.disabled=i===1?!wins:(wins&7)!==7;
   o.textContent=(i===1?'Midnight':'Palomino')+(o.disabled?' · '+(i===1?'1 badge':'3 badges'):'')
  }
- rushMode=on;$('classic').setAttribute('aria-pressed',String(!on));$('raceRush').setAttribute('aria-pressed',String(on));
- $('rushHint').hidden=!on;$('play').textContent=escapeMode?'Start Stampede Escape':on?'Ride Aurora Rush':'Ride!'
+ label()
 }
-$('classic').onclick=()=>selectRace(false);$('raceRush').onclick=()=>selectRace(true);$('raceEscape').onclick=()=>selectRace('escape');selectRace(location.hash==='#escape'?'escape':location.hash==='#rush');
+setupRide();
+// One race and one entry point, including existing bookmarked routes.
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 // Painted lane markers are instanced so their cost stays fixed across long runs.
 function paintLane(color,symbol){
  const map=canvasTex(128,192,c=>{
@@ -3635,6 +3669,7 @@ function guide(){
 }
 function duck() { if (!S.run) return; S.jumpBuffer=0; if (S.duck <= 0) SFX.duck(); S.duck = 0.75; if (S.y > 0) S.vy = -14; }
 addEventListener('keydown', e => {
+  if(e.target.tagName==='SELECT')return;
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') { if (e.key === 'Enter' && e.target.id === 'nick') begin(); return; }
   if($('settings').open&&district.active)return;
   if (e.key === 'm' || e.key === 'M') {if(!e.repeat){if(!paused)initAudio();setMute(!muted)} return}
@@ -4904,7 +4939,7 @@ district.engine=(()=>{
    pts.needsUpdate=true
   }
  }
- // Stampede Escape. A block is a straight followed by a rounded intersection.
+ // Stampede Dash. A block is a straight followed by a rounded intersection.
  let E,course,gate,arrows,loot,pack,props,herd,cloak,trail;
  const jobs=['School kits','Food hampers','Winter coats'],palette=[0x33eacf,0xffb936,0xe45c8f];
  const axis=d=>[sin(d*pi/2),-cos(d*pi/2)];
@@ -4984,7 +5019,7 @@ district.engine=(()=>{
   course.position.set(a,0,b);course.rotation.y=-E.dir*pi/2;
   gate.position.z=-E.len;arrows[0].visible=E.turn<0;arrows[1].visible=E.turn>0;
   props.forEach((o,i)=>{o.visible=i===E.hazard;o.position.set(E.hLane*2.45,0,-E.at);o.rotation.y=i===4||i===5?pi:0});
-  loot.forEach((o,i)=>{o.visible=true;o.position.set(E.safe*2.45,1,-(E.at-5+i*2.2))});
+  loot.forEach((o,i)=>{o.visible=true;o.userData.pull=false;o.position.set(E.safe*2.45,1,-(E.at-5+i*2.2))});
   pack.forEach((o,i)=>{o.visible=i===E.job;o.position.set(E.safe*2.45,1.23,-E.packAt)});
   E.street=fx?D.stations[x]:D.av(z,x);
   E.timer=0;E.slow=0
@@ -4998,17 +5033,24 @@ district.engine=(()=>{
   $('miles').textContent=Math.floor(S.dist)+' m · '+(4-S.attempt)+(S.attempt===3?' life':' lives');
   $('pot').textContent=money(raised())+' pretend';
   $('job6').textContent=jobs[E.job]+' · '+E.cargo+'/3 collected';
+  $('mag61').textContent=E.magnet>0?'Magnet · '+Math.ceil(E.magnet)+'s':'Magnet · '+E.charge+'/20';
+  $('magFill').style.transform='scaleX('+(E.magnet>0?E.magnet/6:E.charge/20)+')';
   const hint=E.hazard===1?'↓ Duck':E.hazard>=3&&E.hazard<=5?'← Dodge →':'↑ Jump';
   $('pace6').textContent=E.ward>0?'Shield · '+Math.ceil(E.ward)+'s':E.boost>0?'Sprint · '+Math.ceil(E.boost)+'s':urgent?(E.queued?'Turn locked':'Match the gold arrow'):E.hazard>=0&&E.s<E.at+1&&E.lane===E.hLane?hint:'Follow the coins';
   $('sound6').textContent=muted?'Unmute':'Mute'
  }
  function stopRace(kind,why){
-  E.stop=kind;D.moving=false;musicOn=false;E.touch=null;
+  E.stop=kind;D.moving=false;if(kind==='end')$('miles').textContent=Math.floor(S.dist)+' m · 0 lives';musicOn=false;E.touch=null;
   $('breakBox').hidden=false;$('flash6').textContent='';
   $('pauseTitle').textContent=why;
   $('recap').textContent=Math.floor(S.dist)+' m · '+E.block+' turns · '+E.deliveries+' deliveries · '+money(raised())+' pretend pledges for '+team+'. '+(kind==='retry'?'Keep your progress and try again.':kind==='end'?'Personal best '+Math.max(saved.escapeBest||0,Math.floor(S.dist))+' m.':'Use ← → to dodge, then follow the gold arrow. P resumes.');
   $('continue6').textContent=kind==='retry'?'Continue · '+(3-S.attempt)+' left':kind==='end'?'Ride again':'Resume';
-  if(kind==='end'){saved.escapeBest=Math.max(saved.escapeBest||0,Math.floor(S.dist));saveRun(raised())}
+  $('final61').hidden=kind!=='end';
+  if(kind==='end'){saved.escapeBest=Math.max(saved.escapeBest||0,Math.floor(S.dist));saveRun(raised());renderBoards();
+   const panel=$('final61');
+   panel.innerHTML='<h3>Team standings</h3><table>'+ $('board2').innerHTML+'</table><small>Demo pledges saved on this browser. Donations are optional.</small><p>Give to United Way of Calgary and Area</p>';
+   panel.appendChild(giftLinks)
+  }
   $('continue6').focus({preventScroll:true})
  }
  function fault(why){
@@ -5017,7 +5059,7 @@ district.engine=(()=>{
  }
  function restart(){
   reset();S.zone='downtown';S.count=0;
-  E=D.chase={col:4,row:2,dir:1,block:0,job:0,cargo:0,deliveries:0,speed:10,y:0,v:0,boost:0,ward:0,clock:0,stride:0,beat:0,wait:3,flash:0,cam:pi/2};
+  E=D.chase={col:4,row:2,dir:1,block:0,job:0,cargo:0,deliveries:0,speed:10,y:0,v:0,boost:0,ward:0,magnet:0,charge:0,clock:0,stride:0,beat:0,wait:3,flash:0,cam:pi/2};
   D.auto=false;D.light=1;D.weather='Dry';D.hour=17;D.weekday=false;D.moving=false;
   route();locateRider();$('breakBox').hidden=true;musicOn=true;readRace()
  }
@@ -5032,7 +5074,7 @@ district.engine=(()=>{
   if(k===2&&E.y===0){E.v=9.1;S.duck=0;SFX.jump()}
   if(k===3){S.duck=.74;E.v=-12;SFX.duck()}
   if(Math.abs(k)===1){
-   if(E.s>=E.turnAt||k===E.turn&&E.s>=E.at+1){
+   if(E.s>=E.turnAt){
     if(k===E.turn&&!E.queued){E.queued=true;SFX.beep(true)}
     else if(!E.queued)say(E.turn<0?'Turn left':'Turn right',.45)
    }else{E.lane=clamp(E.lane+k,-1,1);SFX.lane()}
@@ -5061,12 +5103,13 @@ district.engine=(()=>{
  $('sound6').onclick=()=>{initAudio();setMute(!muted);readRace()};
  $('pause6').onclick=()=>stopRace('pause','Ride paused');
  $('continue6').onclick=resume;
- for(const [id,key] of [['menu6','menu'],['explore6','downtown'],['office6','unitedway']])$(id).onclick=()=>{location.replace(location.pathname+location.search+'#'+key);location.reload()};
+ const giftLinks=document.querySelector('#over .amounts');
+ $('menu6').onclick=()=>location.reload();
  document.addEventListener('visibilitychange',()=>{if(E&&document.hidden&&!E.stop)stopRace('pause','Ride paused')});
  D.launch=()=>{
   if(E)return;
   initAudio();ping('play');$('city').classList.add('chasing');$('chase').hidden=false;
-  history.replaceState(null,'','#escape');D.chase={};$('start').hidden=true;
+  D.chase={};$('start').hidden=true;
   D.start();canvas.focus()
  };
  function locateRider(){
@@ -5085,7 +5128,7 @@ district.engine=(()=>{
    if(Math.ceil(E.wait)!==n)SFX.beep(!E.wait);return
   }
   D.light=mix(D.light,E.light??1,1-Math.exp(-dt*.65));E.clock+=dt;E.stride+=dt*Math.min(E.speed,16)/8.6;E.timer+=dt;E.flash-=dt;if(E.flash<=0)$('flash6').textContent='';
-  E.boost=Math.max(0,E.boost-dt);E.ward=Math.max(0,E.ward-dt);
+  E.magnet=Math.max(0,E.magnet-dt);E.boost=Math.max(0,E.boost-dt);E.ward=Math.max(0,E.ward-dt);
   E.slow=Math.max(0,E.slow-dt);if(E.slow&&!reduce.matches)dt*=.62;
   D.moving=true;E.speed=Math.min(16.5,10+S.dist/140)+(E.boost?2:0);
   E.side=mix(E.side,2.45*E.lane,1-Math.exp(-dt*15));
@@ -5095,8 +5138,16 @@ district.engine=(()=>{
   const ds=E.speed*dt;E.s+=ds;S.dist+=ds;
   loot.forEach((o,i)=>{
    o.rotation.y=E.clock*3+i*.4;
+   const distance=-o.position.z-E.s;
+   if(o.visible&&E.magnet>0&&distance<9&&distance>0)o.userData.pull=true;
+   if(o.userData.pull){
+    const p=clamp(1-distance/8);
+    o.position.x=mix(E.safe*2.45,E.side,p*p*(3-2*p));
+    o.position.y=1+E.y*p+.83*sin(pi*p)
+   }
    if(o.visible&&Math.abs(E.s+o.position.z)<.95&&Math.abs(E.side-o.position.x)<1.15){
-    o.visible=false;S.coins++;SFX.coin(S.coins)
+    o.visible=false;S.coins++;SFX.coin(S.coins);
+    if(!E.magnet&&!o.userData.pull&&++E.charge>=20){E.charge=0;E.magnet=6;say('Coin magnet · 6s');SFX.star()}
    }
   });
   const item=pack[E.job];item.position.y=1.28+.15*sin(E.clock*4);item.rotation.y=.4*sin(E.clock*3);
@@ -5138,7 +5189,7 @@ district.engine=(()=>{
   camera.position.set(-sin(c)*d,4.12+E.y*.29,cos(c)*d);
   camera.lookAt(sin(a)*6,1.61+E.y*.1,-cos(a)*6);
   if(!reduce.matches)camera.rotateZ(-E.bend*.069);
-  horse.rotation.z=-E.bend*.18;cloak.visible=E.ward>0;
+  horse.rotation.z=-E.bend*.18;cloak.visible=E.ward>0||E.magnet>0;cloak.material.color.setHex(E.magnet>0?0xffcb47:0x60ffe0);
   for(const {root,side,b,n,legs:limbs} of herd){
    const x=side*2.08-E.side*.31,back=2.92+E.boost*.45+.28*sin(E.clock*2+side);
    root.position.set(x*cos(a)-back*sin(a),0,x*sin(a)+back*cos(a));root.rotation.y=-a;
@@ -5242,17 +5293,17 @@ district.engine=(()=>{
 
 reset(); renderTeams(); renderBoards(); setMute(muted);
 if (window.SD_PUBLIC) {
-  $('privBody').innerHTML = `<p><b>No account, no sign-in.</b> The game counts visits and button clicks as anonymous totals, such as how many people played and how many clicked each Donate amount. These totals can't be traced to you: no names, emails, cookies or IP addresses are stored.</p><p><b>On your device only:</b> your team choice, best score and whether you've seen the intro stay in your own browser.</p><p><b>If you send the "Talk to Emmanuel" form,</b> it opens your own email app with the message already written. Nothing is saved by the game. United Way receives only what you choose to send.</p><p><b>Never collected:</b> payment details. Gifts are made on United Way's own donate page.</p>`;
+  $('privBody').innerHTML = `<p><b>No account, no sign-in.</b> The game counts visits and button clicks as anonymous totals, such as how many people played and how many clicked each Donate amount. These totals can't be traced to you: no names, emails, cookies or IP addresses are stored.</p><p><b>On your device only:</b> your team choice, best score, longest ride, delivery badges and whether you've seen the intro stay in your own browser.</p><p><b>If you send the "Talk to Emmanuel" form,</b> it opens your own email app with the message already written. Nothing is saved by the game. United Way receives only what you choose to send.</p><p><b>Never collected:</b> payment details. Gifts are made on United Way's own donate page.</p>`;
   $('nick').hidden = true; $('nickLbl').hidden = true;
   for (const n of ['inboxBtn','statsBtn']) $(n).hidden=true;
 }
-$('loading').style.cssText='background:#091527;color:#ffd279;text-align:center;z-index:50;pointer-events:none'; if (saved.introDone||rushMode||escapeMode) { $('start').hidden = false; $('play').focus({preventScroll:true}); } else showIntro('q1');
+$('loading').style.cssText='background:#091527;color:#ffd279;text-align:center;z-index:50;pointer-events:none'; $('start').hidden=false;$('play').focus({preventScroll:true});
 step(0);
 envLoader.onLoad=()=>{drawScene();$('loading')?.remove()};
 
 last=performance.now();requestAnimationFrame(frame);
 }
-if(['#downtown','#unitedway','#streets','#cityride'].includes(location.hash))district.start();
+
 }
 </script>
 </body>
