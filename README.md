@@ -5,70 +5,45 @@ Built with GPT-6.3 Astra (Medium)
 
 [**Play Stampede Dash**](https://emma-amechi.github.io/stampede-dash/) · [Give to United Way of Calgary and Area](https://calgaryunitedway.org/donate/)
 
-## Enter Stampede Park
+## The ten-level CTrain run
 
-<img src="Stampede-Park.png" width="300" alt="South gate and ticket booths on a phone">
+Run 2,576 game metres across 46 station calls in two legs. The Red Line goes from Tuscany to Somerset–Bridlewood. The Blue Line starts at Saddletowne and finishes at 69 Street. The game jumps between the two terminals after Level 5. Shared downtown platforms appear on each leg according to direction. Distances, scenery and hazards are fictional. Never enter real train tracks.
 
-Choose **Single Player** for an untimed visit or **Multiplayer** for a three-minute points challenge. In solo mode, choose **Get my ticket → Scan & enter**. Walk through the south gate with 12 game credits. Timed multiplayer starts just inside with the same credits. Use the gold joystick, WASD or arrow keys to walk. Hold a direction for half a second to run. Drag across the scene to turn the camera. The blue dot tracks your position. Tap people nearby to chat.
+<img src="Red-Run.png" alt="Red Line at Tuscany" width="240"> <img src="Blue-Run.png" alt="Blue Line at Saddletowne" width="240"> <img src="Final-Run.png" alt="Level 10 finish at 69 Street" width="240">
 
-**Park map** opens 23 destinations. Tap a number or a name to watch your character walk there. A yellow line shows your route. Steer manually to take over. Follow the crossings between the midway, the Big Four and BMO Centre on one side, and Agriculture Trail and Community Park East on the other. Tap a uniformed police officer or security worker for directions. **Rides** opens five boarding routes.
+| Level | First station | Last station |
+| --- | --- | --- |
+| 1 | Tuscany | University |
+| 2 | Banff Trail | 8 Street SW |
+| 3 | 6 Street SW | Victoria Park / Stampede |
+| 4 | Erlton / Stampede | Southland |
+| 5 | Anderson | Somerset – Bridlewood |
+| 6 | Saddletowne | Whitehorn |
+| 7 | Rundle | Barlow – Max Bell |
+| 8 | Zoo | 1 Street SW |
+| 9 | 4 Street SW | Sunalta |
+| 10 | Shaganappi Point | 69 Street |
 
-### My pass
+Station references include [Calgary Transit’s CTrain map](https://transit-prd.calgary.ca/content/dam/transit/rider-information/CTrain%20Map%202023.pdf) and Calgary Transit route data for [201](https://www.transit.land/explore/operators/o-c3nf-calgarytransit/routes/r-c3nf-201) and [202](https://www.transit.land/explore/operators/o-c3nf-calgarytransit/routes/r-c3nf-202).
 
-Tap **My pass** or press **P** for a guided star hunt, ride checklist, taste tour, United Way stop and activity stamps. Follow the yellow arrows or take over with the joystick. Each of eight stars earns one game credit. Finding all eight unlocks a gold hat band for this visit. Finish all five rides for five extra credits. Stepping off early leaves a ride unchecked. These exploration rewards only affect your game wallet.
+### How to play
 
-Drag to look around on rides. Press **R** to reset the walking camera. Use **Night**, **Day** or **Sunset** to change the lighting. These are player-selected effects. Progress resets when you start a new visit.
-
-<img src="Midway-Night.png" width="300" alt="Evening on the midway with the Superwheel, a collectible star and the My pass button">
-
-**Food & shops** filters the map. At a counter, choose Buy, then open your bag. Eat a snack for 25 seconds of faster walking or tap a visitor to share your first snack. Buy food from three different vendors in one visit to earn six extra credits. Visit Stampede Market to change your hat band. Credits, items and stamps reset each visit. Choose **Finish → End visit** to record the score.
-
-| Vendor | In-game purchase | Credits |
-| --- | --- | ---: |
-| The Poutine King | Amsterdam Cone Fries | 4 |
-| Cin City Donuts & Lemon Heaven Beverages | 24k Matcha Minis | 3 |
-| The Burger Joint | Area 51 Taco Burger | 5 |
-| The Little Donut Bakery | Brownie Cake Donuts | 3 |
-| KACHI KACHI WORLD | California Inari Sushi | 4 |
-| The Ag Grill | Bison Burger | 5 |
-| Stampede Market | Western hat band | 6 |
-
-Prices are invented for gameplay. There are no real orders or charges. Purchases never change the United Way pledge total. The game is independent of the listed vendors and the Calgary Stampede.
-
-![Shopping on the west side of the midway](Stampede-Midway.png)
-
-## Games and rides
-
-| Stop | What you can do |
-| --- | --- |
-| Mini donuts and Pancake grill | Serve orders and time your flips |
-| Balloon pop and Ring toss | Pop moving targets and land rings |
-| Agriculture Building and Nutrien Western Event Centre | Match care requests and guide a rider around the barrels |
-| Coca-Cola Stage and Big Four Roadhouse | Repeat a melody or learn a dance pattern |
-| Community tent | Help neighbours find support and learn about United Way |
-| WestJet Skyride | Cross the grounds in an aerial chair |
-| Prairie swings and Sky drop | Try two fictional rides above the midway and barns |
-| Carousel and Superwheel | Take a moving 3D ride through the grounds or up above the park |
-| GMC Stadium | Drive a chuckwagon or light up the evening sky with fireworks |
-
-Each of the 12 activity stops awards one stamp, 10 bonus points and a bonus ticket. Every successful round adds three points and one ticket per objective. The two GMC Stadium events share one stamp. Activities also replenish your game credits. Each ticket represents 25 cents of pretend pledges. Real donations happen only on the United Way website.
-
-This is an independent, fictional fair with original characters and a compact layout. Inspiration includes the Calgary Stampede’s [Midway](https://www.calgarystampede.com/stampede/attractions/midway), [music venues](https://www.calgarystampede.com/stampede/music) and [Evening Show](https://www.calgarystampede.com/stampede/shows/evening). Use the official event listings for directions, schedules and tickets.
-
-### Calgary references
-
-The 3D park compresses real places into a fictional layout. Our reference material includes the [2026 year-round park map](https://cdn.craft.cloud/284c7dbf-9389-4754-b7ea-50312329b835/assets/images/Year-Round-Map_Parking_Apr-23-2026.pdf), [new midway foods](https://www.calgarystampede.com/new-midway-food), [participating vendors](https://www.calgarystampede.com/midnight-twilight-offer-vendors), [The Ag Grill](https://www.calgarystampede.com/ag-grill), [Stampede Market](https://www.calgarystampede.com/stampede/attractions/market) and [Community Park East](https://venues.calgarystampede.com/event-spaces/community-park-east). The Elbow River Camp stop offers a short introduction and a link to the official guide.
+- Swipe or use the arrow keys. Left and right change tracks, up jumps and down rolls. Follow the coin trail. Speed increases each level and gaps get tighter.
+- Jump through a sky ring for five seconds of double coins. Earn magnets by grabbing coins or chaining three rings.
+- Double tap or press B for the board. Use its high jump for train rooftops. It absorbs one impact. Collect three stars to recharge.
+- A crash rolls you back 10 metres. You have three attempts. Finish both legs to see your totals, then choose **Start again** to reset the run. A shared challenge uses the same obstacle seed. Finishers compare coins.
+- Coins, stars and distance add pretend pledges. Only a voluntary gift on [United Way of Calgary and Area’s website](https://calgaryunitedway.org/donate/) makes a real donation.
 
 ## Multiplayer
 
 [Open a challenge](https://emma-amechi.github.io/stampede-dash/?race=1) or [host on a projector](https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/board). Choose a team and create a room. Invite 1–9 more players by QR, link or six-digit PIN. A projector host can start without taking a player slot. **Watch** follows the room from a separate screen. Keep the tab open. Reloading loses your place and host controls.
 
-After a five-second countdown everyone has three minutes to earn points. Explore independently and share standings about once a second. The last score received before the cutoff counts. Tickets break ties. Identical scores share a rank. The projector displays individual and combined team points.
+After a five-second countdown, runners tackle the same course on separate screens. The board updates about once a second. The race closes when everyone finishes or after three minutes. Distance leads and coins break ties. Identical results share a rank.
 
 
-**Rankings** shows the top ten personal visits today, over seven Calgary calendar days, or all time in this browser. The history starts with this update and retains up to 400 entries including the top ten. The room board is temporary. There is no global leaderboard. If the race service cannot be reached from GitHub, [open the race service directly](https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/?race=1) and enter the same PIN. Local records stay on their original site.
+**Rankings** shows the top ten personal runs today, over seven Calgary calendar days, or all time in this browser. The history starts with this update and retains up to 400 entries including the top ten. The room board is temporary. There is no global leaderboard. If the race service cannot be reached from GitHub, [open the race service directly](https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/?race=1) and enter the same PIN. Local records stay on their original site.
 
-Online challenges use an external service. Anyone with the PIN can view the room’s generated aliases, teams, points and tickets. A random token authorizes each player or host for the life of the tab. Room access expires after 30 minutes. New room creation removes expired records in batches. The service limits implausible scores and locks finished runs, but cannot independently verify gameplay. Use only for friendly competition.
+Online challenges use an external service. Anyone with the PIN can view the room’s generated aliases, teams, distances and coins. A random token authorizes each player or host for the life of the tab. Room access expires after 30 minutes. New room creation removes expired records in batches. The service limits implausible scores and locks finished runs, but cannot independently verify gameplay. Use only for friendly competition.
 
 ## Separate city exploration
 
@@ -131,7 +106,7 @@ Road data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyrigh
 
 ## Running the game
 
-The playable midway is the self-contained [index.html](index.html) at the repository root. Open it in a WebGL browser or serve the repository as a static site. The city simulation has its own entry point in [city.html](city.html). Older release files and build scripts predate Rail Run.
+The rail runner is the self-contained [index.html](index.html) at the repository root. Open it in a WebGL browser or serve the repository as a static site. The city simulation has its own entry point in [city.html](city.html). Older release files and build scripts predate Rail Run.
 
 ## Campaign setup
 
