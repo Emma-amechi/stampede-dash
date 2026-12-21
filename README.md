@@ -9,7 +9,7 @@ Built with GPT-6.3 Astra (Medium)
 
 Run 2,576 game metres across 46 station calls in two legs. The Red Line goes from Tuscany to Somerset–Bridlewood. The Blue Line starts at Saddletowne and finishes at 69 Street. The game jumps between the two terminals after Level 5. Shared downtown platforms appear on each leg according to direction. Distances, scenery and hazards are fictional. Never enter real train tracks.
 
-<img src="Red-Run.png" alt="Red Line at Tuscany" width="240"> <img src="Blue-Run.png" alt="Blue Line at Saddletowne" width="240"> <img src="Final-Run.png" alt="Level 10 finish at 69 Street" width="240">
+<img src="Red-Run.png" alt="Patrol vehicle at Crowfoot" width="240"> <img src="Blue-Run.png" alt="Blue Line at Saddletowne" width="240"> <img src="Final-Run.png" alt="Level 10 finish at 69 Street" width="240">
 
 | Level | First station | Last station |
 | --- | --- | --- |
@@ -25,6 +25,8 @@ Run 2,576 game metres across 46 station calls in two legs. The Red Line goes fro
 | 10 | Shaganappi Point | 69 Street |
 
 Station references include [Calgary Transit’s CTrain map](https://transit-prd.calgary.ca/content/dam/transit/rider-information/CTrain%20Map%202023.pdf) and Calgary Transit route data for [201](https://www.transit.land/explore/operators/o-c3nf-calgarytransit/routes/r-c3nf-201) and [202](https://www.transit.land/explore/operators/o-c3nf-calgarytransit/routes/r-c3nf-202).
+
+Tap **Photo ↗** during a run to pause and browse 45 real station photos. See [station credits](STATION-PHOTOS.md) for sources and licences. Some images show earlier designs. The 3D surroundings are interpretations. Oncoming trains and police vehicles are arcade obstacles.
 
 ### How to play
 
