@@ -13,6 +13,14 @@ Choose **Single Player** for an untimed visit or **Multiplayer** for a three-min
 
 **Park map** opens 23 destinations. Tap a number or a name to watch your character walk there. A yellow line shows your route. Steer manually to take over. Follow the crossings between the midway, the Big Four and BMO Centre on one side, and Agriculture Trail and Community Park East on the other. Tap a uniformed police officer or security worker for directions. **Rides** opens five boarding routes.
 
+### My pass
+
+Tap **My pass** or press **P** for a guided star hunt, ride checklist, taste tour, United Way stop and activity stamps. Follow the yellow arrows or take over with the joystick. Each of eight stars earns one game credit. Finding all eight unlocks a gold hat band for this visit. Finish all five rides for five extra credits. Stepping off early leaves a ride unchecked. These exploration rewards only affect your game wallet.
+
+Drag to look around on rides. Press **R** to reset the walking camera. Use **Night**, **Day** or **Sunset** to change the lighting. These are player-selected effects. Progress resets when you start a new visit.
+
+<img src="Midway-Night.png" width="300" alt="Evening on the midway with the Superwheel, a collectible star and the My pass button">
+
 **Food & shops** filters the map. At a counter, choose Buy, then open your bag. Eat a snack for 25 seconds of faster walking or tap a visitor to share your first snack. Buy food from three different vendors in one visit to earn six extra credits. Visit Stampede Market to change your hat band. Credits, items and stamps reset each visit. Choose **Finish → End visit** to record the score.
 
 | Vendor | In-game purchase | Credits |

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'sha256-xCqiggCjQGnKbLFZ0xdTaOCwdLD167kv1yRGRV2691E=' 'sha256-ugxstSlRfX4oba3NaNN/9SIKpjjkrCzX/LMWquWAkk0=' 'sha256-dS1VCXd7WyWxBDjAdEHgYSmOQZfd/1efqtUZyitXjcs='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://stampede-dash.goatcounter.com/count https://api.open-meteo.com/v1/forecast https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/race">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; script-src-attr 'none'; script-src 'sha256-xCqiggCjQGnKbLFZ0xdTaOCwdLD167kv1yRGRV2691E=' 'sha256-ugxstSlRfX4oba3NaNN/9SIKpjjkrCzX/LMWquWAkk0=' 'sha256-hDLnOxrJlRuBCJu9mSr2SHPZOpAzsmf7yl9K89kS0ZU='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://stampede-dash.goatcounter.com/count https://api.open-meteo.com/v1/forecast https://stampede-dash-yyc-races.expertdolphin64.chatgpt.site/race">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stampede Dash · Stampede Grounds</title>
@@ -983,6 +983,8 @@ body.riding #cue{z-index:3;left:50%;bottom:max(105px,calc(env(safe-area-inset-bo
 <div id="pTop"><button id="pMap">☰ Park map</button><div><b id="pScore"></b><small id="pRank"></small></div><button id="pHome">Finish</button></div>
 <div id="pNav"><button id="ridesNow">Rides</button><button id="pWallet">★ 12 · Bag 0</button><button id="shops">Food &amp; shops</button></div>
 <canvas id="miniPark" width="210" height="226" aria-label="Open Stampede Park map"></canvas>
+<div id="pExtra"><button id="pTrail">My pass</button><button id="pTime">Night</button></div>
+<div id="pToast" role="status" hidden></div>
 <div id="pArea"></div>
 <div id="pPad"><i></i></div>
 <div id="pDock"><span id="pInfo"></span><button id="pEnter"></button></div>
@@ -1051,6 +1053,22 @@ body.inPark :is(#tools,#gear,#giveDirect,#hud,#cue,#turnSign,#boardBtn,#toast,#b
 #park #pPad{touch-action:none;-webkit-touch-callout:none}
 #park #pPad.running{background:#166f69ae;border-color:#67ffe1}
 @media(max-height:550px){#gateCard{padding:6px;width:310px}#gateCard h2{display:none}#gateLine{margin:3px auto}#pNav{grid-template-columns:repeat(3,auto)}}
+</style>
+
+<style>
+#pExtra{position:absolute;left:3%;top:calc(max(12px,env(safe-area-inset-top)) + 62px + clamp(85px,23vw,136px));display:grid;gap:6px}
+#park #pExtra button{font:800 13px system-ui;min-height:36px;padding:6px 9px;border:1px solid #efcc98;background:#261934ef;color:#fff0ce;box-shadow:0 2px 0 #140c20}
+#park #pExtra #pTrail{color:#ffe287}
+#park.arriving #pExtra,#park.onRide :is(#pExtra,#miniPark,#pPad,#pNav,#pArea,#pTop){display:none}
+#park.onRide #pDock{display:flex;align-items:center;justify-content:center;gap:8px;max-width:96vw;left:2%;right:2%}
+#park.onRide #pInfo{margin:0}
+#park.onRide #pEnter{white-space:nowrap}
+#pToast{position:absolute;left:50%;transform:translateX(-50%);bottom:24%;width:max-content;max-width:84vw;text-align:center;background:#132430ed;border:1px solid #ffdb75;color:#fff0be;padding:10px 17px;border-radius:20px;font:800 14px system-ui;pointer-events:none}
+#pCard.passport #pList{grid-template-columns:1fr}
+#pCard.passport #pList button{display:flex;align-items:center;gap:13px}
+#pCard.passport #pList b{font-size:22px;color:#ffcf68}
+#pCard.passport #pList small{font-weight:600}
+@media(max-height:510px){#pExtra{display:flex;top:calc(max(12px,env(safe-area-inset-top)) + 130px)}#pToast{bottom:37%}}
 </style>
 <dialog id="raceBox" aria-labelledby="raceHeading">
 <header><strong>★ &nbsp; STAMPEDE DASH</strong><button id="raceClose" aria-label="Leave race hub">Close</button></header>
@@ -5984,7 +6002,118 @@ let wallet=12,bag=[],eaten=0,boost=0,route=[],target=null,filter='All',band=null
 const at=id=>document.getElementById(id),mini=at('miniPark'),map=at('mapPark'),routes=at('pRoutes');
 const bandColors=['#ec3850','#18cabb','#be71f7'];
 function moneyHUD(){at('pWallet').textContent='★ '+wallet+'  ·  Bag '+bag.length}
+const rideIds=[20,10,9,21,22],ridden=new Set(),found=new Set();
+const hunt=[[0,-5],[-11,-14],[-22,-23],[-14,-34],[1,-46],[13,-54],[22,-28],[11,6]];
+let follow=false,lighting=1,toastUntil=0,rideLook=0,lamps,skyLight,keyLight,backLight;
+const prizes=[],dots=[];
+const say=msg=>{at('pToast').textContent=msg;toastUntil=t+2.45};
+function buildTrail(){
+ for(const [a,b] of hunt){
+  const g=group(root,a,0,b),badge=group(g,0,1.26,0);
+  ring(badge,gold,0,0,0,.53,.047);starShape(badge,gold,0,0,0,.4,.105);
+  sticker(g,glowMat(0xffbd47,.59),0,.065,0,2.7,2.7).rotation.x=-pi/2;
+  prizes.push(g)
+ }
+ for(let i=0;i<14;i++){
+  const mark=group(root);
+  for(const k of [-1,1]){
+   box(mark,ink,k*.148,0,0,.442,.03,.187).rotation.y=-k*.6;
+   box(mark,'!#ffe648',k*.148,.022,0,.382,.032,.124).rotation.y=-k*.6
+  }
+  bake(mark);
+  dots.push(mark)
+ }
+ lamps=group(root);
+ for(const o of stops){
+  sticker(lamps,glowMat(o.i%2?0xff7328:0xffb64a,.51),o.x,.046,o.z,9,8).rotation.x=-pi/2;
+ }
+ for(const a of lanes)for(let j=0;j<6;j++){
+  const b=-4-10*j;
+  for(const k of [-1,1]){
+   const l=group(lamps,a+4.12*k,0,b);
+   cyl(l,ink,0,1.52,0,.045,.082,3.04);cyl(l,gold,0,3.02,0,.19,.19,.54);
+   cyl(l,red,0,3.38,0,.05,.31,.22);ball(l,gold,0,3.51,0,.064)
+  }
+ }
+ bake(lamps);
+ // Draw the scalloped festoon lights in a single batch.
+ const halos=new T.InstancedMesh(new T.PlaneGeometry(1,1),glowMat(0xffaa45,.44),7*13);
+ const transform=new T.Matrix4();
+ let n=0;
+ for(let j=0;j<7;j++)for(let k=-6;k<=6;k++){
+  const y=5.48+k*k*.04;
+  halos.setMatrixAt(n++,transform.makeScale(1.32,1.32,1).setPosition(k,y,6-10*j+.1))
+ }
+ halos.frustumCulled=false;lamps.add(halos)
+}
+function lightPark(){
+ const night=lighting===2||ride?.o.kind==='show',day=lighting===0&&!night;
+ skyUniform.daylight.value=night?0:day?1:-1;skyUniform.k.value=night?1:.2;
+ skyUniform.show.value=night?.1:1;
+ skyLight.intensity=night?.62:day?.84:.98;skyLight.color.set(night?0x9ab8ff:0xfff4ff);
+ keyLight.intensity=night?.73:day?1.03:1.45;keyLight.color.set(night?0xffaf75:day?0xfff5e0:0xffdbac);
+ backLight.intensity=night?1.32:day?.8:1.2;backLight.color.set(night?0x9876ff:0xffc47e);
+ root.fog.color.set(night?0x351e50:day?0xffdfb5:0xffbc94);lamps.visible=!!night;
+}
+at('pTime').onclick=()=>{lighting=(lighting+1)%3;at('pTime').textContent=['Sunset','Night','Day'][lighting];say(['Sunny afternoon','Golden hour','Midway after dark'][lighting])};
+function pass(){
+ close();mode='pass';panel('MY VISIT   /   CALGARY','Midway passport','Follow the golden stars on your map. Each one adds a game credit. Find all eight to unlock a gold hat band.');
+ at('pCard').classList.add('passport');
+ function row(icon,title,desc,done,fn){
+  const b=button('',fn,'pList');b.innerHTML='<b>'+icon+'</b><span>'+title+'<small>'+desc+'</small></span>';b.classList.toggle('done',done)
+ }
+ const i=closestStar();
+ row('★','Star hunt · '+found.size+'/8',i<0?'Wear your gold hat band':'Guide me to the closest star',i<0,()=>{if(i<0){band.visible=true;band.material.color.set('#ffca1c');chosenBand=-1;close()}else locate(i)});
+ const next=rideIds.find(i=>!ridden.has(i));
+ row('◎','Ride tour · '+ridden.size+'/5',next===undefined?'All five complete! Ride again':'Next ride · '+stops[next].name,next===undefined,()=>next===undefined?at('ridesNow').click():go(stops[next]));
+ row('✦','Taste tour · '+Math.min(3,taste.size)+'/3',taste.size>=3?'Six bonus credits earned':'Try three different food vendors',taste.size>=3,()=>directory('Food & shops'));
+ row('♥','Community stop',seen.has(8)?'Stamp collected · Visit again':'Meet Jay at the United Way tent',seen.has(8),()=>go(stops[8]));
+ row('✓','Activity stamps · '+seen.size+'/12','Find games and shows',seen.size===12,()=>directory('Activities'));
+ button('Keep exploring',close);donate()
+}
+at('pTrail').onclick=pass;
+function closestStar(){
+ let best=-1,d=Infinity;
+ hunt.forEach(([a,b],i)=>{const n=Math.hypot(a-x,b-z);if(!found.has(i)&&n<d){best=i;d=n}});
+ return best
+}
+function locate(i){
+ const [a,b]=hunt[i],lane=nearest(lanes,a);
+ go({i:100+i,kind:'star',name:'Golden star',side:0,x:a,z:b,lane});
+ if(target){
+  route[route.length-1]=[a,b];
+  if(crossings.includes(b)&&Math.abs(a-lane)>4.5){
+   const prev=route.findIndex(([u,v])=>Math.abs(v-b)<.01);
+   if(prev>=0&&prev<route.length-1)route.splice(prev+1,route.length,[a,b])
+  }
+ }
+}
+function collect(i){
+ if(found.has(i))return;
+ found.add(i);wallet++;moneyHUD();tone(820,.15,'triangle');tone(1220,.15,'triangle',.09,.11);
+ if(found.size===hunt.length){band.visible=true;band.material.color.set('#ffca1c');chosenBand=-1;burstAt(innerWidth/2,innerHeight*.32);say('All eight stars! Gold hat band unlocked')}
+ else say('★ '+found.size+'/8 found  ·  +1 game credit')
+}
+function trailFrame(){
+ prizes.forEach((g,i)=>{
+  const [a,b]=hunt[i];
+  if(!admission&&!ride&&!mode&&!found.has(i)&&Math.hypot(a-x,b-z)<1.3)collect(i);
+  g.visible=!found.has(i);g.children[0].rotation.y=t*1.8+i;g.children[0].position.y=1.27+.14*sin(t*3+i)
+ });
+ let a=x,b=z,n=0;
+ for(const [u,v] of route){
+  const d=Math.hypot(u-a,v-b);
+  for(let k=.85+t%1.45;k<d&&n<dots.length;k+=1.45){
+   const g=dots[n++];g.position.set(a+(u-a)*k/d,.074,b+(v-b)*k/d);g.rotation.y=Math.atan2(a-u,b-v)
+  }
+  a=u;b=v
+ }
+ dots.forEach((g,i)=>g.visible=i<n);
+ at('pToast').hidden=!!mode||admission>0||t>toastUntil||!!target;
+ at('park').classList.toggle('onRide',!!ride)
+}
 function initVisit(){
+ found.clear();ridden.clear();toastUntil=0;lighting=1;at('pTime').textContent='Night';rideLook=0;
  taste.clear();sharedFood=0;viewAngle=0;wallet=12;bag=[];eaten=0;boost=0;route=[];target=null;filter='All';first=true;chosenBand=-1;band.visible=false;moneyHUD()
 }
 function shop(o){
@@ -6036,6 +6165,8 @@ function drawPlan(el,big=false){
   if(big){ctx.font='900 16px system-ui';ctx.textAlign='center';ctx.fillStyle='#241531';ctx.fillText(o.i+1,px,py+5)}
  }
  if(big){ctx.font='900 17px system-ui';ctx.fillStyle='#ffedca';ctx.textAlign='center';['BMO Centre','Midway','Elbow River'].forEach((s,i)=>ctx.fillText(s,X(lanes[i]),25));['GMC Stadium','South gate','Skyride'].forEach((s,i)=>ctx.fillText(s,X(lanes[i]),h-12))}
+ hunt.forEach(([a,b],i)=>{if(!found.has(i)){ctx.fillStyle='#ffe055';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 '+(big?23:15)+'px system-ui';ctx.fillText('★',X(a),Y(b));ctx.textBaseline='alphabetic'}});
+ ctx.save();ctx.translate(X(x),Y(z));ctx.rotate(-yaw);ctx.beginPath();ctx.moveTo(0,-23);ctx.lineTo(-10,-7);ctx.lineTo(10,-7);ctx.fillStyle='#a8edff';ctx.fill();ctx.restore();
  dot(X(x),Y(z),big?14:11,'#fff');dot(X(x),Y(z),big?10:8,'#087af6')
 }
 function directory(section='All'){
@@ -6062,7 +6193,7 @@ map.onclick=e=>{
 }
 function nearest(a,v){return a.reduce((b,n)=>Math.abs(n-v)<Math.abs(b-v)?n:b)}
 function go(o){
- close();yaw=0;target=o;first=false;route=[];
+ close();follow=true;target=o;first=false;route=[];
  const lane=nearest(lanes,x),cross=nearest(crossings,z);
  if(Math.abs(lane-x)>4.5){
   // Walk through the closest open plaza before rejoining a signed route.
@@ -6076,10 +6207,11 @@ function go(o){
   route.push([lane,z],[lane,best],[o.lane,best])
  }
  route.push([o.lane,o.z+.55],[o.x,o.z+.55]);
- if(Math.hypot(x-o.x,z-o.z)<2.4)arrive()
+ if(Math.hypot(x-o.x,z-o.z)<(o.kind==='star'?1.3:2.4))arrive()
 }
 function arrive(){
  const dest=target;route=[];target=null;player.rotation.y=-dest.side*1.18;
+ if(dest.kind==='star'){if(Math.hypot(x-dest.x,z-dest.z)<1.45)collect(dest.i-100);return}
  if(dest.kind==='shop')return shop(dest);
  if(dest.kind==='camp'){
   mode='camp';panel('COMMUNITY PARK EAST','Elbow River Camp','During Stampede, 26 tipis form a circle here. Treaty 7 families from the Siksika, Piikani, Kainai, Tsuut’ina and Stoney Nakoda Nations share traditions, art and dance. Visit the official guide to plan a respectful visit.');
@@ -6097,7 +6229,7 @@ function arrive(){
 }
 let yaw=0,drag=null,admission=0,pressedAt=null,running=false,stepPhase=0;
 function entrance(stage){
- admission=stage;at('park').classList.toggle('arriving',!!stage);
+ if(admission===3&&!stage)say('Find 8 stars · Open My pass for clues');admission=stage;at('park').classList.toggle('arriving',!!stage);
  const card=at('gateCard'),btn=at('passBtn');
  card.classList.toggle('pass',stage===2);
  at('gateLine').textContent=stage===1?'Howdy! Pick up your free game ticket here.':stage===2?'DAY PASS  •  Admit one  •  ★ 12 game credits':'Welcome in! Drag the stick or use the arrow keys. Hold to run.';
@@ -6106,7 +6238,7 @@ function entrance(stage){
 }
 at('ridesNow').onclick=()=>{
  close();mode='rides';panel('STAMPEDE PARK   /   RIDE PASS','Pick a ride','Your game pass includes every ride. Choose one to walk to the boarding point.');
- for(const i of [20,10,9,21,22])button(stops[i].name+'  ·  '+(['Aerial crossing','Giant wheel','Merry-go-round','Flying chairs','Drop tower'][[20,10,9,21,22].indexOf(i)]),()=>go(stops[i]),'pList');
+ for(const i of rideIds)button((ridden.has(i)?'✓ ':'')+stops[i].name+'  ·  '+(['Aerial crossing','Giant wheel','Merry-go-round','Flying chairs','Drop tower'][[20,10,9,21,22].indexOf(i)]),()=>go(stops[i]),'pList');
  button('See the map',directory)
 };
 function walk(dt,dx,dz){
@@ -6118,7 +6250,11 @@ function walk(dt,dx,dz){
  if(route.length){
   const [a,b]=route[0],d=Math.hypot(a-x,b-z);
   if(d<=velocity*dt){x=a;z=b;route.shift();if(!route.length)arrive();return [0,0]}
-  dx=(a-x)/d;dz=(b-z)/d
+  dx=(a-x)/d;dz=(b-z)/d;
+  if(follow&&d>.45){
+   const delta=Math.atan2(-dx,-dz)-yaw;
+   yaw+=Math.atan2(sin(delta),cos(delta))*(1-Math.exp(-dt*5.8))
+  }
  }
  const k=velocity*dt/Math.max(1,Math.hypot(dx,dz));
  const allowed=(a,b)=>Math.abs(a-nearest(lanes,a))<=4.5||Math.abs(b-nearest(crossings,b))<=2.25||!stops.some(o=>Math.abs(a-o.bx)<4.3&&Math.abs(b-o.z)<4.15)&&Math.hypot(a-10,b+40)>4.7&&Math.abs(a)<26;
@@ -6131,7 +6267,7 @@ function navigation(){
  if(target)near=target;
  const o=near;
  at('pArea').textContent=place()+(running?' · Running':'')+(boost>t?' · ⚡ '+Math.ceil(boost-t)+'s':'');
- at('pInfo').textContent=target?'Walking to '+o.name:first?'Drag to look · Hold stick to run':best<2.5?o.name:'Nearby · '+o.name;
+ at('pInfo').textContent=target?o.name+' · '+Math.ceil(route.reduce((d,[a,b],i)=>{const [u,v]=i?route[i-1]:[x,z];return d+Math.hypot(a-u,b-v)},0))+' m':first?'Drag to look · Hold stick to run':best<2.5?o.name:'Nearby · '+o.name;
  at('pEnter').textContent=target?'Stop walking':first?'Explore rides':o.price?'Shop · ★'+o.price:o.kind==='camp'?'Visit camp':o.kind==='sky'?'Ride Skyride':'Visit '+o.name;
  at('pEnter').onclick=()=>{if(target){target=null;route=[]}else if(first)at('ridesNow').click();else go(o)};
  drawPlan(mini)
@@ -6161,14 +6297,22 @@ function visitor(parent,x,z,i,job,role=''){
   starShape(trunk,gold,-.12,1.22,.246,.067)
  }else if(job||i%4!==1){
  cyl(trunk,hat,0,1.744,0,.425,.43,.054,16);cyl(trunk,hat,0,1.847,0,.214,.279,.217,14);cyl(trunk,red,0,1.8,0,.272,.277,.065);
- }else ball(trunk,hair,0,1.72,0,.284,.168,.276);if(!role&&i%3===0)ball(trunk,hair,0,1.32,-.23,.16,.31,.115);
+ }else ball(trunk,hair,0,1.72,0,.284,.168,.276);if(!job&&!role&&i%5===2){
+  const color=i%2?0x3398ae:0xc63146;
+  box(trunk,color,0,1,-.292,.42,.49,.21);box(trunk,vanilla,0,.935,-.415,.29,.15,.04);
+  for(const k of [-1,1])rod(trunk,color,[k*.16,.91,.21],[k*.16,1.26,.18],.036)
+ }
+ if(!job&&!role&&i%7===1){
+  cyl(trunk,red,.33,.95,.16,.082,.059,.21);cyl(trunk,white,.33,1.065,.16,.088,.088,.025);cyl(trunk,teal,.33,1.14,.16,.013,.013,.15)
+ }
+ if(!role&&i%3===0)ball(trunk,hair,0,1.32,-.23,.16,.31,.115);
  bake(trunk);shadow(g,0,0,1.35,1,.72,.027);
  g.scale.setScalar(job?1:.74+.23*(i%4)/3);
  people.push({g,trunk,boots,i,x,z,job,role});return g
 }
 function build(){
  built=true;root.fog=new T.Fog(0xffbc94,23,108);
- const skyCopy=skyScreen.clone();skyCopy.frustumCulled=false;root.add(skyCopy,hemi.clone(),sun.clone(),rim.clone());
+ const skyCopy=skyScreen.clone();skyCopy.frustumCulled=false;root.add(skyCopy,skyLight=hemi.clone(),keyLight=sun.clone(),backLight=rim.clone());buildTrail();
  const floor=canvasTex(512,512,(a,w,h)=>{
   a.fillStyle='#a7654d';a.fillRect(0,0,w,h);
   for(let j=0;j<16;j++)for(let k=-1;k<5;k++){a.fillStyle=['#bf7957','#b97252','#c68160','#c27c5d'][(j*7+k*k)%4];a.fillRect(k*128+(j%2)*64,j*32,126,30)}
@@ -6340,6 +6484,7 @@ function start(deadline=0){
  framePark(.01)
 }
 function panel(by,title,copy){
+ at('pCard').classList.remove('passport');drag=null;pressedAt=null;
  routes.hidden=at('pNote').hidden=at('pProduct').hidden=true;target=null;route=[];
  held.clear();ax=az=0;$('pPad').firstElementChild.style.transform='';$('pSheet').hidden=false;
  $('pBy').textContent=by;$('pTitle').textContent=title;$('pText').textContent=copy;
@@ -6348,7 +6493,7 @@ function panel(by,title,copy){
 function button(label,fn,parent='pActions'){
  const b=document.createElement('button');b.textContent=label;b.onclick=fn;$(parent).append(b);return b
 }
-function close(){chatting=null;event=null;mode='';$('pSheet').hidden=true;ride=null;player.visible=true}
+function close(){drag=null;rideLook=0;sky.style.pointerEvents='none';at('park').classList.remove('onRide');chatting=null;event=null;mode='';$('pSheet').hidden=true;ride=null;player.visible=true}
 
 function talk(o){
  mode='talk';event=null;panel(o.host.toUpperCase()+'   /   '+o.name.toUpperCase(),o.name,'“'+o.intro+'”');
@@ -6363,10 +6508,10 @@ function summary(final){
  if(mode==='finished')return;
  event=null;ride=null;player.visible=true;mode=final?'finished':'summary';
  panel(team+'   /   '+S.dist+' POINTS',final?'Time’s up!':'My visit',seen.size+' of 12 stamps   ·   '+money(S.coins*.25)+' in pretend pledges. Each ticket adds 25¢. Real giving is optional.');
- at('pText').textContent+=' You sampled '+taste.size+' vendors, ate '+eaten+' snacks and shared '+sharedFood+'.';
- if(!final){button('Keep exploring',close);button('End visit',()=>summary(true));return}
+ at('pText').textContent+=' Stars '+found.size+'/8 · Rides '+ridden.size+'/5. You sampled '+taste.size+' vendors, ate '+eaten+' snacks and shared '+sharedFood+'.';
+ if(!final){button('Keep exploring',close);button('My pass',pass);button('End visit',()=>summary(true));return}
  $('pBack').hidden=true;$('pTitle').textContent=partyEnd?'Midway results':'See you next time!';
- meet.finish();saveRun(S.coins*.25);button('Rankings',()=>$('raceResult').click());button('Home',()=>{meet.leave();close();active=false;musicOn=false;scene.add(player);$('park').hidden=true;document.body.classList.remove('inPark');$('change').click();setupRide()});donate()
+ meet.finish();saveRun(S.coins*.25);button('Rankings',()=>$('raceResult').click());button('Home',()=>{meet.leave();close();active=false;musicOn=false;skyUniform.daylight.value=-1;skyUniform.show.value=1;scene.add(player);$('park').hidden=true;document.body.classList.remove('inPark');$('change').click();setupRide()});donate()
 }
 function award(o,hits){
  const fresh=!seen.has(o.i);seen.add(o.i);const pts=(fresh?10:0)+hits*3;wallet+=hits+2;moneyHUD();S.dist+=pts;S.coins+=hits+(fresh?1:0);
@@ -6399,14 +6544,14 @@ function meetGuest(p){
 }
 const picker=new T.Raycaster();
 canvas.addEventListener('pointerdown',e=>{
- if(!active||mode||ride||admission)return;
+ if(!active||mode||admission||ride?.o.kind==='show')return;
  e.stopImmediatePropagation();canvas.setPointerCapture(e.pointerId);
- drag={id:e.pointerId,u:e.clientX,v:e.clientY,yaw,moved:false}
+ drag={id:e.pointerId,u:e.clientX,v:e.clientY,yaw:ride?rideLook:yaw,moved:false}
 },true);
 canvas.addEventListener('pointermove',e=>{
- if(!drag||drag.id!==e.pointerId||mode||ride)return;
+ if(!drag||drag.id!==e.pointerId||mode)return;
  if(Math.hypot(e.clientX-drag.u,e.clientY-drag.v)>8)drag.moved=true;
- if(drag.moved)yaw=drag.yaw+(e.clientX-drag.u)*4/innerWidth
+ if(drag.moved){follow=false;const angle=drag.yaw+(e.clientX-drag.u)*4/innerWidth;if(ride)rideLook=angle;else yaw=angle}
 },true);
 canvas.addEventListener('pointercancel',()=>{drag=null},true);
 canvas.addEventListener('pointerup',e=>{
@@ -6436,7 +6581,7 @@ for(const type of ['keydown','keyup'])addEventListener(type,e=>{
  if(type==='keyup'){held.delete(k);if(!held.size)pressedAt=null;return}
  if(k==='escape'&&mode!=='finished'){mode||ride?close():directory();return}
  if(mode||ride){if(event&&['flip','ring','wagon'].includes(event.k)&&k===' '&&!e.repeat){e.preventDefault();hit(360,210)}return}
- if(k==='m'){directory();return}
+ if(k==='m'){directory();return}if(k==='p'){pass();return}if(k==='r'){yaw=0;follow=false;return}
  if(['e','enter',' '].includes(k)){e.preventDefault();if(!e.repeat)$('pEnter').click();return}
  held.add(k)
 },true)
@@ -6496,15 +6641,25 @@ function framePark(dt){
  const radius=(w<h?5.6:4.81)-cross*3.8+Math.abs(viewAngle)*(w<h?3.45:1.3);
  cam.position.set(x+clamp((centre-x)*.16,-.51,.51)*(1-cross)-sin(viewAngle)*radius,3.42+cross*4.2,z+cos(viewAngle)*radius);
  cam.lookAt(x+viewAngle*3.55,1.56+.36*Math.abs(viewAngle),z-2.1*(1-Math.abs(viewAngle))+cross*1.65);
- sky.style.pointerEvents='none';skyUniform.k.value=.2;skyUniform.time.value=t;
- if(yaw&&!ride){
-  const back=gap>3?2.4:4.85;
-  cam.position.set(x+back*sin(yaw),gap>3?4.6:2.95,z+back*cos(yaw));
-  cam.lookAt(x-2*sin(yaw),1.43,z-2*cos(yaw))
+ sky.style.pointerEvents='none';trailFrame();lightPark();skyUniform.time.value=t;
+ if((yaw||target)&&!ride){
+  let back=4.85;
+  // Pull in and lift the camera before an obstruction hides the player.
+  for(let i=.65;i<=4.85;i+=.35){
+   const cx=x+i*sin(yaw),cz=z+i*cos(yaw);
+   if(stops.some(o=>Math.abs(o.bx-cx)<3.48&&Math.abs(o.z-cz)<3.5)||Math.hypot(cx-10,cz+40)<4.4){back=Math.max(.9,i-.5);break}
+  }
+  cam.position.set(x+back*sin(yaw),3.2+(4.85-back)*.73,z+back*cos(yaw));
+  cam.lookAt(x-(back*.43)*sin(yaw),1.43,z-(back*.43)*cos(yaw))
  }
  if(admission){cam.position.set(0,2.66,z+(w<h?8.65:5.1));cam.lookAt(0,2.24,z-3)}
  if(ride){
   const u=clamp((t-ride.start)/ride.duration),a=u*tau,kind=ride.o.kind;
+  if(u>=1&&rideIds.includes(ride.o.i)&&!ridden.has(ride.o.i)){
+   ridden.add(ride.o.i);const all=ridden.size===5;
+   if(all){wallet+=5;moneyHUD()}
+   say(all?'Five rides complete! +5 game credits':'Ride tour · '+ridden.size+'/5 complete');tone(720,.2,'triangle')
+  }
   if(kind==='sky'){cam.position.set(16.36,3.2+5.1*sin(pi*u)**.52,5-57*u);cam.lookAt(7,1,-11-51*u);if(u>=1){close();x=22;z=-54;return}}
   if(kind==='ride'){cam.position.set(-3+8*sin(a),3+8*(1-cos(a)),-54);cam.lookAt(0,2,-21);skyUniform.k.value=.12}
   if(kind==='spin'){const angle=round.rotation.y;cam.position.set(10+3.26*sin(angle),2.93+.14*sin(4*a),-40+3.26*cos(angle));cam.lookAt(10+3.65*sin(angle+.89),1.92,-40+3.65*cos(angle+.89))}
@@ -6512,8 +6667,11 @@ function framePark(dt){
   if(kind==='drop'){cam.position.set(27.36,lift.position.y+1.51,-39);cam.lookAt(12,1,-35)}
   if(['drop','swings'].includes(kind)&&u>=1){close();return}
   if(kind==='show'){cam.position.set(0,1.8,-34);cam.lookAt(-1,9,-60);sky.style.pointerEvents='auto';skyUniform.k.value=.02;if(t>fire){fire=t+.49;burstAt(w*(.14+Math.random()*.72),h*(.17+Math.random()*.34))}}
-  $('pInfo').textContent=ride.o.name+' · '+Math.ceil((1-u)*ride.duration)+'s';
-  if(u>=1){sky.style.pointerEvents='none';award(ride.o,3)}
+  if(rideLook&&kind!=='show')cam.rotateOnWorldAxis(new V(0,1,0),rideLook);
+  $('pInfo').textContent=kind!=='show'&&u<.22?'Drag to look around':ride.o.name+' · '+Math.ceil((1-u)*ride.duration)+'s';
+  if(u>=1){sky.style.pointerEvents='none';const finished=ride.o;award(finished,3);
+   if(rideIds.includes(finished.i))at('pText').textContent+=' Ride tour · '+ridden.size+'/5.'+(ridden.size===5?' All rides complete.':'')
+  }
  }
  if(sky.width!==w||sky.height!==h){sky.width=w;sky.height=h}
  f.clearRect(0,0,w,h);
